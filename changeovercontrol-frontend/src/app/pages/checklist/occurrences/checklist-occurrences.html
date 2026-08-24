@@ -1,0 +1,190 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"/>
+
+<div class="occurrences-root">
+
+  <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+  <div class="occurrences-header">
+    <app-title [title]="pageTitle()"/>
+  </div>
+
+  <!-- ═══════════════════════════════ DISPLAY OPTIONS ══════════════════════ -->
+  <div class="filter-card" [formGroup]="filterForm">
+    <div class="filter-title">{{ 'checklistOccurrences.options.title' | translate }}</div>
+
+    <div class="filter-row filter-row--options">
+      <app-generic-dropdown
+        class="sort-select"
+        appearance="outline"
+        [label]="'checklistOccurrences.filters.woSap' | translate"
+        [items]="woSapItems()"
+        bindLabel="value"
+        bindValue="value"
+        [multiple]="true"
+        formControlName="woSapNumbers"
+      />
+
+      <app-generic-dropdown
+        class="sort-select"
+        appearance="outline"
+        [label]="'checklistOccurrences.filters.smtLine' | translate"
+        [items]="smtLineItems()"
+        bindLabel="value"
+        bindValue="value"
+        [multiple]="true"
+        formControlName="smtLines"
+      />
+
+      <app-generic-dropdown
+        class="sort-select"
+        appearance="outline"
+        [label]="'checklistOccurrences.filters.partNumber' | translate"
+        [items]="partNumberItems()"
+        bindLabel="value"
+        bindValue="value"
+        [multiple]="true"
+        formControlName="partNumbers"
+      />
+
+      <app-button
+        id="btn-clear-filters"
+        class="button-occurrences"
+        [text]="'buttons.clear' | translate"
+        [icon]="'filter_alt_off'"
+        [variant]="'outline'"
+        [disabled]="!hasActiveFilters()"
+        (clicked)="clearFilters()">
+      </app-button>
+
+      @if (hasActiveFilters()) {
+        <div class="chart-mode-toggle group-by-toggle">
+          <button
+            class="mode-btn"
+            [class.mode-btn--active]="groupByControl.value === 'DEPARTMENT'"
+            (click)="groupByControl.setValue('DEPARTMENT')">
+            {{ 'checklistOccurrences.groupBy.DEPARTMENT' | translate }}
+          </button>
+          <button
+            class="mode-btn"
+            [class.mode-btn--active]="groupByControl.value === 'POST'"
+            (click)="groupByControl.setValue('POST')">
+            {{ 'checklistOccurrences.groupBy.POST' | translate }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <mat-progress-bar mode="indeterminate" class="loading-bar"/>
+  }
+
+  <!-- ═══════════════════════════════ SECTIONS ══════════════════════════════ -->
+  @if (sections().length > 0) {
+    @for (section of sections(); track (section.checklistOperationId ?? section.sectionKey ?? $index)) {
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            {{ sectionTitle(section) }}
+          </div>
+          @if (section.sectionType === 'OPERATION') {
+            <div class="status-badge">
+              {{ section.occurrences.length }} {{ 'checklistOccurrences.occurrencesCount' | translate }}
+            </div>
+          }
+        </div>
+
+        @if (section.occurrences.length > 0) {
+          <div class="table-scroll-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  @if (showWorkOrderColumn(section)) {
+                    <th class="col-workorder">{{ 'checklistOccurrences.table.workOrder' | translate }}</th>
+                  }
+                  <th class="col-activity">{{ 'checklistOccurrences.table.item' | translate }}</th>
+                  <th class="col-occurrence">{{ 'checklistOccurrences.table.occurrence' | translate }}</th>
+                  <th class="col-technique">
+                    <div class="header-content" [class.header-sort-active]="techniqueSortDirection()">
+                      <span>{{ 'checklistOccurrences.table.technique' | translate }}</span>
+                      <button
+                        mat-icon-button
+                        type="button"
+                        class="sort-icon-button"
+                        [matMenuTriggerFor]="techniqueSortMenu"
+                        #techniqueSortTrigger="matMenuTrigger">
+                        <mat-icon>{{ techniqueSortTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}</mat-icon>
+                      </button>
+
+                      <mat-menu #techniqueSortMenu="matMenu" class="sort-panel">
+                        <button mat-menu-item type="button" (click)="setTechniqueSort('desc')">
+                          <span [class.sorted]="techniqueSortDirection() === 'desc'">
+                            {{ 'checklistOccurrences.table.techniqueSort.technicalFirst' | translate }}
+                          </span>
+                        </button>
+                        <button mat-menu-item type="button" (click)="setTechniqueSort('asc')">
+                          <span [class.sorted]="techniqueSortDirection() === 'asc'">
+                            {{ 'checklistOccurrences.table.techniqueSort.nonTechnicalFirst' | translate }}
+                          </span>
+                        </button>
+                        @if (techniqueSortDirection()) {
+                          <button mat-menu-item type="button" class="clear-sort-button" (click)="setTechniqueSort(null)">
+                            <span>{{ 'table.sort.clear' | translate }}</span>
+                          </button>
+                        }
+                      </mat-menu>
+                    </div>
+                  </th>
+                  <th class="col-operator">{{ 'checklistOccurrences.table.operator' | translate }}</th>
+                  <th class="col-time">{{ 'checklistOccurrences.table.time' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (oc of sortedOccurrences(section); track oc.id) {
+                  <tr>
+                    @if (showWorkOrderColumn(section)) {
+                      <td class="col-workorder">{{ oc.woSapNumber || '—' }} — {{ oc.smtLine || '—' }} — {{ oc.partNumber || '—' }}</td>
+                    }
+                    <td class="col-activity">{{ oc.checklistItemDescription || '—' }}</td>
+                    <td class="col-occurrence">{{ oc.occurrence }}</td>
+                    <td class="col-technique">
+                      <span class="technique-badge" [class.technique-badge--technique]="oc.technique">
+                        <mat-icon>{{ oc.technique ? 'build' : 'assignment' }}</mat-icon>
+                        {{ (oc.technique ? 'checklistExecution.occurrence.technique' : 'checklistExecution.occurrence.nonTechnique') | translate }}
+                      </span>
+                    </td>
+                    <td class="col-operator">{{ oc.operatorName || oc.createdBy || '—' }}</td>
+                    <td class="col-time">{{ oc.createdAt | date:dtFormat() }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="empty-state">
+<!--            <img src="/assets/nao-encontrado.png" alt="empty table" class="empty-state-img">-->
+            <p class="not-found">{{ 'checklistOccurrences.noOccurrencesInSection' | translate }}</p>
+          </div>
+        }
+      </div>
+    }
+  } @else if (!isLoading()) {
+    <div class="section-card">
+      <div class="empty-state">
+        <img src="/assets/nao-encontrado.png" alt="empty table" class="empty-state-img">
+        <p class="not-found">
+          {{ (hasActiveFilters() ? 'checklistOccurrences.noFilterResults' : 'checklistOccurrences.noActiveExecutions') | translate }}
+        </p>
+      </div>
+    </div>
+  }
+
+</div>
+
+<footer class="occurrences-footer flex justify-content-end align-items-center">
+  <app-button
+    [text]="'checklistExecution.buttons.back' | translate"
+    [icon]="'arrow_back'"
+    variant="cancel"
+    (clicked)="goBack()"
+  />
+</footer>

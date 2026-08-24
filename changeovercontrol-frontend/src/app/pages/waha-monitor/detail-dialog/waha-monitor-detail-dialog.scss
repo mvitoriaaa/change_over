@@ -1,0 +1,51 @@
+@use '../../../../typography' as *;
+@use '../../../../variables' as *;
+
+.mat-mdc-dialog-title {
+  @include head-h5-semibold;
+  color: $primary-color;
+}
+
+mat-divider {
+  background: $primary-color;
+}
+
+.icon-close {
+  color: #757575;
+}
+
+.label-details {
+  word-break: break-word;
+  overflow-wrap: break-word;
+
+  label {
+    @include body-b1-semibold;
+    color: #000000;
+  }
+
+  span {
+    @include body-b1-regular;
+    color: #000000;
+  }
+}
+
+.section-label {
+  @include body-b1-semibold;
+  color: $primary-color;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.section-body {
+  background: #F7F9FF;
+  border-radius: 4px;
+  padding: 10px 14px;
+  @include body-b1-regular;
+  color: #000000;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  strong { font-weight: 700; }
+  em     { font-style: italic; }
+  s      { text-decoration: line-through; }
+}

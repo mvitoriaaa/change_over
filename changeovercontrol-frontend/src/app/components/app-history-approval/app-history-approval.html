@@ -1,0 +1,50 @@
+<mat-card class="p-2 my-3 flex flex-col justify-content-center bg-gray-50">
+
+  @if (approvers().length > 0) {
+    <p class="mx-4 title-card">
+      {{ 'checklist.cadastro.approvalBoxTitle' | translate }}
+    </p>
+
+    @for (person of approvers(); track person.name) {
+
+      <li
+        class="approval-item flex flex-row"
+        [class.mx-4]="isApprovalVisible() && notApproved()"
+      >
+
+        <mat-icon
+          [class]="getStatusIconClass(person.status)"
+          [style.visibility]="(isApprovalVisible() && notApproved()) ? 'visible' : 'hidden'"
+        >
+          {{ getStatusIcon(person.status) }}
+        </mat-icon>
+
+        <span [class.mb-3]="observers().length === 0">
+          {{ person.name }}
+
+          @if (isApprovalVisible() && notApproved()) {
+            : {{ person.status | statusFormat }}
+          }
+
+          @if (isApprovalVisible() && person.status !== 'pending' && person.validateAt) {
+            em {{ person.validateAt | date:'dd/MM/yyyy' }} às {{ person.validateAt | date:'HH:mm' }}
+          }
+        </span>
+
+      </li>
+    }
+  }
+
+  @if (observers().length > 0) {
+    <p class="mx-4 title-card">
+      Ciência
+    </p>
+
+    @for (person of observers(); track person.name) {
+      <li class="approval-item flex flex-row mx-4 mb-3">
+        <span>{{ person.name }}</span>
+      </li>
+    }
+  }
+
+</mat-card>

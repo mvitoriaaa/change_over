@@ -1,0 +1,7 @@
+<mat-dialog-content>
+  <p>{{ 'profileCard.logoutDialog.message' | translate }}</p>
+  <div>
+    <button mat-button (click)="onNoClick()" class="button-cancel">{{ 'profileCard.logoutDialog.cancel' | translate }}</button>
+    <button mat-button (click)="onYesClick()" color="primary" cdkFocusInitial class="button-confirm">{{ 'profileCard.logoutDialog.confirm' | translate }}</button>
+  </div>
+</mat-dialog-content>

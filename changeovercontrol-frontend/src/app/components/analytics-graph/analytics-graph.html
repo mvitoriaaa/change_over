@@ -1,0 +1,46 @@
+<div class="analytics-graph">
+  <div class="header">
+    <h3>{{ graphTitle() }}</h3>
+    <p>{{ graphSubtitle() }}</p>
+  </div>
+
+  @for (item of items(); track $index) {
+    <div class="item">
+      <div class="item-info">
+        @if (item.badge) {
+          <span
+            class="badge"
+            [pTooltip]="item.tooltip"
+            tooltipPosition="top"
+            tooltipStyleClass="analytics-tooltip">
+            {{ item.badge }}
+          </span>
+        }
+
+        <span
+          class="item-title"
+          >
+          {{ item.title }}
+        </span>
+      </div>
+
+      <div class="bar-track">
+        <div
+          class="bar-fill"
+          [style.width.%]="item.percentage"
+          [style.background]="color()">
+        </div>
+      </div>
+
+      <span class="value">
+        {{ item.value }}
+      </span>
+    </div>
+  }
+
+  @if (footer()) {
+    <div class="footer">
+      {{ footer() }}
+    </div>
+  }
+</div>

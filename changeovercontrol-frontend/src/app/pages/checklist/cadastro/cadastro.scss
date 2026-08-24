@@ -1,0 +1,619 @@
+@use '../../../../typography' as *;
+@use '@angular/material' as mat;
+
+
+::ng-deep .title-container {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+}
+
+::ng-deep .custom-badge {
+  white-space: nowrap;
+}
+
+::ng-deep .divider-line {
+  flex-grow: 1;
+  height: 2px;
+  background-color: #081234;
+  border-radius: 1px;
+}
+
+:host {
+  @include mat.divider-overrides((
+    color: #EBEEF2,
+  ));
+}
+
+.medium-icon {
+  cursor: pointer;
+  font-size: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+::ng-deep .custom-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.title-version {
+  @include body-b2-semibold;
+  color: #0D0D0D;
+
+  span {
+    @include body-b2-regular;
+  }
+}
+
+.icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  border-radius: 6px;
+  height: 40px;
+  margin: 0 16px;
+  cursor: pointer;
+
+    &:hover {
+      border-radius: 6px;
+      background-color: #0077FF;
+      color: #ffffff !important;
+    }
+   &:disabled{
+     mat-icon {
+       cursor: not-allowed;
+     }
+     &:hover{
+       mat-icon{
+         color: rgba(0, 0, 0, 0.32);
+         background: none;
+       }
+       background: none;
+       color: #000000;
+     }
+   }
+}
+.tooltip-enabled:disabled {
+   pointer-events: auto !important;
+   &::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     pointer-events: none;
+   }
+   &:disabled {
+     cursor: not-allowed;
+   }
+ }
+
+
+mat-expansion-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  mat-panel-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-right: 0px;
+  }
+
+  mat-panel-description {
+    display: flex;
+    align-items: center;
+
+    mat-icon {
+      font-size: 24px;
+      cursor: pointer;
+      user-select: none;
+      color: #081234;
+    }
+  }
+}
+
+.custom-badge {
+  background-color: #081234;
+  color: #fff;
+  font-weight: 450;
+  font-size: 14px;
+  padding: 6px 20px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.icon-duplicate {
+  font-size: 20px !important;
+  margin-bottom: 22px;
+  color: #0a58ca;
+}
+
+.card-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 16px;
+
+
+  background-color: #fff;
+  padding: 24px 32px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgb(32 33 36 / 0.28);
+  margin-top: 20px;
+  font-family: 'Roboto', sans-serif;
+  color: #202124;
+}
+
+table.example-full-width mat-form-field {
+  margin-right: 16px;
+}
+
+table.example-full-width tr td:last-child mat-form-field {
+  margin-right: 0;
+}
+
+.scrollable-container {
+  max-height: calc(100% - 68px);
+  overflow-y: auto;
+}
+
+
+// Style drag drop
+
+.example-list {
+  border: solid 1px #ccc;
+  min-height: 60px;
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+  display: block;
+  width: 400px;
+  max-width: 100%;
+}
+
+.example-box {
+  padding: 20px 10px;
+  border-bottom: solid 1px #ccc;
+  color: rgba(0, 0, 0, 0.87);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  cursor: move;
+  background: white;
+  font-size: 14px;
+}
+
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+  0 8px 10px 1px rgba(0, 0, 0, 0.14),
+  0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.example-box:last-child {
+  border: none;
+}
+
+.example-list.cdk-drop-list-dragging .example-box:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+footer.footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 32px;
+  bottom: 0;
+  z-index: 10;
+
+  ::ng-deep .filter-button {
+    height: 36px;
+  }
+
+  app-button {
+    height: 48px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    button {
+      border-radius: 6px;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  ::ng-deep .mat-mdc-form-field-hint {
+    font-size: 10px;
+  }
+
+  ::ng-deep .mat-mdc-form-field-error {
+    font-size: 10px;
+  }
+}
+
+.estimated-time {
+  background: #F5F8FF;
+  border-radius: 10px;
+  padding: 12px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  text-align: center;
+}
+
+.select-field {
+  flex: 8;
+  width: 100%;
+  max-width: 260px;
+  height: 78px;
+}
+
+.estimated-time .label {
+  color: #0077FF; /* azul forte do título */
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.estimated-time .value {
+  font-size: 15px;
+  color: #000; /* valor em preto */
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.icon-button {
+  transform: rotate(90deg);
+  background: transparent;
+  border: 1px solid #0077FF;
+  color: #0077FF;
+  border-radius: 10px;
+  height: 48px;
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.icon-button .material-symbols-outlined {
+  font-size: 28px; /* Ajuste o tamanho conforme necessário */
+}
+
+.outlined-icon {
+  font-variation-settings: 'FILL' 0, /* ← deixa o ícone vazado */
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 48;
+}
+
+.right-align {
+  margin-left: auto; /* empurra tudo para a direita */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.button-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+
+  ::ng-deep button {
+    height: 48px !important;
+    width: 48px !important;
+  }
+}
+
+
+.button-approval {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+
+  ::ng-deep button {
+    height: 48px !important;
+    width: 48px !important;
+  }
+}
+
+.align-approval {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative; /* Ajusta a posição de elementos filhos */
+  overflow: hidden;
+}
+
+.observacao-field .mat-mdc-form-field-hint {
+  font-size: 11px; /* tamanho pequeno */
+  color: #7a7a7a; /* cinza suave */
+  font-weight: 400; /* opcional */
+}
+
+.descricao-field .mat-mdc-form-field-hint {
+  font-size: 11px; /* pequeno */
+  color: #7a7a7a; /* cinza elegante */
+  font-weight: 400; /* opcional */
+}
+
+.salvo-em {
+  font-size: 14px;
+  font-weight: 400 !important; /* deixa o h5 normal */
+  color: #333;
+  margin-top: 4rem;
+}
+
+.salvo-em .label {
+  font-weight: 550 !important; /* negrito só no “Salvo em:” */
+}
+
+.custom-mat-form-field {
+  font-size: 14px;
+  width: 260px !important;
+  height: 72px !important;
+}
+
+.descricao-field {
+  font-size: 14px;
+  width: 444px !important;
+}
+
+@media screen and (max-width: 1700px) {
+  .descricao-field {
+    font-size: 14px;
+    width: 260px !important;
+  }
+}
+
+.observacao-field {
+  font-size: 14px;
+  width: 100% !important;
+}
+
+// Style table
+
+.table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.header,
+.row {
+  display: grid;
+  grid-template-columns: 80px 2fr 1.2fr 0.9fr 2fr 0.8fr 180px;
+  min-width: 700px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.header {
+  background: #ffffff;
+  font-weight: 450;
+  color: #003E85;
+  border-bottom: 1px solid #003E85;
+  text-align: center;
+}
+
+.header .cell {
+  color: #003E85;
+}
+
+.example-list {
+  width: 100%;
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  border-right: none;
+  overflow: hidden;
+}
+
+.row {
+  height: 50px;
+  background: white;
+  border-top: 1px solid #e1e4e8;
+  cursor: grab;
+  padding: 8px 12px;
+
+  color: #212121;
+  text-align: center;
+  //border: none;
+
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background: #f5f9ff;
+  color: #0064D6 !important;
+}
+
+.row .cell {
+  transition: color 0.3s;
+}
+
+.row:hover .cell {
+  color: #0064D6 !important;
+}
+
+
+.row.cdk-drag-preview {
+  background: #f0f3f7;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+
+}
+
+.row.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+.cell {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cell.acoes {
+  overflow: visible;
+}
+
+.observacao-container {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.cell.id {
+  color: #1a73e8;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.cell.posto,
+.cell.departamento,
+.cell.tarefa,
+.cell.requisitos {
+  color: #212121;
+  font-weight: 500;
+}
+
+.cell.requisitos {
+  color: #0077FF;
+  font-weight: 500;
+}
+
+.req-badge-wrapper {
+  position: relative;
+}
+
+.req-badge {
+  position: absolute;
+  bottom: -6px;
+  right: -4px;
+  background: #0077FF;
+  color: #ffffff !important;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  font-size: 10px !important;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 2;
+  border: 1px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.cell.tempo {
+  color: #212121;
+  font-weight: 500;
+}
+
+.cell.acoes span {
+  font-size: 20px;
+  cursor: pointer;
+  margin-right: 8px;
+  color: #212121; /* Cor dos icones de acoes */
+}
+
+.cell.acoes .material-symbols-outlined:hover {
+  background-color: #0064D6; /* Cor de fundo no hover */
+  color: #ffffff !important; /* Define a cor do ícone como branco para contraste */
+  padding: 5px; /* Adiciona espaçamento dentro do fundo */
+  border-radius: 6px; /* Arredonda as bordas (ajuste o valor conforme necessário) */
+  cursor: pointer; /* Mostra o cursor indicando que é clicável */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave para o efeito */
+}
+
+.cell.acoes span:last-child {
+  margin-right: 0;
+}
+
+// Hover das acoes
+.cell.acoes span:hover {
+  color: #0064D6;
+}
+
+.drag-handle {
+  font-size: 20px;
+  color: #000000;
+  margin-right: 15px;
+  cursor: grab;
+  vertical-align: middle;
+
+}
+
+.row:hover .drag-handle {
+  color: #000000 !important;
+}
+
+.drag-handle:hover {
+  color: #000000 !important;
+}
+
+::ng-deep .button-icon {
+  font-size: 31px !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+}
+
+.disable-pointer-event {
+  pointer-events: none !important;
+  -webkit-pointer-events: none !important;
+  -moz-pointer-events: none !important;
+  -ms-pointer-events: none !important;
+}
+
+.card-history {
+  background: #F9FAFB;
+}
+
+.title-card {
+  @include body-b3-semibold;
+  color: #757575;
+}
+::ng-deep .multiline-tooltip {
+  white-space: pre-line !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+}

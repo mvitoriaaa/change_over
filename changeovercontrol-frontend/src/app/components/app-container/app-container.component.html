@@ -1,0 +1,25 @@
+<mat-card class="custom-container" [class.menu-collapsed]="isMenuCollapsed()">
+  @if (imageSrc() || showEmptyMessage()) {
+    <div class="content-group">
+      @if (imageSrc()) {
+        <img
+          [ngSrc]="imageSrc()"
+          [alt]="imageAlt()"
+          width="294"
+          height="214"
+          priority
+          class="centered-image"
+        />
+      }
+
+      @if (showEmptyMessage()) {
+        <div class="empty-message">
+          <h2 class="empty-title">{{ emptyTitle() }}</h2>
+          <p class="empty-subtitle">{{ emptySubtitle() }}</p>
+        </div>
+      }
+    </div>
+  }
+
+  <ng-content></ng-content>
+</mat-card>

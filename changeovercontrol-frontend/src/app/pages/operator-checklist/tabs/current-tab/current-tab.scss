@@ -1,0 +1,23 @@
+@use '../../../../../typography' as *;
+
+:host {
+  --knob-color-late: #F57C00;
+  --knob-color-progress: #0288D1;
+  --knob-color-completed: #388E3C;
+  --knob-color-default: #E6EBF8;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+.scroll-container {
+  background: #F8F8F8;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.text-not-found{
+  @include head-h6-semibold;
+  color: #0077FF;
+}
+#current-tab-grid {
+  align-content: flex-start;
+}

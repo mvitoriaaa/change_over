@@ -1,0 +1,53 @@
+@use '../../../typography' as *;
+@use '../../../variables' as *;
+
+.invalid-icon {
+  font-size: 72px;
+  height: 72px;
+  width: 72px;
+  color: $danger-color;
+  display: block;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-family: 'General-Sans', sans-serif;
+  font-weight: 500;
+  font-size: 28px;
+  color: #000D26;
+}
+
+.page-message {
+  @include body-b1-regular;
+  color: #555;
+}
+
+.login-button {
+  width: 100%;
+  background-color: $primary-color;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  height: 36px;
+}
+
+.logo-changeover {
+  max-width: 160px;
+  pointer-events: none;
+  display: block;
+  height: auto;
+}
+
+.logo-foxconn {
+  max-width: 160px;
+  aspect-ratio: 4/1;
+}
+
+app-language-button ::ng-deep .language-container {
+  width: auto !important;
+  height: 34px !important;
+  min-width: unset !important;
+  padding: 0 10px !important;
+  line-height: 34px !important;
+  border-radius: 5px !important;
+}

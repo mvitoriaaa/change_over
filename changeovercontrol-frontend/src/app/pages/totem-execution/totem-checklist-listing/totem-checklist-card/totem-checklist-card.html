@@ -1,0 +1,104 @@
+<mat-card
+  class="w-full mt-2 p-3 card-responsive shadow-1"
+  appearance="filled"
+  [ngStyle]="{'border-top': '8px solid ' + gaugeBorderColor()}">
+
+  <div class="header-top flex flex-row w-full align-items-center">
+    <div class="title-responsive flex flex-row">
+      <span class="pr-2 value">{{ 'checklistExecution.card.wo' | translate }}</span>
+      <span class="value">{{ checklist().woSap }}</span>
+    </div>
+    <div class="title-responsive flex flex-row">
+      <span class="value mx-2">|</span>
+    </div>
+    <div class="title-responsive">
+      <span class="pr-2 value">{{ 'table.columns.smtLine' | translate }}:</span>
+      <span class="value">{{ checklist().lineName }}</span>
+    </div>
+    <div class="toggle-position">
+      <app-checklist-toggle
+        (viewChange)="onViewChange($event)">
+      </app-checklist-toggle>
+    </div>
+  </div>
+
+  <div class="header-bottom flex flex-row w-full gap-2">
+    <div class="flex flex-row title-responsive pt-2">
+      <span class="pr-2">{{ 'table.columns.partNumber' | translate }}:</span>
+      <span class="subtitle">{{ checklist().partNumber }}</span>
+    </div>
+    <div class="flex flex-row title-responsive pt-2">
+      <span class="pr-2">{{ 'table.columns.conclusion' | translate }}:</span>
+      <span class="subtitle">{{ estimatedFinishLabel() }}</span>
+    </div>
+    <div class="flex flex-row title-responsive pt-2">
+      <span class="pr-2">{{ 'table.columns.priority' | translate }}:</span>
+      <span class="subtitle">{{ checklist().priority }}</span>
+    </div>
+  </div>
+
+  <div class="chart-container mt-2">
+
+    <div
+      class="gauge-wrapper"
+      [style.display]="showGauge ? 'block' : 'none'">
+
+      @if (showGauge) {
+        <div
+          echarts
+          [options]="gaugeOption()"
+          class="echarts-gauge">
+        </div>
+      }
+
+    </div>
+
+    <div
+      class="department-wrapper"
+      [style.display]="showGauge ? 'none' : 'block'">
+      <app-graph-checklist
+        [checklist]="executionDetails()">
+      </app-graph-checklist>
+    </div>
+
+    <div class="flex flex-row w-full justify-content-center gap-5 mb-3">
+      <span class="totem-delay-badge totem-elapsed">
+        <span class="totem-badge-label">{{ 'table.badge.time' | translate }}</span>
+        <span class="totem-badge-value">{{ elapsedLabel() }}</span>
+      </span>
+      <span class="totem-delay-badge"
+        [class.totem-deadline]="delayStyleClass() === 'deadline'"
+        [class.totem-delay]="delayStyleClass() === 'delay'"
+        [class.totem-critical]="delayStyleClass() === 'critical'">
+        <span class="totem-badge-label">{{ 'table.badge.delay' | translate }}</span>
+        <span class="totem-badge-value">{{ delayLabel() }}</span>
+      </span>
+    </div>
+
+
+  </div>
+
+  <div style="display: flex; flex-direction: row; gap: 10px; justify-content: center;">
+    <div style="flex:1"
+      matTooltip="{{ (checklist().occurrencesCount ? 'checklistExecution.card.viewOccurrences' : 'checklistExecution.card.noOccurrences') | translate }}">
+      <app-button
+        [icon]="'note_alt'"
+        class="w-full btn-history"
+        [text]="'checklistExecution.card.viewOccurrences' | translate"
+        [variant]="'outline'"
+        [disabled]="!checklist().occurrencesCount"
+        (clicked)="onViewOccurrences()">
+      </app-button>
+    </div>
+    <div style="flex:1">
+      <app-button
+        [icon]="'checklist'"
+        class="w-full"
+        [text]="'actions.view' | translate"
+        [variant]="'outline'"
+        (clicked)="onView(checklist().id)">
+      </app-button>
+    </div>
+  </div>
+
+</mat-card>

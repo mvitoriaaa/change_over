@@ -1,0 +1,40 @@
+.delay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 4px 11px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  .label {
+    font-weight: 500;
+  }
+
+  .value {
+    font-weight: 600;
+  }
+}
+
+.elapsed-badge {
+  background-color: #f1f3f5;
+  color: #495057;
+}
+
+.deadline {
+  background-color: #C8E6C9;
+  color: #2E7D32;
+}
+
+.delay {
+  background-color: #FFF4D4;
+  color: #F9A825;
+}
+
+.critical {
+  background-color: #FFCDD2;
+  color: #C62828;
+}

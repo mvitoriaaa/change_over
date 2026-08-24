@@ -1,0 +1,48 @@
+<app-panel-title [title]="'dashboard.history.title' | translate"/>
+
+<div class="history-card">
+  @if (isLoading()) {
+    <div class="spinner-row">
+      <mat-spinner diameter="32" strokeWidth="3"/>
+    </div>
+  } @else if (entries().length === 0) {
+    <p class="empty-msg">{{ 'dashboard.history.empty' | translate }}</p>
+  } @else {
+    <div class="table-scroll">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>{{ 'table.columns.woSap' | translate }}</th>
+            <th>{{ 'table.columns.partNumber' | translate }}</th>
+            <th>{{ 'table.columns.smtLine' | translate }}</th>
+            <th>{{ 'table.columns.startTime' | translate }}</th>
+            <th>{{ 'table.columns.endTime' | translate }}</th>
+            <th>{{ 'table.columns.totalTime' | translate }}</th>
+            <th>{{ 'table.columns.status' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of entries(); track entry.operationId) {
+            <tr>
+              <td class="col-wo">{{ entry.woSapNumber ?? '—' }}</td>
+              <td>{{ entry.partNumber ?? '—' }}</td>
+              <td>{{ entry.smtLine ?? '—' }}</td>
+              <td>
+                <span class="date-full">{{ entry.startTime | reactiveDate: locale() : dateTimeFormat() }}</span>
+                <span class="date-short">{{ entry.startTime | reactiveDate: locale() : dateTimeFormatShort() }}</span>
+              </td>
+              <td>
+                <span class="date-full">{{ entry.endTime | reactiveDate: locale() : dateTimeFormat() }}</span>
+                <span class="date-short">{{ entry.endTime | reactiveDate: locale() : dateTimeFormatShort() }}</span>
+              </td>
+              <td>{{ $any(entry.actualMinutes) | minutesToTime }}</td>
+              <td>
+                <app-status-toast [status]="Status.FINISHED" [delayTime]="delayTime(entry)"/>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

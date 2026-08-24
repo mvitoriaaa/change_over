@@ -1,0 +1,46 @@
+<div class="analytics-comparison">
+  <div class="header">
+    <h3>{{ title() }}</h3>
+    <p>{{ subtitle() }}</p>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-color legend-color--blue"></span>
+      <span>{{ 'dashboard.COMPARISON.LEGEND.RECOGNIZED' | translate }}</span>
+    </div>
+
+    <div class="legend-item">
+      <span class="legend-color legend-color--orange"></span>
+      <span>{{ 'dashboard.COMPARISON.LEGEND.NEW' | translate }}</span>
+    </div>
+  </div>
+
+  <div class="chart">
+    @for (item of items(); track item.label) {
+      <div class="column">
+        <div class="bars">
+          <div
+            class="bar bar--blue"
+            [style.height.px]="item.recognized">
+          </div>
+
+          <div
+            class="bar bar--orange"
+            [style.height.px]="item.new">
+          </div>
+        </div>
+
+        <span class="label">
+          {{ item.label }}
+        </span>
+      </div>
+    }
+  </div>
+
+  @if (footer()) {
+    <div class="footer">
+      {{ footer() }}
+    </div>
+  }
+</div>

@@ -1,0 +1,63 @@
+<div class="analytics-detail">
+  <h3>{{ title() }}</h3>
+
+  <table>
+    <thead>
+    <tr>
+      <th>{{ 'dashboard.DETAIL.WO_SAP' | translate }}</th>
+      <th>{{ 'dashboard.DETAIL.PART_NUMBER' | translate }}</th>
+      <th>{{ 'dashboard.DETAIL.SMT_LINE' | translate }}</th>
+      <th>{{ 'dashboard.DETAIL.IDENTIFIED_PATTERNS' | translate }}</th>
+      <th>{{ 'dashboard.DETAIL.NEW_OCCURRENCES' | translate }}</th>
+      <th>{{ 'dashboard.DETAIL.SEMANTIC_STATUS' | translate }}</th>
+    </tr>
+    </thead>
+
+    <tbody>
+      @for (item of items(); track item.woSap) {
+        <tr>
+          <td>{{ item.woSap }}</td>
+          <td>{{ item.partNumber }}</td>
+          <td>{{ item.smtLine }}</td>
+
+          <td>
+            @if (item.patterns.length) {
+              <div class="patterns">
+                @for (pattern of item.patterns; track pattern) {
+                  <span class="pattern-chip">
+                    {{ pattern }}
+                  </span>
+                }
+              </div>
+            } @else {
+              <span class="empty-pattern">
+                {{ 'dashboard.DETAIL.NO_PATTERN' | translate }}
+              </span>
+            }
+          </td>
+
+          <td>
+            {{ item.newOccurrences }}
+          </td>
+
+          <td>
+            <span
+              class="status"
+              [class.status--recognized]="item.semanticStatus === 'recognized'"
+              [class.status--partial]="item.semanticStatus === 'partial'"
+              [class.status--new]="item.semanticStatus === 'new'">
+
+              {{
+                item.semanticStatus === 'recognized'
+                  ? ('dashboard.DETAIL.STATUS.RECOGNIZED' | translate)
+                  : item.semanticStatus === 'partial'
+                    ? ('dashboard.DETAIL.STATUS.PARTIAL' | translate)
+                    : ('dashboard.DETAIL.STATUS.NEW' | translate)
+              }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

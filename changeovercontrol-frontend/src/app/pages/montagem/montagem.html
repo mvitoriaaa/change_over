@@ -1,0 +1,87 @@
+<app-page-header
+  [breadcrumbs]="breadcrumbs()"
+  [title]="'Montagem'"
+  [searchPlaceholder]="'search.placeholder' | translate"
+  (searchChange)="onSearchChange($event)">
+  <app-button
+    [text]="'buttons.filters' | translate"
+    [icon]="'filter_alt'"
+    [variant]="'filter'"
+    [isEngaged]="hasActiveFilters()"
+    (clicked)="openFilterModal()">
+  </app-button>
+</app-page-header>
+
+<div class="tabs-and-table-wrapper">
+  <!-- Tabs de navegação: Atual, Histórico e Dashboard -->
+  <div class="tabs-header">
+    <button class="tab-button w-full" [class.active]="activeTab() === 'atual'" (click)="selectTab('atual')">
+      {{ 'tabs.current' | translate }}
+    </button>
+    <button class="tab-button w-full" [class.active]="activeTab() === 'historico'" (click)="selectTab('historico')">
+      {{ 'tabs.history' | translate }}
+    </button>
+    <button class="tab-button w-full" [class.active]="activeTab() === 'dashboard'" (click)="selectTab('dashboard')">
+      Dashboard
+    </button>
+  </div>
+
+  <div class="table-content h-full">
+    <app-table
+      [columns]="currentTableColumns()"
+      [data]="tableData()"
+      [showPagination]="activeTab() !== 'dashboard'"
+      [showMessage]="isLoading()"
+      [length]="totalItems()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      [pageIndex]="pageIndex()"
+      [activeSort]="activeSortForTable()"
+      [rowClassFunction]="getRowClass"
+      [textNotFound]="emptyStateTitle()"
+      (actionClick)="onTableAction($event)"
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChanged($event)">
+
+
+      <!-- Template customizado para os botões Start/Stop -->
+      <ng-template actionButtons columnKey="startStopActions" let-row>
+        @if (row._originalStatus === 'NO_STARTED') {
+          <button
+            [disabled]="row.materialReceived === 0"
+            class="action-button start-button"
+            [title]="row.materialReceived === 0 ? 'Aguardando Material (0%)' : 'Iniciar Montagem'"
+            (click)="handleStartAction(row)">
+            <mat-icon fontSet="material-icons">play_arrow</mat-icon>
+          </button>
+        } @else if (row._originalStatus === 'IN_PROGRESS') {
+          <button
+            class="action-button stop-button"
+            title="Finalizar Montagem"
+            (click)="handleStopAction(row)">
+            <mat-icon fontSet="material-icons">stop</mat-icon>
+          </button>
+        }
+      </ng-template>
+    </app-table>
+  </div>
+</div>
+
+<!-- Modal de aviso de prioridade (PRIMEIRO) -->
+@if (isPriorityWarningModalVisible()) {
+  <app-modal-priority-warning
+    [isVisible]="isPriorityWarningModalVisible()"
+    [currentPriority]="selectedWo ? (selectedWo['priority'] || 0) : 0"
+    [higherPriorityItems]="higherPriorityItems()"
+    (close)="handlePriorityWarningClose($event)"
+  />
+}
+
+<!-- Modal de confirmação de início de montagem (SEGUNDO) -->
+@if (isConfirmModalVisible()) {
+  <app-modal-reorder-confirm
+    [isVisible]="isConfirmModalVisible()"
+    [priority]="selectedWo ? (selectedWo['priority'] || 0) : 0"
+    (confirm)="handleConfirmModalConfirm($event)"
+  />
+}

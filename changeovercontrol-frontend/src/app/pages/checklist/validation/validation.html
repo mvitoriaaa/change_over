@@ -1,0 +1,8 @@
+<app-cadastro
+  [(checklistEdit)]="checklist"
+  [isEditMode]="'review'"
+  (onEdit)="saveEdit($event)"
+  [approve]="true"
+  (formChanged)="onFormChanged($event)"
+  [title]="'checklist.cadastro.approvalTitle' | translate">
+</app-cadastro>

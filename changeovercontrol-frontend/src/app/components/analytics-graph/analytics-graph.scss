@@ -1,0 +1,122 @@
+.analytics-graph {
+  padding: 1rem;
+
+  border: 1px solid #dce1ea;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.header {
+  margin-bottom: 1rem;
+
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #132a63;
+  }
+
+  p {
+    margin-top: .5rem;
+    color: #7c8aa5;
+    font-size: 0.85rem;
+  }
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 220px 1fr 40px;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: .75rem;
+}
+
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+}
+
+.badge {
+  background: #132a63;
+  color: white;
+
+  border-radius: 4px;
+
+  font-size: .75rem;
+  font-weight: 600;
+
+  padding: .2rem .6rem;
+
+  white-space: nowrap;
+}
+
+.item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #6d7890;
+  font-size: .85rem;
+}
+
+.bar-track {
+  height: 10px;
+  background: #edf1f5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.value {
+  text-align: right;
+  font-weight: 500;
+  color: #1e2d5c;
+  white-space: nowrap;
+}
+
+.footer {
+  margin-top: 1rem;
+  font-size: .8rem;
+  font-style: italic;
+  color: #7c8aa5;
+}
+
+:host ::ng-deep .p-tooltip .p-tooltip-text {
+  background: #132A63 !important;
+  color: #FFFFFF !important;
+
+  border-radius: 8px;
+  padding: 0.75rem;
+
+  max-width: 280px;
+
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+:host ::ng-deep .p-tooltip.p-tooltip-top .p-tooltip-arrow {
+  border-top-color: #132A63 !important;
+}
+
+:host ::ng-deep .p-tooltip.p-tooltip-bottom .p-tooltip-arrow {
+  border-bottom-color: #132A63 !important;
+}
+
+:host ::ng-deep .p-tooltip.p-tooltip-left .p-tooltip-arrow {
+  border-left-color: #132A63 !important;
+}
+
+:host ::ng-deep .p-tooltip.p-tooltip-right .p-tooltip-arrow {
+  border-right-color: #132A63 !important;
+}
+
+:host ::ng-deep .p-tooltip {
+  --p-tooltip-background: #132A63;
+  --p-tooltip-color: #FFFFFF;
+}

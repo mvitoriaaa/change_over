@@ -1,0 +1,5 @@
+<app-cadastro
+  [(checklistEdit)]="checklist"
+  [isEditMode]="isView? 'view' : 'edit'"
+  (onEdit)="saveEdit($event)">
+</app-cadastro>

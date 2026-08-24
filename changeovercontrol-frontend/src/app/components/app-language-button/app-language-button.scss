@@ -1,0 +1,15 @@
+@use '../../../typography' as *;
+
+.language-container {
+  border-radius: 6px;
+  border: 1px solid #B7BEC3;
+  background: #FFF;
+  min-width: 80px;
+  padding: 6px 12px;
+}
+
+.language-text {
+  @include body-b3-semibold;
+  min-width: 45px;
+  color: #003E85 !important;
+}

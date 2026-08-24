@@ -1,0 +1,42 @@
+@if (isOpen()) {
+  <div class="user-menu-dropdown">
+
+    <div class="flex align-items-center gap-2 profile-header">
+      <div class="icon-profile">{{ userInitials() }}</div>
+      <span class="font-bold text-800">{{ userName() }}</span>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="flex flex-column profile-info">
+      <div class="profile-section">
+        <span class="user-info-label">{{ 'profileCard.registration' | translate }}</span>
+        <div class="text-sm text-800">{{ userRegistration }}</div>
+      </div>
+      <div class="profile-section">
+        <span class="user-info-label">{{ 'profileCard.email' | translate }}</span>
+        <div class="text-sm text-800" [innerHTML]="userEmailHtml"></div>
+      </div>
+      <div class="profile-section">
+        <span class="user-info-label">{{ 'profileCard.profile' | translate }}</span>
+        <div class="text-sm text-800 role-names">{{ userRoleNames }}</div>
+      </div>
+      @if (userDepartments) {
+        <div class="profile-section">
+          <span class="user-info-label">{{ 'profileCard.department' | translate }}</span>
+          <div class="text-sm text-800">{{ userDepartments }}</div>
+        </div>
+      }
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="flex flex-column profile-logout">
+      <button class="menu-button profile-button" (click)="openDialog()">
+        <mat-icon>logout</mat-icon>
+        {{ 'profileCard.logout' | translate }}
+      </button>
+    </div>
+
+  </div>
+}

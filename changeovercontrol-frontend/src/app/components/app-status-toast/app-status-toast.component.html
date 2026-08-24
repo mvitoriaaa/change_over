@@ -1,0 +1,7 @@
+@let vm = viewModel();
+@if(vm) {
+  <div class="status-toast" [ngClass]="vm.cssClass">
+    <mat-icon class="status-icon" fontSet="material-symbols-outlined">{{ vm.icon }}</mat-icon>
+    <span>{{ ('status.' + vm.text) | translate }}</span>
+  </div>
+}

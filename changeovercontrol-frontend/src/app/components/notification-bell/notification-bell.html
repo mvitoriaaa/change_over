@@ -1,0 +1,55 @@
+<div class="bell-wrapper">
+  <button
+    mat-icon-button
+    class="bell-button"
+    (click)="togglePanel($event)"
+    [attr.aria-label]="'main.notifications' | translate"
+  >
+    <mat-icon>notifications</mat-icon>
+    @if (unreadCount() > 0) {
+      <span class="custom-badge">{{ badgeLabel() }}</span>
+    }
+  </button>
+
+  @if (isOpen()) {
+    <div
+      class="notification-panel"
+      [style.top.px]="panelTop()"
+      [style.right.px]="panelRight()"
+      (click)="onPanelClick($event)"
+    >
+      <div class="panel-arrow"><div class="panel-arrow-inner"></div></div>
+      <div class="panel-body">
+        @if (isLoading()) {
+          <div class="empty-state">{{ 'notifications.loading' | translate }}</div>
+        } @else if (notifications().length === 0) {
+          <div class="empty-state">{{ 'notifications.empty' | translate }}</div>
+        } @else {
+          @for (n of notifications(); track n.recipientId) {
+            <div class="notification-item" [ngClass]="{'unread': !n.readAt}">
+              <div class="notification-content">
+                <div class="notification-subject" [innerHTML]="(isPt()?n.message:n.messageEn) | whatsappFormat"></div>
+                <div class="notification-date">{{ n.createdAt | date:dateFormat() }}</div>
+              </div>
+              <button
+                class="read-btn"
+                [class.read-btn--done]="!!n.readAt"
+                (click)="markAsRead(n, $event)"
+                [disabled]="!!n.readAt"
+                [attr.aria-label]="'notifications.markRead' | translate"
+              >
+                <mat-icon>check</mat-icon>
+              </button>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="panel-footer">
+        <a class="see-all-link" [routerLink]="['/change-over-control/notifications']" (click)="isOpen.set(false)">
+          {{ 'notifications.seeAll' | translate }}
+        </a>
+      </div>
+    </div>
+  }
+</div>

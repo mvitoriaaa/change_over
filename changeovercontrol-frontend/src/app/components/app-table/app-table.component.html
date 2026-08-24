@@ -1,0 +1,237 @@
+<section class="flex flex-column flex-grow-1 flex-shrink-1 h-1rem overflow-auto">
+  <table mat-table [dataSource]="data()">
+    <tr mat-header-row *matHeaderRowDef="displayedColumns(); sticky:true"></tr>
+
+    @for (column of columns(); track column.key) {
+      <ng-container [matColumnDef]="column.key">
+        <th mat-header-cell *matHeaderCellDef [class.borderRounded]="isEditable()" [class.align-left]="column.align === 'left'" [style.width]="column.width || null" [style.text-align]="column.align || null">
+          <div class="header-content" [ngClass]="{ 'header-sort-active': activeSort()?.[column.key] }" [style.justify-content]="column.align === 'left' ? 'flex-start' : column.align === 'right' ? 'flex-end' : null">
+                  <span
+                    [ngClass]="{'disable-color': column.key !== 'priority' && activeSort()?.[column.key] === 'desc'}"
+                  >{{ column.label | translate }}</span>
+
+            @if (column.sortable) {
+              <button mat-icon-button
+                      [matMenuTriggerFor]="sortMenu"
+                      [ngClass]="{'disable-color': !(column.key === 'priority' || column.key === 'workOrderPriority')  && activeSort()?.[column.key] === 'desc'}"
+                      #sortTrigger="matMenuTrigger"
+                      class="sort-icon-button">
+                <mat-icon>{{ sortTrigger.menuOpen ? 'arrow_drop_up' : 'arrow_drop_down' }}</mat-icon>
+              </button>
+
+              <mat-menu #sortMenu="matMenu" class="sort-panel">
+                @if (column.key === 'dataAbertura' || column.key === 'dataFinalizacao' || column.key === 'dataCarregamento' || column.key === 'revisionDate') {
+                  @for (option of dateSortOptions(); track option.value) {
+                    <button mat-menu-item (click)="onSortChange(column.key, option.value)">
+                      <span [class.sorted]="activeSort()?.[column.key] === option.value">{{ option.viewValue }}</span>
+                    </button>
+                  }
+                } @else {
+                  @for (option of numericSortOptions(); track option.value) {
+                    <button mat-menu-item (click)="onSortChange(column.key, option.value)">
+                      <span [class.sorted]="activeSort()?.[column.key] === option.value">{{ option.viewValue }}</span>
+                    </button>
+                  }
+                }
+                @if (activeSort()?.[column.key] && (column.key === 'quantidade' || column.key === 'priority' || column.key === 'workOrderPriority')) {
+                  <button mat-menu-item class="clear-sort-button" (click)="onSortChange(column.key, 'clear')">
+                    <span>{{ clearSortText() }}</span>
+                  </button>
+                }
+              </mat-menu>
+            }
+          </div>
+        </th>
+
+        <td mat-cell *matCellDef="let row" class="rows-table" [class.align-left]="column.align === 'left'" [style.width]="column.width || null" [style.text-align]="column.align || null">
+          @switch (column.type) {
+            @case ('action') {
+              @if (actionButtonsDict()[column.key] === undefined) {
+                <div class="action-buttons">
+                  <button mat-icon-button class="flex flex-column align-items-center justify-content-center"
+                          (click)="onActionClick('view', row)"
+                          [matTooltip]="'table.actions.view' | translate"
+                          matTooltipPosition="above">
+                    <mat-icon fontSet="material-icons-outlined">visibility</mat-icon>
+                  </button>
+                </div>
+              } @else {
+                <div class="action-buttons">
+                  <ng-container [ngTemplateOutlet]="actionButtonsDict()[column.key].template"
+                                [ngTemplateOutletContext]="{$implicit: row}"/>
+                </div>
+              }
+
+            }
+            @case ('checklist') {
+              <div class="action-buttons">
+
+                <button mat-icon-button class="flex flex-column align-items-center justify-content-center"
+                        [matTooltip]="'table.checklist.duplicate' | translate"
+                        matTooltipPosition="above"
+                        (click)="onDuplicateChecklist(row)">
+                  <mat-icon fontSet="material-icons-outlined">content_copy</mat-icon>
+                </button>
+
+                <button mat-icon-button class="flex flex-column align-items-center justify-content-center"
+                        (click)="onVisibilityChecklist('review', row)"
+                        [matTooltip]="'table.checklist.review' | translate"
+                        matTooltipPosition="above"
+                        disabled="{{(row.status !== 'PENDING' && row.status !== 'APPROVED') || row.enable === false}}">
+                  <mat-icon fontSet="material-icons-outlined"
+                            [style.color]="getIconMaterialColor(row)"
+                  >assignment
+                  </mat-icon>
+                </button>
+
+                <button mat-icon-button class="flex flex-column align-items-center justify-content-center"
+                        (click)="onVisibilityChecklist('edit', row)"
+                        [matTooltip]="'table.checklist.edit' | translate"
+                        matTooltipPosition="above" disabled="{{row.status === 'PENDING' || row.status === 'APPROVED' || row.isDefaultTemplate}}">
+                  <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
+                </button>
+                <button mat-icon-button class="flex flex-column align-items-center justify-content-center"
+                        (click)="onVisibilityChecklist('view', row)"
+                        [matTooltip]="'table.actions.view' | translate"
+                        matTooltipPosition="above">
+                  <mat-icon fontSet="material-icons-outlined">visibility</mat-icon>
+                </button>
+                <mat-slide-toggle class="flex flex-column align-items-center justify-content-center"
+                                  [checked]="row.enable"
+                                  (change)="onStatusToggle(row, $event.checked)"
+                                  [matTooltip]="'table.actions.toggle_status' | translate"
+                                  matTooltipPosition="above">
+                </mat-slide-toggle>
+              </div>
+            }
+            @case (Status) {
+              <app-status-toast
+                [status]="row[column.key]"
+                [delayTime]="row.delayTime || row.atraso || 0">
+              </app-status-toast>
+            }
+            @case ('priority') {
+
+              <mat-select
+                class="select-priority"
+                [value]="row.priority"
+                [disabled]="row.priority === null"
+                [ngClass]="getPriorityClass(row.priority)"
+                (selectionChange)="onPriorityChange($event, row)"
+                panelClass="priority-panel"
+              >
+                @for (priority of priorities; track priority.value) {
+                  <mat-option [value]="priority.value">{{ priority.viewValue }}</mat-option>
+                }
+              </mat-select>
+            }
+            @case ('date') {
+              @if (customCellsDict()[column.key] === undefined) {
+                {{ row[column.key] | reactiveDate: lang.locale() : lang.dateFormat() }}
+              } @else {
+                <ng-container [ngTemplateOutlet]="customCellsDict()[column.key].template"
+                              [ngTemplateOutletContext]="{$implicit: row}"/>
+              }
+            }
+            @case ('date-time') {
+              @if (customCellsDict()[column.key] === undefined) {
+                {{ row[column.key] | reactiveDate: lang.locale() : dateTimeFormat() }}
+              } @else {
+                <ng-container [ngTemplateOutlet]="customCellsDict()[column.key].template"
+                              [ngTemplateOutletContext]="{$implicit: row}"/>
+              }
+            }
+            @case ('time') {
+              <span>{{ row[column.key] | minutesToTime }}</span>
+
+            }
+            @case ('no-edited') {
+              <mat-select
+                class="view-priority"
+                [disabled]="true"
+                [value]="row[column.key]"
+                [ngClass]="getPriorityClass(row[column.key])"
+                (selectionChange)="onPriorityChange($event, row)"
+                [class.cancelled-select]="row.status === 'CANCELLED'"
+                panelClass="priority-panel">
+                @for (priority of priorities; track priority.value) {
+                  <mat-option [value]="priority.value">{{ priority.viewValue }}</mat-option>
+                }
+              </mat-select>
+            }
+            @case ('icon-check-circle') {
+              <div class="icon-cell">
+                @if (row[column.key] === true || row[column.key] === 'Sim') {
+                  <mat-icon class="material-symbols-outlined">check_circle</mat-icon>Sim
+                } @else if (row[column.key] === false || row[column.key] === 'Não') {
+                  <mat-icon class="cancel-icon">highlight_off</mat-icon>Não
+                } @else {
+                  -
+                }
+              </div>
+            }
+            @case ('percentage') {
+              <div class="card">
+                <p-progress-bar
+                  [value]="row[column.key]"
+                  [matTooltip]="'table.progress.delivered' | translate: { value: row[column.key] }"
+                  matTooltipPosition="above"
+                >
+                  <ng-template let-value>
+                    <span>{{ value }}%</span>
+                  </ng-template>
+                </p-progress-bar>
+              </div>
+            }
+            @default {
+              @if (customCellsDict()[column.key] === undefined) {
+                {{ row[column.key] }}
+              } @else {
+                <div>
+                  <ng-container [ngTemplateOutlet]="customCellsDict()[column.key].template"
+                                [ngTemplateOutletContext]="{$implicit: row}"/>
+                </div>
+              }
+            }
+          }
+        </td>
+      </ng-container>
+    }
+    <tr mat-row
+        *matRowDef="let row; columns: displayedColumns();"
+        [class]="getRowClass(row)"
+        [attr.data-row-id]="row.id">
+    </tr>
+
+  </table>
+
+  @if (showMessage()) {
+    <div class="flex flex-1 flex-row h-full align-items-center justify-content-center">
+      <mat-spinner></mat-spinner>
+    </div>
+
+  }
+  @if (!showMessage() && data().length < 1) {
+    <div class="flex flex-1 flex-column h-full align-items-center justify-content-center bg-white mt-2">
+      <img src="/assets/nao-encontrado.png" alt="empty table" class="w-2">
+      <p class="not-found">{{ textNotFound() }}</p>
+    </div>
+  }
+
+</section>
+
+<mat-paginator
+  [length]="length()"
+  [pageSize]="pageSize()"
+  [pageIndex]="pageIndex()"
+  [pageSizeOptions]="pageSizeOptions()"
+  (page)="onPageChange($event)"
+  showFirstLastButtons
+  class="custom-paginator flex-shrink-1 pb-2 pt-2 w-full mb-2">
+</mat-paginator>
+
+
+
+
+
+

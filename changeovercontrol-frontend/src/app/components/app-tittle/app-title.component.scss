@@ -1,0 +1,8 @@
+@use '../../../typography' as *;
+
+h2{
+  @include body-b2-semibold;
+  margin-bottom: 10px;
+  margin-top: 0;
+  color: #142936;
+}

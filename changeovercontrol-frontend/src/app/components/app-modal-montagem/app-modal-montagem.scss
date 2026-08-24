@@ -1,0 +1,63 @@
+
+::ng-deep .mat-mdc-dialog-inner-container {
+  height: 322px;
+  width: 545px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.title {
+  font-size: 25px;
+  font-weight: 600;
+  margin-top: 40px;
+  margin-bottom: 10px;
+  color: #000000;
+  text-align: center;
+  display: block;
+}
+
+// Estilização para o texto em itálico (tag i)
+.subtitle-text {
+  color: #000000 !important;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+  padding: 0;
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+.button-modal {
+  width: 132px !important;
+  height: 48px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ::ng-deep .custom-button {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+// Oculta as setas (spinners) do input number
+
+// Para Chrome, Safari, Edge, Opera (Webkit browsers)
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+// Para Firefox
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+
+
+
+
+

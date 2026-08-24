@@ -1,0 +1,77 @@
+<div class="totem-brand-header">
+  <img src="assets/logoFoxconn.png" alt="Foxconn" class="totem-brand-foxconn" />
+  <div class="totem-brand-divider"></div>
+  <img src="assets/changeover_logo.png" alt="Change Over Control" class="totem-brand-logo" />
+  <div class="totem-brand-actions flex align-items-center gap-2 ml-auto">
+    <app-language-button />
+    <app-button
+      [text]="'login.title' | translate"
+      icon="person"
+      variant="primary"
+      (clicked)="onLoginClick()"
+    />
+  </div>
+</div>
+
+<header id="execution-header" class="mb-4">
+  <app-totem-checklist-header
+    [(searchTerm)]="searchTerm"
+    (searchTermChange)="onFilter()"
+  />
+</header>
+
+<main id="execution-main" class="h-full">
+  <div id="execution-card-container" class="card-container scrollable-container h-full">
+
+        @defer (when checklistExecution() ){
+          <section id="execution-details-section" class="pt-2">
+          <app-totem-checklist-details
+            [checklistExecution]="checklistExecution()!"
+            [totalReports]="totalProgress()!.totalReports"
+            [totalReportsSolved]="totalProgress()!.totalReportsSolved"
+            [totalReportsUnsolved]="totalProgress()!.totalReportsUnsolved"
+            [itemsToGo]="totalProgress()!.itemsToGo"
+            [progressValue]="totalProgress()!.progress"
+            [totalOccurrences]="totalProgress()!.totalOccurrences"
+          />
+          </section>
+          <section class="checklist-accordion-section mt-3">
+            <app-totem-checklist-accordion
+              [checklist]="checklistExecution()!">
+            </app-totem-checklist-accordion>
+          </section>
+
+          @if (checklistExecution()!.flowTitle && checklistExecution()!.autoScaleParticipants?.length) {
+            <section class="checklist-accordion-section mt-3">
+              <app-escalation-accordion
+                [flowTitle]="checklistExecution()!.flowTitle!"
+                [participants]="checklistExecution()!.autoScaleParticipants!"
+              />
+            </section>
+          }
+
+          <section id="execution-items-section">
+            <app-totem-checklist-items
+              [(itemsOkDict)]="itemsOkDict"
+              [(results)]="results"
+              [showItems]="showResults()"
+              [readonly]="true"
+            />
+          </section>
+    } @placeholder (minimum 1000ms) {
+      <div id="execution-loading" class="flex flex-1 flex-column h-full align-items-center justify-content-center">
+        <mat-spinner></mat-spinner>
+        <p id="execution-loading-text" class="p-2 text-loading">{{ 'checklistExecution.loadingChecklist' | translate }}</p>
+      </div>
+    }
+  </div>
+  <footer id="execution-footer" class="mt-4 flex gap-2 justify-content-end align-items-center">
+    <app-button
+      id="btn-back-execution"
+      [text]="'checklistExecution.buttons.back' | translate"
+      [icon]="'arrow_back'"
+      variant="cancel"
+      routerLink="/totem"
+    />
+  </footer>
+</main>

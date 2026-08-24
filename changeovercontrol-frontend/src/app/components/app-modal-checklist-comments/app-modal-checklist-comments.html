@@ -1,0 +1,77 @@
+<div class="dialog-header">
+  <h2 class="title">Comentários</h2>
+
+  <button mat-icon-button class="close-btn" (click)="closeModal()">
+    <mat-icon>close</mat-icon>
+  </button>
+
+</div>
+
+<mat-dialog-actions>
+
+  <div class="flex flex-column w-full px-5" [style.height]="'440px'" [style.justify-content]="!data.viewOnly && comments.length === 0 ? 'center' : 'flex-start'" [style.align-items]="'flex-start'">
+
+    @if (!data.viewOnly && !data.isApproved) {
+
+      <div class="info-container">
+        <div class="info-text">
+          <p style="font-size: 18px">Informe o ajuste a ser realizado.</p>
+        </div>
+      </div>
+
+      <div class="form-container">
+        <mat-form-field class="input-field">
+          <mat-label>Descrição do ajuste*</mat-label>
+          <input matInput maxlength="150" [(ngModel)]="commentText" [disabled]="!!data.isApproved" />
+          <mat-hint class="hint-style" align="start">Máx. 150 caracteres / min. 5</mat-hint>
+        </mat-form-field>
+
+        <app-button
+          class="button-check"
+          [text]="''"
+          [icon]="'check'"
+          [disabled]="!!data.isApproved || !commentText || commentText.trim().length < 5"
+          (click)="addComment()"
+        >
+        </app-button>
+      </div>
+    }
+
+    @if (data.isApproved) {
+      <div class="flex flex-1 flex-column w-full align-items-center justify-content-center bg-white">
+        <img src="/assets/nao-encontrado.png" alt="empty table" class="w-2">
+        <p class="not-found">{{ textNotFound() }}</p>
+      </div>
+    }
+
+    @if (!data.isApproved) {
+      @if (comments.length > 0) {
+        <div class="header">
+          <div class="cell">Nome</div>
+          <div class="cell">Comentário</div>
+        </div>
+      }
+
+      @if (comments.length === 0) {
+        <div class="flex flex-1 flex-column w-full align-items-center justify-content-center bg-white">
+          <img src="/assets/nao-encontrado.png" alt="empty table" class="w-2">
+          <p class="not-found">{{ textNotFound() }}</p>
+        </div>
+      }
+
+      @if (comments.length > 0) {
+        <div class="list-container" [class.view-only]="data.viewOnly">
+          @for (comment of comments; track comment.id) {
+            <div class="comment-item">
+              <span class="comment-author">{{ comment.createdByName }}</span>
+              <p class="comment-text">{{ comment.comment }}</p>
+            </div>
+            <hr class="comment-divider" />
+          }
+        </div>
+      }
+    }
+
+  </div>
+
+</mat-dialog-actions>

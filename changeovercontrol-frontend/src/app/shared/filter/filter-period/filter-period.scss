@@ -1,0 +1,157 @@
+@use '@angular/material' as mat;
+@use '../../../../typography' as *;
+@use '../../../../variables' as *;
+
+.time-section {
+  display: flex;
+
+  .times-picker {
+    width: 45%;
+
+    &:first-child {
+      margin-right: auto;
+    }
+
+    &:last-child {
+      margin-left: auto;
+    }
+
+    input {
+      color: $primary-color;
+    }
+
+    .mat-icon[matSuffix] {
+      color: $primary-color;
+      cursor: pointer;
+      transition: color 0.2s ease, opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+}
+
+// Ícone rotacionado
+.rotated {
+  transform: rotate(180deg);
+  transition: transform 150ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.date-input {
+  input {
+    color: $primary-color;
+    cursor: pointer;
+  }
+
+  ::ng-deep {
+    // Esta é a regra principal que resolve o problema
+    .mat-mdc-text-field-wrapper {
+      cursor: pointer !important;
+    }
+  }
+
+  &.disabled-range {
+    input {
+      cursor: default;
+    }
+
+    ::ng-deep .mat-mdc-text-field-wrapper {
+      cursor: default !important;
+    }
+  }
+
+  ::ng-deep {
+
+    .mat-date-range-input-separator {
+      color: transparent;
+      transition: color 0.2s ease;
+    }
+  }
+
+  &:not(.has-dates) {
+    ::ng-deep {
+      .mat-date-range-input-container {
+        display: flex !important;
+        width: 100% !important;
+      }
+
+      .mat-date-range-input-separator,
+      .mat-date-range-input-end-wrapper {
+        display: none !important;
+      }
+
+      .mat-date-range-input-wrapper {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .mat-date-range-input-inner,
+      .mat-date-range-input-mirror {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+      }
+    }
+  }
+
+  // Quando há dados selecionados
+  &.has-dates {
+    ::ng-deep .mat-date-range-input-separator {
+      color: $primary-color;
+      transition: color 0.2s ease;
+    }
+
+    ::ng-deep .mat-datepicker-toggle-default-icon {
+      color: $primary-color;
+      transition: color 0.2s ease;
+    }
+
+    .input-field {
+      background-color: red;
+    }
+
+    .mat-icon[matSuffix] {
+      color: $primary-color;
+      cursor: pointer;
+      transition: color 0.2s ease, opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+}
+
+::ng-deep .mat-mdc-select-value {
+  font-family: $font-family-general-sans !important;
+  font-size: $font-size-sm !important;
+  font-weight: $font-weight-medium !important;
+}
+
+.times-picker-icon {
+  color: #343330;
+
+  &.filled {
+    color: $primary-color;
+    animation: fillPulse 0.3s ease-out;
+  }
+}
+
+mat-label {
+  @include body-b3-medium;
+}
+
+::ng-deep .mat-mdc-form-field-label {
+  font-family: $font-family-general-sans !important;
+  font-size: $font-size-sm !important;
+  font-weight: $font-weight-medium !important;
+  line-height: $line-height-100 !important;
+  letter-spacing: $letter-spacing-0 !important;
+}
+
+::ng-deep .mat-mdc-select-value {
+  font-family: $font-family-general-sans !important;
+  font-size: $font-size-sm !important;
+  font-weight: $font-weight-medium !important;
+}

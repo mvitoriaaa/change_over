@@ -1,0 +1,18 @@
+<div class="kpi-card" [style.--accent]="accentColor()">
+  <div class="card-header">
+    <span class="card-title">{{ title() }}</span>
+    <div class="card-icon" [style.background]="accentColor() + '1a'">
+      <mat-icon [style.color]="accentColor()">{{ iconName() }}</mat-icon>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <mat-spinner diameter="36" strokeWidth="3"/>
+  } @else {
+    <div class="card-value" [style.color]="accentColor()">{{ value() }}</div>
+  }
+
+  @if (subtitle()) {
+    <div class="card-subtitle">{{ subtitle() }}</div>
+  }
+</div>

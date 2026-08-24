@@ -1,0 +1,39 @@
+<div class="flex flex-column md:justify-content-between md:flex-row">
+  <div>
+    <app-breadcrumb [breadcrumbs]="breadcrumbs()"/>
+    <app-title
+      [title]="
+    (tabIndex() === 0
+      ? 'dashboard.title'
+      : 'dashboard.analytics'
+      ) | translate"
+    >
+    </app-title>
+  </div>
+
+  <div class="tab-selector-wrapper mt-3 md:mt-0">
+    <div class="tab-pill-track">
+      <div class="tab-pill-slide" [style.transform]="'translateX(' + (tabIndex() * 100) + '%)'"></div>
+      <button class="tab-btn" [class.active]="tabIndex() === 0" (click)="tabIndex.set(0)">
+        {{ 'dashboard.tabs.changeover' | translate }}
+      </button>
+      <button class="tab-btn" [class.active]="tabIndex() === 1" (click)="tabIndex.set(1)">
+        {{ 'dashboard.tabs.analytics' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+@switch (tabIndex()) {
+  @case (0) {
+    <app-dashboard-changeover-home/>
+  }
+  @case (1) {
+    <app-analytics/>
+  }
+  @default {
+    <app-dashboard-changeover-home/>
+  }
+}

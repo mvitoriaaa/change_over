@@ -1,0 +1,70 @@
+<app-title [title]="title"></app-title>
+
+<div class="flex align-items-end gap-3 pb-3 flex-wrap">
+  <app-searchbar
+    class="flex-1"
+    style="min-width: 250px; max-width: 30rem;"
+    [placeholder]="'warehouse.searchPlaceholder' | translate"
+    (searchChange)="onSearchChange($event)">
+  </app-searchbar>
+
+  <app-button
+    [text]="'buttons.filters' | translate"
+    [icon]="'filter_alt'"
+    [variant]="'filter'"
+    [isEngaged]="hasActiveFilters()"
+    (clicked)="openFilterModal()">
+  </app-button>
+</div>
+
+
+<div class="tabs-and-table-wrapper">
+  <div class="tabs-header">
+    <button class="tab-button w-full" [class.active]="activeTab() === 'atual'" (click)="selectTab('atual')">{{ 'tabs.current' | translate }}
+    </button>
+    <button class="tab-button w-full" [class.active]="activeTab() === 'historico'" (click)="selectTab('historico')">
+      {{ 'tabs.history' | translate }}
+    </button>
+  </div>
+
+  <div class="table-content h-full">
+    <app-table
+      [textNotFound]="notFoundtxt()"
+      [showMessage]="isLoading()"
+      [columns]="currentTableColumns()"
+      [data]="tableData()"
+      [showPagination]="true"
+      [length]="totalItemsFromServer()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      [pageIndex]="pageIndex()"
+      [activeSort]="activeSortForTable()"
+      (actionClick)="onTableAction($event)"
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChanged($event)">
+      >
+
+      <ng-template actionButtons columnKey="delivery" let-row>
+        <button
+          [disabled]="row.id === null || row.wfGenerated === false"
+          mat-icon-button
+          (click)="handleDeliveryAction(row)"
+          [matTooltip]="'warehouse.deliveryTooltip' | translate"
+          matTooltipPosition="above"
+        >
+          <mat-icon class="material-symbols-outlined">delivery_truck_speed</mat-icon>
+        </button>
+      </ng-template>
+
+    </app-table>
+  </div>
+</div>
+
+@if (isDeliveryModalVisible()) {
+  <app-modal-delivery
+    [isVisible]="isDeliveryModalVisible()"
+    [priority]="conflictingPriority()"
+    (close)="handleDeliveryModalClose()"
+    (confirm)="handleDeliveryModalConfirm($event)"
+  ></app-modal-delivery>
+}

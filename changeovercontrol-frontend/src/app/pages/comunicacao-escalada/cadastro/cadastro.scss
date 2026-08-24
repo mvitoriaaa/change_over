@@ -1,0 +1,309 @@
+@use '../../../../typography' as *;
+
+.flex-2 {
+  flex: 2 1 0;
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+}
+
+.custom-badge {
+  background-color: #081234;
+  color: #fff;
+  font-weight: 450;
+  font-size: 14px;
+  padding: 6px 20px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.divider-line {
+  flex-grow: 1;
+  height: 2px;
+  background-color: #081234;
+  border-radius: 1px;
+}
+
+.card-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+  box-sizing: border-box;
+  background-color: #fff;
+  padding: 24px 32px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgb(32 33 36 / 0.28);
+  margin-top: 20px;
+  font-family: 'Roboto', sans-serif;
+  color: #202124;
+}
+
+.scrollable-container {
+  max-height: calc(100% - 68px);
+  overflow-y: auto;
+}
+
+footer.footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+
+  app-button {
+    height: 36px;
+    width: 120px;
+    display: flex;
+
+    ::ng-deep {
+      .filter-button, .primary-button, button {
+        height: 100% !important;
+        width: 100% !important;
+        min-width: unset !important;
+        padding: 0 16px !important;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+      }
+    }
+  }
+}
+
+.custom-mat-form-field {
+  font-size: 4px;
+  width: 260px !important;
+  max-width: 100% !important;
+  height: 72px !important;
+  margin-bottom: -4.5px !important;
+}
+
+// Aprovação sequencial: label acima, radio buttons em coluna
+.sequential-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.sequential-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+// mat-form-field dentro da linha de inputs ocupa flex-1 naturalmente;
+// apenas forçamos a altura mínima para alinhar com o dropdown
+mat-form-field.flex-1 {
+  height: 78px;
+}
+
+// Botão check
+.button-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ::ng-deep button {
+    height: 48px !important;
+    width: 48px !important;
+  }
+}
+
+.title-card {
+  @include body-b1-semibold;
+  color: #0077FF;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.search-icon {
+  font-size: 24px;
+  margin-top: 2px;
+
+  &.disabled-icon {
+    color: gray;
+    opacity: 0.5;
+  }
+}
+
+::ng-deep.input-flux-name {
+  height: 76px !important;
+
+  .mat-mdc-form-field-hint-wrapper {
+    padding: 0;
+  }
+}
+
+
+// ─────────────────────────────────────────────
+// Tabelas — grid por modo
+// ─────────────────────────────────────────────
+// Escalada: drag | seq | nivel | func | dept | atraso | celular | email | ações
+.table-escalada {
+  .header, .row {
+    grid-template-columns: 40px 0.7fr 1fr 1.4fr 1.1fr 0.8fr 1.1fr 1.4fr 90px;
+  }
+}
+
+// Approval com sequência: drag | seq | tipo | func | dept | celular | email | ações
+.table-approval-seq {
+  .header, .row {
+    grid-template-columns: 40px 0.8fr 1fr 1.5fr 1.2fr 1.2fr 1.5fr 90px;
+  }
+}
+
+// Approval sem sequência: drag | tipo | func | dept | celular | email | ações
+.table-approval {
+  .header, .row {
+    grid-template-columns: 40px 1fr 1.5fr 1.2fr 1.2fr 1.5fr 90px;
+  }
+}
+
+.header,
+.row {
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.header {
+  background: #ffffff;
+  font-weight: 450;
+  color: #003E85;
+  border-bottom: 1px solid #003E85;
+  text-align: center;
+}
+
+.header .cell {
+  color: #003E85;
+}
+
+.row {
+  height: 50px;
+  background: white;
+  border-top: 1px solid #e1e4e8;
+  cursor: grab;
+  padding: 8px 12px;
+  color: #212121;
+  text-align: center;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background: #f5f9ff;
+  color: #0064D6 !important;
+}
+
+.row .cell {
+  transition: color 0.3s;
+}
+
+.row:hover .cell {
+  color: #0064D6 !important;
+}
+
+.row.cdk-drag-preview {
+  background: #f0f3f7;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.row.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+.cell {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.cell.id {
+  color: #1a73e8;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.cell.acoes span {
+  font-size: 20px;
+  cursor: pointer;
+  margin-right: 12px;
+  color: #212121;
+}
+
+.cell.acoes .material-symbols-outlined:hover {
+  background-color: #0064D6;
+  color: #ffffff !important;
+  padding: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cell.acoes span:last-child {
+  margin-right: 0;
+}
+
+.cell.acoes span:hover {
+  color: #0064D6;
+}
+
+.row .cell.sequencia {
+  color: #1a73e8;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.drag-handle {
+  font-size: 20px;
+  color: #5f6368;
+  margin-right: 15px;
+  cursor: grab;
+  vertical-align: middle;
+}
+
+.row:hover .drag-handle {
+  color: #0064D6 !important;
+}
+
+.drag-handle:hover {
+  color: #0064D6 !important;
+}
+
+::ng-deep .button-icon {
+  font-size: 31px !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+}
+
+@media screen and (max-width: 1400px) {
+  .header, .row {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .header, .row {
+    font-size: 11px;
+  }
+
+  .cell.email {
+    display: none;
+  }
+}

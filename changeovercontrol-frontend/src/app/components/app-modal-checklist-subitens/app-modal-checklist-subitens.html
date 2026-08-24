@@ -1,0 +1,89 @@
+<div class="dialog-header">
+  <h2 class="title">{{ 'checklistModals.subitens.title' | translate }}</h2>
+
+  <button mat-icon-button class="close-btn" (click)="closeModal()">
+    <mat-icon>close</mat-icon>
+  </button>
+
+</div>
+
+<mat-dialog-actions>
+
+  <div class="flex flex-column gap-3 w-full align-items-center justify-content-center px-5">
+    <div class="flex-1" style="width: 90%;" >
+      <div class="info-container">
+        <div class="column">
+          <p>
+            <strong>{{ 'checklistModals.subitens.postLabel' | translate }}</strong>
+            <span class="content">{{ data.post }}</span>
+          </p>
+          <p>
+            <strong>{{ 'checklistModals.subitens.taskLabel' | translate }}</strong>
+            <span class="content">{{ data.description }}</span>
+          </p>
+        </div>
+
+        <div class="column">
+          <p>
+            <strong>{{ 'checklistModals.subitens.departmentLabel' | translate }}</strong>
+            <span class="content">{{ data.department }}</span>
+          </p>
+        </div>
+      </div>
+
+      <br>
+
+
+      @if (!data.viewOnly) {
+        <div class="form-container flex-1">
+          <mat-form-field class="input-field">
+            <mat-label>{{ 'checklistModals.subitens.descriptionLabel' | translate }}</mat-label>
+            <input matInput [(ngModel)]="descricaoSubitem" maxlength="200" />
+            <mat-hint class="hint-style" align="start">{{ 'checklistModals.subitens.maxChars' | translate }}</mat-hint>
+          </mat-form-field>
+
+          <app-button
+            class="button-check"
+            [text]="''"
+            [icon]="'check'"
+            [disabled]="!descricaoSubitem || descricaoSubitem.trim().length === 0"
+            (click)="adicionarSubitem()"
+          ></app-button>
+        </div>
+      }
+
+      @if (data.viewOnly && subitens.length > 0) {
+        <div class="header">
+          <div class="cell">{{ 'checklistModals.subitens.headers.sequence' | translate }}</div>
+          <div class="cell">{{ 'checklistModals.subitens.headers.description' | translate }}</div>
+        </div>
+      }
+
+      @if (subitens.length === 0) {
+        <div class="flex flex-1 flex-column w-full align-items-center justify-content-center bg-white" style="min-height: 200px;">
+          <img src="/assets/nao-encontrado.png" alt="empty table" class="w-2">
+          <p class="not-found">{{ textNotFound() }}</p>
+        </div>
+      }
+
+      <div class="list-container" [class.view-only]="data.viewOnly">
+        <div *ngFor="let subitem of subitens; let i = index" class="list-item">
+          <span class="index">{{ i + 1 }}</span>
+          <span class="text">{{ subitem.descricao }}</span>
+          @if (!data.viewOnly) {
+            <div class="actions">
+              <button mat-icon-button (click)="editarSubitem(i, subitem.id)">
+                <mat-icon>edit_outlined</mat-icon>
+              </button>
+              <button mat-icon-button (click)="removerSubitem(subitem.id)">
+                <mat-icon>delete_outlined</mat-icon>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</mat-dialog-actions>

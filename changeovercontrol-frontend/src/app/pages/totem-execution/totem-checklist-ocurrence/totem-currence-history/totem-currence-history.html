@@ -1,0 +1,56 @@
+<div id="occurrence-history-modal" class="filter-modal">
+
+  <div id="occurrence-history-header" class="modal-header">
+    <app-title id="occurrence-history-title" [title]="'checklistExecution.occurrence.historyTitle' | translate"></app-title>
+    <mat-icon id="btn-occurrence-history-close" class="close-button" (click)="closeModal()">close</mat-icon>
+  </div>
+
+  <div id="occurrence-history-list" class="occurrence-list">
+    <mat-accordion id="occurrence-history-accordion">
+      @for (occurrence of occurrences; track occurrence.id; let i = $index) {
+        <mat-expansion-panel
+          [attr.id]="'occurrence-panel-' + i"
+          class="occurrence-panel">
+          <mat-expansion-panel-header class="occurrence-panel-header">
+            <mat-panel-title>
+              <mat-icon class="occurrence-icon material-symbols-outlined">note_alt</mat-icon>
+              <span [attr.id]="'occurrence-label-' + i" class="occurrence-label">{{ 'checklistExecution.occurrence.occurrenceLabel' | translate: { number: i + 1 } }}</span>
+              <span
+                [attr.id]="'occurrence-technique-badge-' + i"
+                class="occurrence-technique-badge"
+                [class.occurrence-technique-badge--technical]="occurrence.technique">
+                {{ (occurrence.technique ? 'checklistExecution.occurrence.technique' : 'checklistExecution.occurrence.nonTechnique') | translate }}
+              </span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div [attr.id]="'occurrence-content-' + i" class="occurrence-content">
+            <mat-form-field appearance="fill" class="occurrence-form-field">
+              <mat-label>{{ 'checklistExecution.occurrence.problemLabel' | translate }}</mat-label>
+              <textarea [attr.id]="'occurrence-problem-' + i" matInput [value]="occurrence.occurrence" readonly cdkTextareaAutosize cdkAutosizeMinRows="2" cdkAutosizeMaxRows="6"></textarea>
+            </mat-form-field>
+
+            <!-- Campo de solução desabilitado temporariamente
+            <mat-form-field appearance="fill" class="occurrence-form-field">
+              <mat-label>{{ 'checklistExecution.occurrence.solutionLabel' | translate }}</mat-label>
+              <textarea [attr.id]="'occurrence-solution-' + i" matInput [value]="occurrence.solution" readonly rows="3"></textarea>
+            </mat-form-field>
+            -->
+
+            <span [attr.id]="'occurrence-date-' + i" class="occurrence-date">{{ occurrence.createdAt | date : dateFormat }}</span>
+          </div>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  </div>
+
+  <mat-dialog-actions id="occurrence-history-actions" class="action-buttons">
+    <app-button
+      id="btn-occurrence-history-close-action"
+      [text]="'checklistExecution.occurrence.buttons.close' | translate"
+      [variant]="'outline'"
+      (clicked)="closeModal()"
+    ></app-button>
+  </mat-dialog-actions>
+
+</div>

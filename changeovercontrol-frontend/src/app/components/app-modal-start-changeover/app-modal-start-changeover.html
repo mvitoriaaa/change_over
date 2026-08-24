@@ -1,0 +1,89 @@
+<div class="filter-modal">
+  <div class="modal-header">
+    <span class="modal-title">{{ 'startChangeover.title' | translate }}</span>
+    <button class="close-button" type="button" (click)="onCancel()" [attr.aria-label]="'startChangeover.close' | translate">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content class="dialog-content">
+
+    <div class="section-label-row">
+      <span class="section-label">{{ 'startChangeover.sections.template' | translate }}</span>
+      <span class="section-divider"></span>
+    </div>
+
+    <app-generic-dropdown
+      [(ngModel)]="selectedChecklistId"
+      [items]="data.checklists"
+      [bindLabel]="'label'"
+      [bindValue]="'id'"
+      [limitItems]="false"
+      [label]="'startChangeover.labels.template' | translate"
+      [required]="true"
+      [appearance]="'fill'">
+    </app-generic-dropdown>
+
+    <div class="section-label-row">
+      <span class="section-label">{{ 'startChangeover.sections.type' | translate }}</span>
+      <span class="section-divider"></span>
+    </div>
+
+    <app-generic-dropdown
+      id="dropdown-changeover-type"
+      [(ngModel)]="selectedType"
+      [items]="typeOptions"
+      [bindLabel]="'label'"
+      [bindValue]="'value'"
+      [limitItems]="false"
+      [label]="'startChangeover.labels.type' | translate"
+      [required]="true"
+      [showSearch]="false"
+      [appearance]="'fill'">
+    </app-generic-dropdown>
+
+    <div class="section-label-row">
+      <span class="section-label">{{ 'startChangeover.sections.escalada' | translate }}</span>
+      <span class="section-divider"></span>
+    </div>
+
+    <app-generic-dropdown
+      [(ngModel)]="selectedFlowId"
+      (ngModelChange)="onFlowIdChange($event)"
+      [items]="data.flows"
+      [bindLabel]="'title'"
+      [bindValue]="'id'"
+      [limitItems]="false"
+      [label]="'startChangeover.labels.escalada' | translate"
+      [appearance]="'fill'">
+    </app-generic-dropdown>
+
+
+    @if (flowPeople.length > 0) {
+      <div class="people-card">
+        <div class="people-card-title">{{ 'startChangeover.labels.collaborators' | translate }}</div>
+        @for (person of flowPeople; track person.name) {
+          <div class="people-item">
+            <span class="people-name">{{ person.name }}</span>
+          </div>
+        }
+      </div>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="action-buttons">
+    <div class="buttons-row">
+      <app-button
+        [text]="'startChangeover.buttons.confirm' | translate"
+        [variant]="'primary'"
+        [disabled]="isConfirmDisabled()"
+        (clicked)="onConfirm()">
+      </app-button>
+      <app-button
+        [text]="'startChangeover.buttons.cancel' | translate"
+        [variant]="'outline'"
+        (clicked)="onCancel()">
+      </app-button>
+    </div>
+  </mat-dialog-actions>
+</div>

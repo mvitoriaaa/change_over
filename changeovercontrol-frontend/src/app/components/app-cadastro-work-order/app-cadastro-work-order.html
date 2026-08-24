@@ -1,0 +1,81 @@
+<div class="filter-modal">
+  <div class="modal-header">
+    <app-title [title]="'cadastroWo.title' | translate"></app-title>
+    <button class="close-button" (click)="onCancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <form [formGroup]="form" class="form-grid">
+
+      <mat-form-field appearance="fill">
+        <mat-label>{{ 'cadastroWo.woSapNumberLabel' | translate }}</mat-label>
+        <input matInput formControlName="woSapNumber" [placeholder]="'cadastroWo.woSapNumberPlaceholder' | translate" maxlength="15" inputmode="numeric" (input)="onWoSapNumberInput($event)" />
+        <mat-hint>{{ 'cadastroWo.woSapNumberHint' | translate }}</mat-hint>
+        @if (form.get('woSapNumber')?.hasError('required') && form.get('woSapNumber')?.touched) {
+          <mat-error>{{ 'cadastroWo.woSapNumberRequired' | translate }}</mat-error>
+        }
+        @if (form.get('woSapNumber')?.hasError('minlength') && form.get('woSapNumber')?.touched) {
+          <mat-error>{{ 'cadastroWo.woSapNumberMinLength' | translate }}</mat-error>
+        }
+        @if (form.get('woSapNumber')?.hasError('pattern') && form.get('woSapNumber')?.touched) {
+          <mat-error>{{ 'cadastroWo.woSapNumberPattern' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>{{ 'cadastroWo.partNumberLabel' | translate }}</mat-label>
+        <input matInput formControlName="partNumber" [placeholder]="'cadastroWo.partNumberPlaceholder' | translate" maxlength="50" />
+        <mat-hint>{{ 'cadastroWo.partNumberHint' | translate }}</mat-hint>
+        @if (form.get('partNumber')?.hasError('required') && form.get('partNumber')?.touched) {
+          <mat-error>{{ 'cadastroWo.partNumberRequired' | translate }}</mat-error>
+        }
+        @if (form.get('partNumber')?.hasError('minlength') && form.get('partNumber')?.touched) {
+          <mat-error>{{ 'cadastroWo.partNumberMinLength' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>{{ 'cadastroWo.partNumberDescriptionLabel' | translate }}</mat-label>
+        <input matInput formControlName="partNumberDescription" [placeholder]="'cadastroWo.partNumberDescriptionPlaceholder' | translate" maxlength="50" />
+        <mat-hint>{{ 'cadastroWo.partNumberDescriptionHint' | translate }}</mat-hint>
+        @if (form.get('partNumberDescription')?.hasError('required') && form.get('partNumberDescription')?.touched) {
+          <mat-error>{{ 'cadastroWo.partNumberDescriptionRequired' | translate }}</mat-error>
+        }
+        @if (form.get('partNumberDescription')?.hasError('minlength') && form.get('partNumberDescription')?.touched) {
+          <mat-error>{{ 'cadastroWo.partNumberDescriptionMinLength' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>{{ 'cadastroWo.smtLineLabel' | translate }}</mat-label>
+        <input matInput formControlName="smtLine" [placeholder]="'cadastroWo.smtLinePlaceholder' | translate" maxlength="50" />
+        <mat-hint>{{ 'cadastroWo.smtLineHint' | translate }}</mat-hint>
+        @if (form.get('smtLine')?.hasError('required') && form.get('smtLine')?.touched) {
+          <mat-error>{{ 'cadastroWo.smtLineRequired' | translate }}</mat-error>
+        }
+        @if (form.get('smtLine')?.hasError('minlength') && form.get('smtLine')?.touched) {
+          <mat-error>{{ 'cadastroWo.smtLineMinLength' | translate }}</mat-error>
+        }
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="action-buttons">
+    <div class="buttons-row">
+      <app-button
+        [text]="'buttons.save' | translate"
+        [variant]="'primary'"
+        [disabled]="loading() || form.invalid"
+        (clicked)="onSave()"
+      ></app-button>
+      <app-button
+        [text]="'buttons.cancel' | translate"
+        [variant]="'outline'"
+        [disabled]="loading()"
+        (clicked)="onCancel()"
+      ></app-button>
+    </div>
+  </mat-dialog-actions>
+</div>

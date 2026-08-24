@@ -1,0 +1,177 @@
+<div class="sidenav-header">
+  <div class="header-content">
+    <img
+      alt="Change Over Control"
+      ngSrc="../../../assets/marca-changeover.png"
+      class="logo-image logo-expanded"
+      priority
+      [class.visible]="!sideNavCollapsed()"
+      width="191"
+      height="42"
+    />
+    <img
+      alt="Change Over Control"
+      ngSrc="../../../assets/marca-changeover2.png"
+      class="logo-image logo-collapsed"
+      [class.visible]="sideNavCollapsed()"
+      width="40"
+      height="40"
+    />
+  </div>
+  <hr class="custom-divider" [class.collapsed-divider]="sideNavCollapsed()"/>
+</div>
+
+<div class="menu-container" [class.collapsed-menu]="sideNavCollapsed()">
+  <mat-nav-list>
+    @for (item of visibleMenuItems(); track item.label) {
+
+      <ng-container>
+        @if (!item.children) {
+          <div
+            class="leaf-menu-entry"
+            (mouseenter)="openSubmenuOnHover(item, leafMenuTrigger)"
+            (mouseleave)="closeSubmenuAfterHover(item, leafMenuTrigger)"
+          >
+            <span class="submenu-hover-trigger" [matMenuTriggerFor]="leafLabelMenu" #leafMenuTrigger="matMenuTrigger"></span>
+          <a
+            mat-list-item
+            [routerLink]="item.route"
+            class="menu-item"
+            [activated]="isRouteActive(item.route, item.childrenRoutes)"
+            [ngClass]="{ 'selected-menu-item': isRouteActive(item.route, item.childrenRoutes) }"
+          >
+            <mat-icon
+              [fontSet]="isRouteActive(item.route, item.childrenRoutes) ? 'material-icons' : 'material-icons-outlined'"
+              matListItemIcon
+              class="menu-icon"
+            >{{ item.icon }}
+            </mat-icon>
+            <span matListItemTitle class="menu-text">{{ item.translateKey ? (item.translateKey | translate) : item.label }}</span>
+          </a>
+          <mat-menu #leafLabelMenu="matMenu" class="collapsed-submenu-panel collapsed-leaf-panel" [hasBackdrop]="!supportsHover">
+            <div class="collapsed-submenu-content" (mouseenter)="cancelHoverClose()" (mouseleave)="leafMenuTrigger.closeMenu()">
+              <div class="collapsed-submenu-parent">
+                <span>{{ item.translateKey ? (item.translateKey | translate) : item.label }}</span>
+              </div>
+            </div>
+          </mat-menu>
+          </div>
+        }
+
+        @if (item.children) {
+          <div
+            class="parent-menu-entry"
+            (mouseenter)="openSubmenuOnHover(item, submenuTrigger)"
+            (mouseleave)="closeSubmenuAfterHover(item, submenuTrigger)"
+          >
+          <span class="submenu-hover-trigger" [matMenuTriggerFor]="collapsedSubmenu" #submenuTrigger="matMenuTrigger"></span>
+<!--          <a-->
+<!--            mat-list-item-->
+<!--            (click)="handleParentClick(item, submenuTrigger)"-->
+<!--            class="menu-item"-->
+<!--            tabindex="0"-->
+<!--            [attr.aria-expanded]="isOpen(item)"-->
+<!--            [attr.aria-label]="getDisplayLabel(item)"-->
+<!--            style="cursor:pointer;"-->
+<!--            [ngClass]="{-->
+<!--              'selected-menu-item': getParentActiveClass(item),-->
+<!--              'hover-menu-open': sideNavCollapsed() && submenuTrigger.menuOpen-->
+<!--            }"-->
+<!--          >-->
+          <a
+            mat-list-item
+            (click)="handleParentClick($event, item, submenuTrigger)"
+            class="menu-item"
+            tabindex="0"
+            [attr.aria-expanded]="isOpen(item)"
+            [attr.aria-label]="getDisplayLabel(item)"
+            style="cursor:pointer;"
+            [ngClass]="{
+              'selected-menu-item': getParentActiveClass(item),
+              'hover-menu-open': sideNavCollapsed() && submenuTrigger.menuOpen
+            }"
+          >
+
+            <mat-icon
+              [fontSet]="isSectionActive(item) ? 'material-icons' : 'material-icons-outlined'"
+              matListItemIcon
+              class="menu-icon"
+            >{{ item.icon }}
+            </mat-icon>
+            <span matListItemTitle class="submenu-label-arrow">
+              <span>{{ item.translateKey ? (item.translateKey | translate) : item.label }}</span>
+              <mat-icon class="submenu-arrow">
+                {{ isOpen(item) ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+              </mat-icon>
+            </span>
+          </a>
+          <mat-menu #collapsedSubmenu="matMenu" class="collapsed-submenu-panel" [hasBackdrop]="!supportsHover">
+            <div class="collapsed-submenu-content" (mouseenter)="cancelHoverClose()" (mouseleave)="submenuTrigger.closeMenu()">
+              <div class="collapsed-submenu-parent">
+
+                <span>{{ item.translateKey ? (item.translateKey | translate) : item.label }}</span>
+              </div>
+              @for (sub of item.children; track sub.label) {
+                <a mat-menu-item [routerLink]="sub.route" [class.selected-submenu-item]="isRouteActive(sub.route, sub.childrenRoutes)">
+                  {{ sub.translateKey ? (sub.translateKey | translate) : sub.label }}
+                </a>
+              }
+            </div>
+          </mat-menu>
+          <div class="submenu-wrapper" [class.open]="isOpen(item) && !sideNavCollapsed()">
+              <div class="submenu-content-wrapper">
+                @for (sub of item.children; track sub) {
+                  <a
+                    mat-list-item
+                    [routerLink]="sub.route"
+                    class="submenu-child"
+                    [activated]="isRouteActive(sub.route, sub.childrenRoutes)"
+                    [ngClass]="{ 'selected-menu-item': isRouteActive(sub.route, sub.childrenRoutes) }"
+                  >
+                    @if (sub.icon) {
+                      <mat-icon
+                        [fontSet]=" isRouteActive(sub.route, sub.childrenRoutes) ? 'material-icons' : 'material-icons-outlined'"
+                        matListItemIcon
+                        class="menu-icon"
+                      >{{ sub.icon }}
+                      </mat-icon>
+                    }
+                    <span matListItemTitle class="submenu-child-label">{{ sub.translateKey ? (sub.translateKey | translate) : sub.label }}</span>
+                  </a>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </ng-container>
+    }
+  </mat-nav-list>
+</div>
+
+<div class="footer-section" [class.collapsed]="sideNavCollapsed()">
+  <div class="footer-content">
+    <div class="footer-variant footer-expanded" [class.visible]="!sideNavCollapsed()">
+      <hr class="footer-divider"/>
+      <div class="copyright">©CHANGE OVER CONTROL</div>
+      <div class="company-info">
+        <div class="company-name">©2026 Hon Hai Precision Industry Co.</div>
+        <div class="version">All rights reserved</div>
+        <div class="version">V {{ appVersion }}</div>
+      </div>
+    </div>
+
+    <div class="footer-variant footer-collapsed" [class.visible]="sideNavCollapsed()">
+      <hr class="footer-divider"/>
+      <div class="copyright-collapsed">
+        <div>©CHANGE</div>
+        <div>OVER</div>
+        <div>CONTROL</div>
+      </div>
+      <div class="company-info">
+        <div class="company-name">©2026 Hon Hai Precision Industry Co.</div>
+        <div class="version">All rights reserved</div>
+        <div class="version">V {{ appVersion }}</div>
+      </div>
+    </div>
+  </div>
+</div>

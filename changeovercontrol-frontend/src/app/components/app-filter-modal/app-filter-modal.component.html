@@ -1,0 +1,131 @@
+<div
+  class="filter-modal"
+  (click)="$event.stopPropagation()">
+
+  <div class="modal-header">
+    <app-title [title]="'filters.title' | translate"></app-title>
+    <mat-icon
+      class="close-button"
+      (click)="afterCloseFilter()"
+      [attr.aria-label]="'filters.close' | translate">
+      close
+    </mat-icon>
+  </div>
+
+  <div class="modal-content">
+    <!-- Section: Priority -->
+    @if (showPriority) {
+      <app-subtitle-filter [subtitle]="'filters.sections.priority' | translate"/>
+      <app-filter-priority
+        [priorityOptions]="priorityOptions()"
+        [selectedPriorities]="selectedPriorities()"
+        (selectedPrioritiesOutput)="onPrioritiesSelected($event)"
+      />
+    }
+
+    <!-- Section: Status -->
+    @if (showStatus) {
+      <app-subtitle-filter [subtitle]="'filters.sections.status' | translate"/>
+      <div class="status-buttons w-full">
+        @for (option of statusOptions(); track option.key) {
+          <mat-button-toggle
+            [value]="option.key"
+            [checked]="isStatusSelected(option.key)"
+            (change)="onIndividualToggleStatus(option.key, $event)"
+          >
+            {{ option.label }}
+          </mat-button-toggle>
+        }
+      </div>
+    }
+
+    <!-- Section: Part Number -->
+    <app-subtitle-filter [subtitle]="'filters.sections.partNumber' | translate"/>
+    <app-generic-dropdown
+      [showLabel]="false"
+      [showSearch]="true"
+      [showFilterIcon]="true"
+      [items]="partNumberOptions()"
+      appearance="outline"
+      [multiple]="true"
+      [ngModel]="selectedPartNumbers()"
+      (ngModelChange)="onPartNumbersChange($event)"
+      [limitItems]="false"
+    />
+<!--    <app-filter-part-number-->
+<!--      [allPartNumber]="partNumberOptions()"-->
+<!--      [selectedPartNumbers]="selectedPartNumbers()"-->
+<!--      (selectedPartNumbersOutput)="onPartNumbersChange($event)"-->
+<!--    />-->
+
+    <!-- Section: Tipo-->
+    @if (showType) {
+      <app-subtitle-filter [subtitle]="'filters.sections.type' | translate"/>
+      <app-generic-dropdown
+        [showLabel]="false"
+        [showSearch]="true"
+        [showFilterIcon]="true"
+        [items]="typeLineOptions()"
+        appearance="outline"
+        [multiple]="true"
+        [limitItems]="false"
+        [ngModel]="selectedLinesType()"
+        (ngModelChange)="onLineTypeChange($event)"
+      />
+<!--      <app-filter-part-number-->
+<!--        [allPartNumber]="typeLineOptions()"-->
+<!--        [selectedPartNumbers]="selectedLinesType()"-->
+<!--        (selectedPartNumbersOutput)="onLineTypeChange($event)"-->
+<!--      />-->
+    }
+
+    <!-- Section: Linha SMT -->
+    @if (smtLines()) {
+      <app-subtitle-filter [subtitle]="'filters.sections.smtLine' | translate"/>
+      <span class="smt-line-section">
+      <ul style="list-style: none; padding: 0; margin: 0;">
+       @for (smtLine of smtLines().slice(0, 10); track smtLine.id) {
+         <li>
+        <mat-checkbox
+          class="custom-checkbox-text"
+          [checked]="smtLine.completed"
+          (change)="onSmtLinesChange(smtLine.id, $event.checked)">
+          {{ smtLine.name }}
+        </mat-checkbox>
+      </li>
+       }
+     </ul>
+    </span>
+    }
+
+    <!-- Período -->
+    @if (showPeriod) {
+      <app-subtitle-filter [subtitle]="'filters.sections.period' | translate"/>
+      <div class="time-section">
+        <app-filter-period
+          xIconColor="#666"
+          [selectedPeriodData]="selectedPeriodData()"
+          (periodDataOutput)="onPeriodDataChange($event)"
+        ></app-filter-period>
+      </div>
+    }
+
+    <div class="action-buttons w-full">
+      <button
+        class="apply-button"
+        [disabled]="!hasAnyFilterSelected()"
+        [class.has-filters]="hasAnyFilterSelected()"
+        (click)="onApplyFilters()">
+        {{ 'filters.buttons.apply' | translate }}
+      </button>
+
+      <button
+        class="clear-button"
+        [class.has-filters]="hasAnyFilterSelected()"
+        [disabled]="!hasAnyFilterSelected()"
+        (click)="onClearFilters()">
+        {{ 'filters.buttons.clear' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

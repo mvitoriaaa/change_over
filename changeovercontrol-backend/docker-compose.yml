@@ -1,0 +1,89 @@
+name: ${COMPOSE_PROJECT_NAME:-BUILD_STAGE_COMPOSE_PROJECT_NAME}
+
+services:
+  changeover-backend:
+    build:
+      context: .
+      target: production
+      pull: true
+      args:
+        REGISTRY: ${CI_REGISTRY_IMAGE}
+        BASE_IMAGE_NAME: ${BASE_IMAGE_NAME}
+    container_name: ${BACKEND_CONTAINER_NAME:-BUILD_STAGE_BACKEND_CONTAINER_NAME}
+    image: ${CI_REGISTRY_IMAGE}/${BACK_END_IMAGE_NAME}:${IMAGE_TAG}
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    environment:
+        # SPRING
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+      - SPRING_APPLICATION_NAME=${SPRING_APPLICATION_NAME:-BUILD_STAGE_SPRING_APPLICATION_NAME}
+      - SPRING_DATASOURCE_USERNAME=${DB_USER:-BUILD_STAGE_DB_USER}
+      - SPRING_DATASOURCE_URL=${DB_URL:-BUILD_STAGE_DB_URL}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:-BUILD_STAGE_DB_PASSWORD}
+
+        # SMTP RELAY
+      - APP_MAIL_ENABLED=${APP_MAIL_ENABLED}
+      - SPRING_MAIL_HOST=${SMTP_RELAY_HOST}
+      - SPRING_MAIL_PORT=${SMTP_RELAY_PORT}
+
+        # todo: verificar se ainda fazemos consulta na api de SP
+      - EXTERNAL_API_BASE_URL=${EXTERNAL_API_BASE_URL}
+      - EXTERNAL_API_PROGRAM_NAME=${EXTERNAL_API_PROGRAM_NAME}
+
+        # JWT
+      - JWT_SECRET=${JWT_SECRET:-"Q2hhbmd"}
+      - JWT_EXPIRATION_MS=${JWT_EXPIRATION_MS}
+
+        # WAHA
+      - APP_WAHA_ENABLED=${APP_WAHA_ENABLED:-FALSE}
+      - APP_WAHA_HEALTHCHECK_ENABLED=${APP_WAHA_HEALTHCHECK_ENABLED:-FALSE}
+      - WAHA_BASE_URL=${WAHA_BASE_URL}
+      - WAHA_API_KEY=${WAHA_API_KEY}
+      - WAHA_SESSION=${WAHA_SESSION}
+
+        # LOKI
+      - LOKI_URL=${LOKI_URL:-}
+
+        # IPs usados na aplicação
+      - APP_BASE_URL=${APP_BASE_URL:-BUILD_STAGE_APP_BASE_URL}
+      - APP_FRONTEND_URL=${APP_FRONTEND_URL:-BUILD_STAGE_APP_FRONTEND_URL}
+      - IP_ADDRESS=${ACCESS_IP_ADDRESS:-"127.0.0.1"}
+    networks:
+      - changeover_network
+    healthcheck:
+      test: "curl -f http://localhost:8080/actuator/health || exit 1"
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+
+  changeover_prometheus:
+    image: ${CI_REGISTRY_IMAGE}/custom-prometheus:latest
+    container_name: ${PROMETHEUS_CONTAINER_NAME:-BUILD_STAGE_PROMETHEUS_CONTAINER_NAME}
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    pull_policy: always
+    restart: unless-stopped
+    volumes:
+      - prometheus_data:/prometheus
+    networks:
+      - changeover_network
+    environment:
+      - BACKEND_HOST=changeover-backend
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -q --tries=1 --spider http://localhost:9090/-/healthy || exit 1" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  prometheus_data:
+    name: ${PROMETHEUS_VOLUME_NAME:-BUILD_STAGE_PROMETHEUS_VOLUME_NAME}
+
+networks:
+  changeover_network:
+    name: ${NETWORK_NAME:-BUILD_STAGE_NETWORK_NAME}
+    driver: bridge

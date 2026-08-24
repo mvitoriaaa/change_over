@@ -1,0 +1,30 @@
+<div id="current-tab-grid" class="grid w-full h-full scroll-container">
+  @if (isLoading()) {
+    <div class="flex flex-1 w-full h-full align-items-center justify-content-center">
+      <mat-spinner></mat-spinner>
+    </div>
+  } @else if (checklistIds().length > 0) {
+    @for (id of checklistIds(); track id; let i = $index)  {
+      @if (getItemSignal(id); as itemSignal) {
+
+        <app-checklist-card
+          [checklist]="itemSignal()"
+          [executionDetailsInput]="getExecutionSignal(id)?.() ?? null"
+          [compareView]="i % 2 !== 0"
+          class="col-12 xl:col-6"
+        />
+
+
+      }
+    }
+  } @else {
+    <div
+      id="current-tab-empty-state"
+      class="w-full flex flex-column justify-content-center align-items-center bg-white mb-2 border-round-bottom-xl">
+      <img id="current-tab-empty-img" src="/assets/nao-encontrado.png" alt="empty table" class="w-3 mt-4" />
+      <p id="current-tab-empty-text" class="text-not-found">
+        {{ 'table.notFound.noChecklistInProgress' | translate }}
+      </p>
+    </div>
+  }
+</div>

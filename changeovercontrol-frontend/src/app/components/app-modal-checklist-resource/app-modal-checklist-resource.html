@@ -1,0 +1,94 @@
+<div class="dialog-header">
+  <h2 class="title">{{ 'checklistModals.resource.title' | translate }}</h2>
+
+  <button mat-icon-button class="close-btn" (click)="closeModal()">
+    <mat-icon>close</mat-icon>
+  </button>
+
+</div>
+
+<mat-dialog-actions class="content-container">
+
+  <mat-tab-group class="custom-tab-group p-col-8" [class.hide-tabs-header]="data.viewOnly">
+    <mat-tab [label]="'checklistModals.resource.tabs.createList' | translate">
+
+      <br>
+
+
+      @if (!data.viewOnly) {
+        <div class="form-container">
+
+          <mat-form-field class="select-field">
+            <mat-label>{{ 'checklistModals.resource.resourceLabel' | translate }}</mat-label>
+            <mat-select [(ngModel)]="recursoSelecionado">
+              <mat-option *ngFor="let recurso of listaRecursos" [value]="recurso">
+                {{recurso.description}} — {{recurso.category | resourceCategoryLabel}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field class="input-field">
+            <mat-label>{{ 'checklistModals.resource.quantityLabel' | translate }}</mat-label>
+            <input matInput type="number" maxlength="200" [(ngModel)]="quantidadeSelecionada" />
+          </mat-form-field>
+
+          <app-button
+            class="button-check"
+            [text]="''"
+            [icon]="'check'"
+            (clicked)="adicionarItem()"
+          >
+          </app-button>
+        </div>
+      }
+
+      @if (data.viewOnly && listaSelecionados.length > 0) {
+        <div class="header">
+          <div class="cell">{{ 'checklistModals.resource.headers.description' | translate }}</div>
+          <div class="cell">{{ 'checklistModals.resource.headers.quantity' | translate }}</div>
+        </div>
+      }
+
+      @if (listaSelecionados.length === 0) {
+        <div class="flex flex-1 flex-column w-full align-items-center justify-content-center bg-white" style="min-height: 280px;">
+          <img src="/assets/nao-encontrado.png" alt="empty table" class="w-2">
+          <p class="not-found">{{ textNotFound() }}</p>
+        </div>
+      }
+
+      <div class="list-container" [class.view-only]="data.viewOnly">
+
+        <div class="list-item" *ngFor="let item of listaSelecionados; let i = index">
+
+          @if (!data.viewOnly) {
+            <span class="index"> {{ listaSelecionados.length - i }} </span>
+          }
+          <span class="text"> {{ item.recurso }} </span>
+          <span class="quantity"> {{ item.quantidade }} </span>
+
+          @if (!data.viewOnly) {
+            <div class="actions">
+              <button mat-icon-button (click)="editarItem(item)">
+                <mat-icon>edit_outlined</mat-icon>
+              </button>
+
+              <button mat-icon-button (click)="removerRecursoSelecionado(item)">
+                <mat-icon>delete_outlined</mat-icon>
+              </button>
+            </div>
+          }
+        </div>
+
+      </div>
+
+    </mat-tab>
+
+    @if (!data.viewOnly) {
+      <mat-tab [label]="'checklistModals.resource.tabs.createResource' | translate">
+        <app-resource (recursosAtualizados)="atualizarListaDeRecursos($event)"></app-resource>
+      </mat-tab>
+    }
+
+  </mat-tab-group>
+
+</mat-dialog-actions>

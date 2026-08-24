@@ -1,0 +1,113 @@
+<mat-form-field
+  [appearance]="appearance()"
+  class="generic-dropdown-field"
+  [class.mat-form-field-invalid]="ngControl?.invalid && ngControl?.dirty"
+>
+  @if (showLabel()) {
+    <mat-label>{{ label() || effectivePlaceholder() }}</mat-label>
+  }
+
+  @if (showFilterIcon()) {
+    <mat-icon
+      matPrefix
+      class="material-symbols-outlined filter-icon"
+      [class.has-selected-items]="hasSelection()"
+      [class.filter-active]="hasSelection()"
+    >{{ hasSelection() ? 'filter_alt_off' : 'filter_alt' }}</mat-icon>
+  }
+
+  <mat-select
+    #selectElement
+    [value]="internalValue()"
+    (selectionChange)="onSelectionChange($event)"
+    (closed)="onPanelClose()"
+    [multiple]="multiple()"
+    [placeholder]="effectivePlaceholder()"
+    [required]="isRequired"
+    [disabled]="isDisabled()"
+    [errorStateMatcher]="matcher"
+    (blur)="onTouched()"
+    [class.has-selected-items]="showFilterIcon() && hasSelection()"
+    [panelClass]="(showFilterIcon() ? 'filter-icon-panel ' : '') + (showActionButtons() ? 'action-buttons-panel' : '')"
+  >
+    @if (showSearch()) {
+      <div class="search-container">
+        <input
+          class="search-input"
+          #searchInput
+          [placeholder]="effectiveSearchPlaceholder()"
+          [value]="searchTerm()"
+          [disabled]="isDisabled()"
+          (input)="onSearchInput($event)"
+          (click)="$event.stopPropagation()"
+          (keydown)="$event.stopPropagation()"
+        />
+      </div>
+    }
+
+    @for (item of hiddenSelectedItems(); track item) {
+      <mat-option [value]="getValue(item)" class="hidden-option">
+        {{ getLabel(item) }}
+      </mat-option>
+    }
+
+    @if (isLoadingItems()) {
+      <div class="panel-loading">
+        <mat-spinner diameter="24"></mat-spinner>
+      </div>
+    } @else {
+      @for (item of displayedItems(); track item) {
+        <mat-option [value]="getValue(item)" [disabled]="isDisabled()">
+          {{ getLabel(item) }}
+        </mat-option>
+      } @empty {
+        <mat-option [value]="null" disabled>
+          {{ 'details.placeholders.genericDropdownComponentEmptyValue' | translate }}
+        </mat-option>
+      }
+
+      @if (hasMore()) {
+        <mat-option [disabled]="true" class="load-more-option" (click)="loadMore($event)">
+          <em>{{ 'genericDropdown.remaining' | translate:{count: remainingCount()} }}</em>
+        </mat-option>
+      }
+    }
+
+    @if (showActionButtons()) {
+      <div class="flex flex-column gap-2 px-3 py-2 action-buttons-wrapper">
+        <button
+          [disabled]="!hasPendingSelection()"
+          (click)="applySelection()"
+          class="apply-button w-full py-3"
+          type="button"
+        >
+          {{ 'genericDropdown.apply' | translate }}
+        </button>
+        <button
+          [disabled]="!hasSelection()"
+          (click)="clearAll()"
+          class="clear-button w-full py-3"
+          type="button"
+        >
+          {{ 'genericDropdown.clearFilter' | translate }}
+        </button>
+      </div>
+    }
+  </mat-select>
+
+  @if (showClearIcon() && hasSelection() && !isDisabled() && !isLoadingItems()) {
+    <button
+      matSuffix
+      mat-icon-button
+      (click)="clearAll($event)"
+      class="clear-button-suffix"
+      type="button"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  }
+
+<!--  @if (ngControl?.invalid && (ngControl?.touched || ngControl?.dirty)) {-->
+<!--    <mat-error>Este campo é obrigatório</mat-error>-->
+<!--  }-->
+</mat-form-field>

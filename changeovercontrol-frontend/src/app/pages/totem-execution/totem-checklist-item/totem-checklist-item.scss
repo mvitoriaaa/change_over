@@ -1,0 +1,157 @@
+.content-header-execution-item {
+  line-height: 22px;
+}
+
+.border-item {
+  border-right: 1px solid rgba(#000, 0.06);
+}
+
+.icon-box {
+  height: 22px;
+  width: 22px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .mat-icon {
+    height: 22px !important;
+    width: 22px !important;
+    padding-left: 3px;
+    padding-top: 3px;
+  }
+}
+
+.min-item-height {
+  min-height: 54px;
+}
+
+.bar-line-height {
+  line-height: 11px;
+}
+
+.action-button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+
+  mat-icon {
+    color: white;
+    font-size: 28px !important;
+    margin-top: 2.5px;
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+.item-number {
+  color: var(--co-primary-dark);
+}
+
+.start-button {
+  background-color: var(--co-bg-btn-default);
+
+  .mat-icon {
+    scale: 0.8;
+  }
+
+  &:hover {
+    background-color: #1565c0;
+  }
+
+  &.doing, &.doing:hover {
+    background-color: var(--co-text-highlight);
+    pointer-events: none;
+  }
+
+  &.pending, &.pending:hover {
+    background-color: #f57c00;
+    pointer-events: none;
+  }
+
+  &.done, &.done:hover {
+    background-color: #388E3C;
+    pointer-events: none;
+  }
+
+  &:disabled, &:disabled:hover {
+    background-color: var(--co-bg-btn-default-disabled) !important;
+    border: 1px solid var(--co-bg-default-disabled) !important;
+    cursor: default;
+  }
+}
+
+:host ::ng-deep {
+  .action-button.start-button,
+  button.start-button,
+  mat-button.start-button {
+    height: 32px;
+    background-color: #1976d2 !important;
+
+    &:hover:not(.disabled) {
+      background-color: #1565c0 !important;
+    }
+
+    &.doing, &.doing:hover {
+      background-color: var(--co-text-highlight) !important;
+      pointer-events: none !important;
+    }
+
+    &.pending, &.pending:hover {
+      background-color: #f57c00 !important;
+      pointer-events: none;
+    }
+
+    &.done, &.done:hover {
+      background-color: #388E3C !important;
+      pointer-events: none !important;
+    }
+
+    &:disabled, &:disabled:hover {
+      background-color: var(--co-bg-btn-default-disabled) !important;
+      border: 1px solid var(--co-bg-default-disabled) !important;
+      cursor: default;
+    }
+
+    mat-icon {
+      color: white !important;
+      font-size: 28px !important;
+      width: 28px !important;
+      height: 28px !important;
+      line-height: 28px !important;
+      margin-top: -1px;
+    }
+
+    &:disabled mat-icon, &:disabled:hover mat-icon {
+      color: var(--co-bg-default-disabled) !important;
+    }
+  }
+
+
+  .action-button mat-icon,
+  button.action-button mat-icon {
+    font-size: 28px !important;
+    width: 28px !important;
+    height: 20px !important;
+    line-height: 28px !important;
+  }
+
+  .requirement-not-ok, .requirement-not-ok * {
+    color: #f57c00 !important;
+  }
+  .requirement-ok, .requirement-ok * {
+    color: #388E3C !important;
+  }
+
+  .requirement-label {
+    color: #000000 !important;
+  }
+}

@@ -1,0 +1,280 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"></app-breadcrumb>
+
+<app-title [title]="pageTitle()"></app-title>
+
+<div class="card-container scrollable-container" [formGroup]="form">
+
+  <!-- Dados do Fluxo -->
+  <mat-panel-title class="title-container">
+    <span class="custom-badge">{{ 'flow.sectionTitle' | translate }}</span>
+    <span class="divider-line"></span>
+  </mat-panel-title>
+
+  <br>
+
+  <div class="flex align-items-center gap-3">
+
+    <!-- Nome -->
+    <mat-form-field class="custom-mat-form-field input-flux-name">
+      <mat-label>{{ 'flow.nameLabel' | translate }}</mat-label>
+      <input matInput formControlName="nome" [placeholder]="'flow.namePlaceholder' | translate" maxlength="20" (input)="headerNotSaved()">
+      <mat-hint class="text-xs opacity-70">{{ 'flow.nameHint' | translate }}</mat-hint>
+    </mat-form-field>
+
+    <!-- Para (apenas fluxo de aprovação) -->
+    @if (config.showUseTo) {
+      <div style="width: 220px; height: 72px; padding-top: 2px;">
+        <app-generic-dropdown
+          [items]="useToList()"
+          formControlName="useTo"
+          (ngModelChange)="headerNotSaved()"
+          [placeholder]="'flow.paraPlaceholder' | translate"
+          [searchPlaceholder]="'flow.selectPlaceholder' | translate"
+          bindLabel="description"
+          bindValue="value"
+          [limitItems]="false"
+          [showSearch]="false"
+          [required]="true"
+        />
+      </div>
+    }
+
+    <!-- Campos exclusivos de Escalada Automática -->
+    @if (config.mode === 'AUTO_SCALE') {
+
+      <!-- Checkboxes de canal -->
+      <div class="flex align-items-center gap-3" style="padding-bottom: 14px;">
+        <mat-checkbox formControlName="sendEmail">{{ 'flow.sendEmail' | translate }}</mat-checkbox>
+        <mat-checkbox formControlName="sendWhatsapp">{{ 'flow.sendWhatsApp' | translate }}</mat-checkbox>
+      </div>
+
+      <!-- Grupo do WhatsApp -->
+      <div style="width: 230px; height: 72px; padding-top: 2px;">
+        <app-generic-dropdown
+          [items]="wahaGroups()"
+          [isLoadingItems]="isLoadingGroups()"
+          formControlName="whatsappGroupId"
+          [limitItems]="false"
+          [placeholder]="'flow.whatsAppGroup' | translate"
+          [showSearch]="false"
+          bindLabel="name"
+          bindValue="id"
+          (ngModelChange)="headerNotSaved()"
+          [required]="!!form.get('sendWhatsapp')?.value"
+          [disabled]="!form.get('sendWhatsapp')?.value || isViewMode()"
+        />
+      </div>
+
+    }
+
+    <!-- Botão salvar cabeçalho -->
+    @if (!isViewMode()) {
+      <div class="flex-shrink-0" style="padding-bottom: 12px;">
+        <app-button
+          class="button-check"
+          [text]="''"
+          [icon]="'check'"
+          [disabled]="isHeaderInvalid || isLoading() || headerSaved() || (isEditMode() && isHeaderPristine)"
+          (click)="saveFlowHeader()"
+        ></app-button>
+      </div>
+    }
+
+  </div>
+
+  @if (config.showSequential) {
+    <div class="sequential-row">
+      <span class="sequential-label">{{ 'flow.sequentialLabel' | translate }}</span>
+      <mat-radio-group formControlName="sequential">
+        <mat-radio-button [value]="true">{{ 'flow.yes' | translate }}</mat-radio-button>
+        <mat-radio-button [value]="false">{{ 'flow.no' | translate }}</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  }
+
+  <br>
+
+  <!-- Seção de Fluxo -->
+  <mat-panel-title class="title-container">
+    <span class="custom-badge">{{ config.formSectionLabel | translate }}</span>
+    <span class="divider-line"></span>
+  </mat-panel-title>
+
+  <br>
+
+  @if (!config.showSequential || isSequential()) {
+    <h4 class="title-card">{{ 'flow.hierarchyTitle' | translate }}</h4>
+    <br>
+  }
+
+  <!-- Inputs de adição — ocultos em modo visualização -->
+  @if (!isViewMode()) {
+  <div class="flex align-items-end gap-2 w-full">
+
+    <div formGroupName="auxform" class="flex align-items-end gap-2 flex-1 min-w-0">
+
+      <!-- Nível / Tipo -->
+      <div class="flex-1 min-w-0" style="height: 78px; padding-top: 2px;">
+        <app-generic-dropdown
+          [items]="responsibilities()"
+          formControlName="responsibility"
+          [limitItems]="false"
+          [placeholder]="config.responsibilityColumnLabel | translate"
+          bindLabel="description"
+          bindValue="value"
+          [showSearch]="false"
+          [required]="true"
+        />
+      </div>
+
+      <!-- Funcionário -->
+      <mat-form-field class="flex-2 min-w-0">
+        <mat-label>{{ 'flow.employeeLabel' | translate }}</mat-label>
+        <mat-icon
+          matPrefix
+          class="search-icon"
+          [ngClass]="{'disabled-icon': form.get('auxform.funcionario')?.disabled}"
+        >
+          search
+        </mat-icon>
+        <input (keyup)="validateMatriculaInput($event.target.value)" matInput formControlName="funcionario" [placeholder]="'flow.matriculaPlaceholder' | translate">
+      </mat-form-field>
+
+      <!-- Departamento -->
+      <mat-form-field class="flex-1 min-w-0">
+        <mat-label>{{ 'flow.departmentLabel' | translate }}</mat-label>
+        <input matInput formControlName="departamento">
+      </mat-form-field>
+
+      <!-- Atraso (min) — apenas Escalada Automática -->
+      @if (config.showDelayMinutes) {
+        <mat-form-field class="flex-1 min-w-0">
+          <mat-label>{{ 'flow.delayLabel' | translate }}</mat-label>
+          <input matInput type="number" formControlName="delayMinutes" [placeholder]="'flow.delayPlaceholder' | translate" min="1">
+        </mat-form-field>
+      }
+
+      <!-- Celular -->
+      <mat-form-field class="flex-1 min-w-0">
+        <mat-label>{{ config.phoneColumnLabel | translate }}</mat-label>
+        <input matInput formControlName="celularCorporativo">
+      </mat-form-field>
+
+      <!-- E-mail -->
+      <mat-form-field class="flex-1 min-w-0">
+        <mat-label>{{ 'flow.corporateEmail' | translate }}</mat-label>
+        <input matInput type="email" formControlName="emailCorporativo">
+      </mat-form-field>
+
+    </div>
+
+    <!-- Botão confirmar -->
+    <div class="flex-shrink-0 mb-4">
+      <app-button
+        class="button-check"
+        [text]="''"
+        [icon]="'check'"
+        [disabled]="form.get('auxform')?.invalid || isLoading() || !editingFlowId() || !registrationSectionEnabled()"
+        (click)="onSubmit()"
+      ></app-button>
+    </div>
+
+  </div>
+  } <!-- end @if (!isViewMode()) -->
+
+  <br>
+
+  <!-- Tabela de Hierarquia -->
+  <div [class]="tableClass">
+
+    <div class="header">
+      <div class="cell id"></div>
+
+      @if (!config.showSequential || isSequential()) {
+        <div class="cell sequencia">{{ 'flow.sequenceColumn' | translate }}</div>
+      }
+
+      @if (config.showResponsibilityInTable) {
+        <div class="cell tipo">{{ config.responsibilityColumnLabel | translate }}</div>
+      }
+
+      <div class="cell funcionario">{{ 'flow.employeeLabel' | translate }}</div>
+      <div class="cell departamento">{{ 'flow.departmentLabel' | translate }}</div>
+
+      @if (config.showDelayMinutes) {
+        <div class="cell atraso">{{ 'flow.delayLabel' | translate }}</div>
+      }
+
+      <div class="cell celular">{{ config.phoneColumnLabel | translate }}</div>
+      <div class="cell email">{{ 'flow.corporateEmail' | translate }}</div>
+      @if (!isViewMode()) {
+        <div class="cell acoes">{{ 'flow.actionsColumn' | translate }}</div>
+      }
+    </div>
+
+    <div cdkDropList [cdkDropListData]="flowItems()" (cdkDropListDropped)="drop($event)" [cdkDropListDisabled]="config.mode === 'AUTO_SCALE' || !registrationSectionEnabled()">
+      @for (item of flowItems(); track item.position) {
+        <div class="row" cdkDrag cdkDragPreviewContainer="parent" [cdkDragData]="item" [cdkDragDisabled]="item.responsibility === 'OBSERVER' || config.mode === 'AUTO_SCALE' || isViewMode() || !registrationSectionEnabled()">
+
+          <div class="cell id flex justify-content-center align-items-center">
+            @if (item.responsibility !== 'OBSERVER' && config.mode !== 'AUTO_SCALE' && !isViewMode() && registrationSectionEnabled()) {
+              <span class="material-symbols-outlined drag-handle m-0">drag_indicator</span>
+            }
+          </div>
+
+          @if (!config.showSequential || isSequential()) {
+            <div class="cell sequencia">{{ getSequenciaDisplay(item) }}</div>
+          }
+
+          @if (config.showResponsibilityInTable) {
+            <div class="cell tipo">{{ item.responsibilityLabel }}</div>
+          }
+
+          <div class="cell funcionario">{{ item.funcionario }}</div>
+          <div class="cell departamento">{{ item.departamento }}</div>
+
+          @if (config.showDelayMinutes) {
+            <div class="cell atraso">{{ item.delayMinutes }}</div>
+          }
+
+          <div class="cell celular">{{ item.celularCorporativo || '-' }}</div>
+          <div class="cell email">{{ item.emailCorporativo }}</div>
+
+          @if (!isViewMode()) {
+            <div class="cell acoes"
+                 [style.opacity]="registrationSectionEnabled() ? null : '0.35'"
+                 [style.pointer-events]="registrationSectionEnabled() ? null : 'none'">
+              <span
+                class="material-symbols-outlined drag-handle"
+                [matTooltip]="'flow.editTooltip' | translate"
+                matTooltipPosition="above"
+                (click)="editItem(item)"
+              >edit</span>
+              <span
+                class="material-symbols-outlined drag-handle"
+                [matTooltip]="'flow.deleteTooltip' | translate"
+                matTooltipPosition="above"
+                [style.opacity]="isEditMode() && flowItems().length <= 1 ? '0.35' : null"
+                [style.pointer-events]="isEditMode() && flowItems().length <= 1 ? 'none' : null"
+                (click)="deleteItem(item.position)"
+              >delete</span>
+            </div>
+          }
+
+        </div>
+      }
+    </div>
+
+  </div>
+
+  <br>
+
+  <footer class="footer-actions">
+    @if (isViewMode()) {
+      <app-button [text]="'flow.backButton' | translate" [variant]="'filter'" (click)="onCancel()"></app-button>
+    } @else {
+      <app-button [text]="'flow.backButton' | translate" [variant]="'filter'" (click)="onCancel()"></app-button>
+    }
+  </footer>
+
+</div>

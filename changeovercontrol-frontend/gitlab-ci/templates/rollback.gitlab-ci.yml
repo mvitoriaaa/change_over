@@ -1,0 +1,32 @@
+# Template de rollback: ação manual e deliberada, não uma remediação automática.
+# Só é usado em ambientes onde faz sentido ter essa rede de segurança (staging e produção
+# — veja gitlab-ci/staging.gitlab-ci.yml e gitlab-ci/prod.gitlab-ci.yml). development e test
+# não têm job de rollback: se o deploy falhar, falha e para, sem alternativa automática nem manual.
+#
+# Depende do artifact .env do job de deploy correspondente (via needs:), que grava
+# PREVIOUS_ENVIRONMENT_TAG com a tag que estava rodando antes do deploy mais recente.
+#
+# "when: manual" fica declarado dentro das rules: de cada job real (staging.gitlab-ci.yml /
+# prod.gitlab-ci.yml), não aqui — o GitLab não permite when: de nível de job junto com rules:.
+.rollback_template:
+  image: docker:27
+  variables:
+    DOCKER_HOST: unix:///var/run/docker.sock
+    DOCKER_TLS_CERTDIR: ""
+  allow_failure: true
+
+  script:
+    - source .env
+
+    - docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
+
+    - |
+      if [ -z "${PREVIOUS_ENVIRONMENT_TAG}" ] || [ "${PREVIOUS_ENVIRONMENT_TAG}" = "none" ]; then
+        echo "=== ❌ ERRO: nenhuma tag anterior conhecida (PREVIOUS_ENVIRONMENT_TAG vazia ou 'none'). Nada a reverter. ==="
+        exit 1
+      fi
+
+    - 'echo "🔄 Revertendo para a versão anterior: ${PREVIOUS_ENVIRONMENT_TAG}"'
+    - export IMAGE_TAG=${PREVIOUS_ENVIRONMENT_TAG}
+    - docker compose up -d --wait
+    - echo "✅ Rollback concluído. Versão ${IMAGE_TAG} está rodando novamente."

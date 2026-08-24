@@ -1,0 +1,33 @@
+<div class="filter-modal">
+  <div class="modal-header">
+    <app-title [title]="'rolesModal.title' | translate"></app-title>
+    <button class="close-button" (click)="onClose()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <div class="roles-list">
+
+      @for (role of roles; track role.nameKey) {
+        <div class="role-entry">
+          <span class="role-name">{{ role.nameKey | translate }}</span>
+          <ul>
+            @for (key of role.permissionKeys; track key) {
+              <li>{{ key | translate }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="action-buttons">
+    <app-button
+      [text]="'rolesModal.close' | translate"
+      variant="outline"
+      (clicked)="onClose()"
+    ></app-button>
+  </mat-dialog-actions>
+</div>

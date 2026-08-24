@@ -1,0 +1,139 @@
+<?xml version="1.0"?>
+<testsuite name="Chrome 144.0.0.0 (Windows 10)" package="" timestamp="2026-01-28T14:59:24" id="0" hostname="BRPCEMAOD0319" tests="43" errors="0" failures="0" time="0.032">
+  <properties>
+    <property name="browser.fullName" value="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"/>
+  </properties>
+  <testcase name="HistoryTab should create" time="0" classname="HistoryTab">
+    <skipped/>
+  </testcase>
+  <testcase name="AppPanelTitle should create" time="0" classname="AppPanelTitle">
+    <skipped/>
+  </testcase>
+  <testcase name="FaiView should create" time="0" classname="FaiView">
+    <skipped/>
+  </testcase>
+  <testcase name="AppTableComponent Component Initialization should create the component" time="0" classname="AppTableComponent Component Initialization">
+    <skipped/>
+  </testcase>
+  <testcase name="AppTableComponent Component Initialization should initialize with correct default input values" time="0" classname="AppTableComponent Component Initialization">
+    <skipped/>
+  </testcase>
+  <testcase name="AppTableComponent Event Handling should emit actionClick event with correct data" time="0" classname="AppTableComponent Event Handling">
+    <skipped/>
+  </testcase>
+  <testcase name="AppTableComponent Event Handling should emit pageChange event without changing its own state" time="0" classname="AppTableComponent Event Handling">
+    <skipped/>
+  </testcase>
+  <testcase name="AppTableComponent Rendering Data based on Inputs should render the data provided in the data input" time="0" classname="AppTableComponent Rendering Data based on Inputs">
+    <skipped/>
+  </testcase>
+  <testcase name="AppTableComponent Input Reactivity should update displayedColumns when columns input changes" time="0" classname="AppTableComponent Input Reactivity">
+    <skipped/>
+  </testcase>
+  <testcase name="AppTableComponent Input Reactivity should reflect changes in data and length inputs" time="0" classname="AppTableComponent Input Reactivity">
+    <skipped/>
+  </testcase>
+  <testcase name="AppTableComponent Priority Methods should emit priorityChange on change" time="0" classname="AppTableComponent Priority Methods">
+    <skipped/>
+  </testcase>
+  <testcase name="AppTableComponent Priority Methods should return correct CSS class for a given priority" time="0" classname="AppTableComponent Priority Methods">
+    <skipped/>
+  </testcase>
+  <testcase name="AppModalDelivery should create" time="0" classname="AppModalDelivery">
+    <skipped/>
+  </testcase>
+  <testcase name="FaiSection should create" time="0" classname="FaiSection">
+    <skipped/>
+  </testcase>
+  <testcase name="CustomProgressBar should create" time="0" classname="CustomProgressBar">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistItems should create" time="0" classname="OperatorChecklistItems">
+    <skipped/>
+  </testcase>
+  <testcase name="AppViewDetails should create" time="0" classname="AppViewDetails">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistExecution should create" time="0" classname="OperatorChecklistExecution">
+    <skipped/>
+  </testcase>
+  <testcase name="FaiGroup should create" time="0" classname="FaiGroup">
+    <skipped/>
+  </testcase>
+  <testcase name="Loading should create" time="0" classname="Loading">
+    <skipped/>
+  </testcase>
+  <testcase name="FaiForm should create" time="0" classname="FaiForm">
+    <skipped/>
+  </testcase>
+  <testcase name="Main Component should generate correct user initials" time="0" classname="Main Component">
+    <skipped/>
+  </testcase>
+  <testcase name="Main Component should change language when language button is clicked" time="0" classname="Main Component">
+    <skipped/>
+  </testcase>
+  <testcase name="Main Component should display user initials correctly" time="0" classname="Main Component">
+    <skipped/>
+  </testcase>
+  <testcase name="Main Component should create the component" time="0" classname="Main Component">
+    <skipped/>
+  </testcase>
+  <testcase name="Main Component should toggle the sidenav state when the button is clicked" time="0" classname="Main Component">
+    <skipped/>
+  </testcase>
+  <testcase name="Main Component should have the correct title" time="0" classname="Main Component">
+    <skipped/>
+  </testcase>
+  <testcase name="FaiDynamicSections should create" time="0" classname="FaiDynamicSections">
+    <skipped/>
+  </testcase>
+  <testcase name="Validation should create" time="0" classname="Validation">
+    <skipped/>
+  </testcase>
+  <testcase name="FaiList should create" time="0" classname="FaiList">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistItem should create" time="0" classname="OperatorChecklistItem">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistHeader should create" time="0" classname="OperatorChecklistHeader">
+    <skipped/>
+  </testcase>
+  <testcase name="FaiItem should create" time="0" classname="FaiItem">
+    <skipped/>
+  </testcase>
+  <testcase name="Warehouse should create" time="0" classname="Warehouse">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistItemResponse configMethod should set latest report when result reports exist" time="0" classname="OperatorChecklistItemResponse configMethod">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistItemResponse onSelectOption should update status and create operator record when selecting NAO" time="0.028" classname="OperatorChecklistItemResponse onSelectOption"/>
+  <testcase name="OperatorChecklistItemResponse onSelectOption should handle error on update failure" time="0.004" classname="OperatorChecklistItemResponse onSelectOption"/>
+  <testcase name="OperatorChecklistItemResponse should create" time="0" classname="OperatorChecklistItemResponse">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistItemResponse onSaveReport should handle error when creating report fails" time="0" classname="OperatorChecklistItemResponse onSaveReport">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistItemResponse onSaveReport should create new report successfully" time="0" classname="OperatorChecklistItemResponse onSaveReport">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistItemResponse onSaveReport should show info message for empty report" time="0" classname="OperatorChecklistItemResponse onSaveReport">
+    <skipped/>
+  </testcase>
+  <testcase name="FaiHome should create" time="0" classname="FaiHome">
+    <skipped/>
+  </testcase>
+  <testcase name="OperatorChecklistDetails should create" time="0" classname="OperatorChecklistDetails">
+    <skipped/>
+  </testcase>
+  <system-out>
+    <![CDATA[Chrome 144.0.0.0 (Windows 10) LOG: 'Handle view update in: _a'
+,Chrome 144.0.0.0 (Windows 10) LOG: 'Handle view update in: _a'
+,Chrome 144.0.0.0 (Windows 10) LOG: 'Handle view update in: _a'
+
+]]>
+  </system-out>
+  <system-err/>
+</testsuite>

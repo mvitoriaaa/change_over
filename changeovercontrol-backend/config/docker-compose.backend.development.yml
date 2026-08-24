@@ -1,0 +1,78 @@
+services:
+  backend_dev:
+    extends:
+      file: ../base.docker-compose.yml
+      service: base_backend
+    working_dir: /app
+    build:
+      target: dev
+    container_name: change_over_backend_dev
+    depends_on:
+      db_dev: { condition: service_healthy }
+    ports:
+      - "8083:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_APPLICATION_NAME=changeover_dev
+      - LOKI_URL=${LOKI_URL:-}
+      - SERVER_PORT=8080
+      - SPRING_DATASOURCE_URL=jdbc:sqlserver://db_dev:1433;databaseName=changeover_app;encrypt=true;trustServerCertificate=true
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        unset SPRING_DATASOURCE_USERNAME
+        mvn spring-boot:run -Dspring-boot.run.fork=false -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+    volumes:
+      - ./src:/app/src:cached
+      - ./pom.xml:/app/pom.xml:cached
+      - ./target/classes:/app/target/classes:cached
+      - maven_cache:/root/.m2
+    networks:
+      - changeover_network_dev
+
+  db_dev:
+    extends:
+      file: ../base.docker-compose.yml
+      service: base_db
+    container_name: change_over_sqlserver_dev
+    ports:
+      - "1432:1433"
+    environment:
+      - MSSQL_SA_PASSWORD=JHFoxconn2025!
+      - DB_NAME=changeover_app
+    volumes:
+      - sqlserver_data_dev:/var/opt/mssql
+      - ${HOST_BACKUP_PATH}/Dev:/var/opt/mssql/backup
+    networks:
+      - changeover_network_dev
+
+  prometheus:
+    extends:
+      file: ../base.docker-compose.yml
+      service: base_prometheus
+    container_name: prometheus_dev
+    image: ${CI_REGISTRY_IMAGE}/custom-prometheus:latest
+    depends_on:
+      backend_dev:
+        condition: service_healthy
+    environment:
+      - BACKEND_HOST=backend_dev
+    volumes:
+      - prometheus_dev:/prometheus
+    networks:
+      - changeover_network_dev
+    ports:
+      - 9090:9090
+
+# Define os volumes para persistência de dados
+volumes:
+  sqlserver_data_dev:
+  maven_cache:
+  prometheus_dev:
+
+# Define a rede local para os serviços se comunicarem
+networks:
+  changeover_network_dev:
+    name: changeover_network_dev
+    driver: bridge

@@ -1,0 +1,59 @@
+# ======================================================
+# ARQUIVO DE DESENVOLVIMENTO LOCAL - NÃO ENVIAR PARA O GIT
+# Copie este arquivo para application-dev.properties e preencha os valores
+# ======================================================
+
+# Configuração Padrão da Aplicação
+server.port=8082
+
+# Configurações do JPA/Hibernate
+spring.jpa.hibernate.ddl-auto=validate
+
+# Conexão com o banco de dados do Docker na sua máquina
+spring.datasource.url=jdbc:sqlserver://localhost:1432;databaseName=changeover_app;encrypt=true;trustServerCertificate=true
+spring.datasource.username=sa
+spring.datasource.password=SENHA_DO_BANCO
+
+# Configurações de log para facilitar a depuração
+logging.level.com.example.changeoverback=INFO
+logging.level.org.springframework.web=INFO
+logging.level.org.springframework.boot.devtools=INFO
+logging.level.org.hibernate.SQL=INFO
+
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# External API Configuration
+external.api.base-url=URL_DA_API_DE_AUTENTICACAO
+external.api.program-name=CHANGEOVERCONTROL
+
+# Segredo JWT para desenvolvimento
+jwt.secret=BASE64_DO_JWT_SECRET
+jwt.expiration.ms=1209600000
+
+# Hot reload via Spring DevTools
+spring.devtools.restart.enabled=true
+spring.devtools.restart.poll-interval=1s
+spring.devtools.restart.quiet-period=400ms
+spring.devtools.restart.additional-paths=src/main
+spring.devtools.livereload.enabled=true
+spring.devtools.livereload.port=35729
+
+# IP liberado no Spring Security para acesso sem token
+IP_ADDRESS=127.0.0.1
+
+app.base-url=http://localhost:4200
+app.frontend-url=http://localhost:4200
+
+# WAHA (WhatsApp HTTP API) — endereço de rede alcançável pelo servidor
+# onde o WAHA roda (não é hostname de rede Docker interna)
+waha.base-url=http://IP_DO_SERVIDOR_WAHA:3000
+waha.api-key=API_KEY_DO_WAHA
+waha.session=default
+app.waha.enabled=true
+app.waha.healthcheck.enabled=true
+
+# SMTP Relay — desabilitado em dev (e-mails são apenas logados)
+spring.mail.host=IP_DO_SMTP_RELAY
+spring.mail.port=2525
+app.mail.enabled=false

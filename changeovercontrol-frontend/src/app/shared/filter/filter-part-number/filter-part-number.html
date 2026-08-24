@@ -1,0 +1,77 @@
+<mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+  <mat-icon
+    matPrefix
+    class="material-symbols-outlined filter"
+    [class.has-selected-items]="hasSelectedItems()"
+    [class.filter-active]="isFilterActive()"
+    >
+    {{ isFilterActive() ? 'filter_alt_off' : 'filter_alt' }}
+  </mat-icon>
+
+  @if (isButtonActive()) {
+    <mat-label>{{ placeholder() }}</mat-label>
+  }
+
+  <mat-select
+    #partNumberSelect
+    class="input-field no-dropdown-arrow"
+    [class.has-selected-items]="hasSelectedItems()"
+    [style.color]="'#0077FF'"
+    [value]="Array.from(selectedPartNumbersSet)"
+    (selectionChange)="onSelectionChange($event)"
+    multiple>
+
+    <div class="">
+      <input
+        class="search-input"
+        #searchInput
+        [placeholder]="'flow.partNumberSearch' | translate"
+        [value]="searchFilter()"
+        (input)="onSearchInput($event)"
+        (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()"
+      />
+    </div>
+
+    @for (partnumber of filteredPns(); track partnumber) {
+      <mat-option [value]="partnumber">
+        {{ partnumber }}
+      </mat-option>
+    }
+    @if (hasMoreItems()) {
+      <mat-option class="load-more-option" disabled>
+        <em>({{ remainingItemsCount() }} restantes)</em>
+      </mat-option>
+    }
+    @if (isButtonActive()) {
+      <div class="flex flex-column gap-2 px-3">
+        <button
+          [disabled]="!hasSelectedItems()"
+          (click)="onApplyFilters(); partNumberSelect.close()"
+          class="apply-button w-full py-2"
+        >
+          {{ 'filters.buttons.apply' | translate }}
+        </button>
+        <button
+          [disabled]="clearButtonDisabled()"
+          (click)="clearAll(); partNumberSelect.close()"
+          class="clear-button w-full py-2"
+        >
+          {{ 'filters.buttons.clear' | translate }}
+        </button>
+      </div>
+    }
+  </mat-select>
+
+  <div matSuffix class="flex align-items-center justify-content-center gap-1">
+    @if (hasSelectedItems()) {
+      <mat-icon
+        (click)="clearAll($event)"
+        title="Limpar seleção"
+        class="clear-icon">close
+      </mat-icon>
+    }
+    <mat-icon class="pr-1 drop-icon">arrow_drop_down</mat-icon>
+  </div>
+
+</mat-form-field>

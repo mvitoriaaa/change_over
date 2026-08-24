@@ -1,0 +1,57 @@
+<div class="flex flex-row mb-0 w-full align-items-center mt-2">
+  <div class="flex-1"></div>
+  <h2 mat-dialog-title class="text-center m-0 mb-2" style="margin: 0;">{{ this.data.title | translate }}</h2>
+  <div class="flex-1 text-right pr-3">
+    <mat-icon mat-dialog-close class="cursor-pointer icon-close">close</mat-icon>
+  </div>
+</div>
+
+<mat-dialog-content class="w-full pt-0 mb-6 ">
+  <div class="grid pl-4 flex flex-row">
+    <div class="col-6 flex flex-column ">
+      @for (detail of getLeftItems(); track $index) {
+        <div class="row mb-2 label-details">
+          <label>{{ detail.label + ": " }}</label>
+          <span>{{ detail.value }}</span>
+        </div>
+      }
+    </div>
+    <div class="col-6 flex flex-column">
+      @for (detail of getRightItems(); track $index) {
+        <div class="row mb-2 label-details">
+          <label>{{ detail.label + ": " }}</label>
+          <span>{{ detail.value }}</span>
+        </div>
+      }
+    </div>
+  </div>
+  <mat-divider class="ml-4"></mat-divider>
+  <div class="mt-1 mb-1 ml-4">
+    @if (data.history.length > 0) {
+      <ul class="history-list">
+        @for (item of data.history; track item.revisionDate) {
+          @let processedItem = processHistoryItem(item);
+          <li class="history-item mt-3 p-2 h-auto">
+            <div class="history-item-description">
+              {{ processedItem.description }}
+            </div>
+            <div class="history-item-meta m-1">
+              <span>{{ processedItem.date }} {{ 'modals.history.at' | translate }} {{ processedItem.time }}</span>
+              <span>{{ 'modals.history.by' | translate }} {{ processedItem.register }}</span>
+
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="no-history">
+        {{ 'modals.history.noHistory' | translate }}
+      </div>
+    }
+  </div>
+  @if (data.historyRoute) {
+    <a (click)="navigateToHistory()" class="all-history mb-6 ml-4 text-decoration-none cursor-pointer">
+      {{ 'modals.viewDetails.history' | translate }}</a>
+  }
+</mat-dialog-content>
+

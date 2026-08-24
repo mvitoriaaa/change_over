@@ -1,0 +1,1801 @@
+{
+  "roles": {
+    "OPERATOR": "Operator",
+    "TECHNICIAN": "Technician",
+    "COORDINATOR": "Administrator",
+    "MANAGER": "Manager",
+    "ADMIN": "Super Admin",
+    "OBSERVER": "Observer"
+  },
+  "dialog": {
+    "msg": "Do you want to duplicate\n an existing checklist?",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "modules": {
+    "DASHBOARD": "Dashboard",
+    "REPORTS_SETUP_EFFICIENCY": "Setup Efficiency",
+    "REPORTS_PROD_SEQUENCING": "Production Sequencing",
+    "REPORTS_BOTTLENECK_DETECT": "Bottleneck Detection",
+    "REPORTS_TASK_PRIORITY": "Task Prioritization",
+    "TRACEABILITY": "Traceability",
+    "PLANNING_PRIORITIZATION": "Planning & Prioritization",
+    "PRODUCTS": "Products",
+    "FEEDER_LIST": "Feeder List",
+    "KITTING_WF": "Kitting WF",
+    "KITTING_ASSEMBLY": "Assembly",
+    "WAREHOUSE": "Warehouse",
+    "CHECKLIST_MANAGEMENT": "Checklist Registration",
+    "CHECKLIST_OPERATOR": "Operator Checklist",
+    "FAI_MANAGEMENT": "FAI Registration",
+    "FAI_OPERATOR": "FAI Operator",
+    "AUTO_ESCALATION": "Auto Escalation",
+    "RESOURCE_MANAGEMENT": "Resource Management",
+    "USERS": "Users",
+    "ADMINS": "Administrators"
+  },
+  "departments": {
+    "ENG": "Engineering",
+    "MFG": "Manufacturing",
+    "QA": "Quality"
+  },
+  "profileCard": {
+    "registration": "Registration",
+    "email": "E-mail",
+    "profile": "Profile",
+    "department": "Department",
+    "logout": "Sign out",
+    "logoutDialog": {
+      "message": "Do you want to sign out?",
+      "confirm": "Yes",
+      "cancel": "No"
+    }
+  },
+  "paginator": {
+    "itemsPerPage": "Items per page:",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "firstPage": "First page",
+    "lastPage": "Last page",
+    "noItems": "0 of 0",
+    "rangeLabel": "{{startIndex}} - {{endIndex}} of {{length}}"
+  },
+  "breadcrumb": {
+    "home": "Change Over Control",
+    "planning": "Planning and Prioritization",
+    "billOfMaterials": "Bill of Materials",
+    "checklist": "Checklist",
+    "operator": "Execution"
+  },
+  "titles": {
+    "workOrders": "Work Orders",
+    "products": "Products",
+    "billOfMaterials": "Bill of Materials",
+    "sinalAbsence": "Signal Absence"
+  },
+  "search": {
+    "placeholder": "W.O SAP, part number or SMT line",
+    "partNumber": "Search by part number or group",
+    "templateName": "Template Name"
+  },
+  "buttons": {
+    "filters": "Filters",
+    "report": "View report",
+    "enter": "Enter",
+    "clear": "Clear",
+    "save": "Save",
+    "cancel": "Cancel",
+    "newFlow": "Register New Flow",
+    "newEscalada": "Register New Escalada",
+    "informBom": "Enter BOM",
+    "registerWo": "Report W.O SAP",
+    "newRecurso": "Register Resource",
+    "back": "Back"
+  },
+  "feederList": {
+    "columns": {
+      "partNumber": "Part Number",
+      "group": "Group",
+      "bomUpdated": "Updated BOM",
+      "feederListGenerated": "Feeder List Generated",
+      "status": "Feeder List Status",
+      "actions": "Actions"
+    },
+    "notFound": "No Feeder List in progress."
+  },
+  "feederListHistory": {
+    "title": "Action History",
+    "searchPlaceholder": "Search by action",
+    "breadcrumb": {
+      "history": "Action History"
+    },
+    "info": {
+      "partNumber": "Part Number",
+      "grupo": "Group",
+      "statusAtual": "Current Status",
+      "woVinculada": "Linked W.O"
+    },
+    "columns": {
+      "action": "Action",
+      "version": "Version",
+      "dateTime": "Date/Time",
+      "user": "User"
+    },
+    "noResults": "No history found.",
+    "messages": {
+      "bomLoaded": "BOM loaded version {{version}}",
+      "generated": "Feeder List generated version {{version}}",
+      "updated": "Feeder List updated to version {{version}}",
+      "bomUpdated": "BOM updated to version {{version}}",
+      "workCreated": "Work Order created with Feeder List version {{version}}",
+      "changed": "Feeder List change"
+    }
+  },
+  "checklistHistory": {
+    "title": "Action History",
+    "searchPlaceholder": "Search by action",
+    "breadcrumb": {
+      "history": "Action History"
+    },
+    "info": {
+      "templateName": "Template Name",
+      "statusAtual": "Current Status",
+      "versao": "Version"
+    },
+    "columns": {
+      "description": "Description",
+      "dateTime": "Date/Time",
+      "user": "User"
+    },
+    "noResults": "No results found.",
+    "error": {
+      "loadFailed": "Failed to load checklist history."
+    }
+  },
+  "recursos": {
+    "title": "Resource Management",
+    "searchPlaceholder": "Search by resource name",
+    "breadcrumb": {
+      "management": "General Registrations",
+      "resources": "Resources"
+    }
+  },
+  "cadastroBom": {
+    "title": "Enter BOM",
+    "partNumberLabel": "Part Number",
+    "partNumberPlaceholder": "E.g.: ABC-001",
+    "partNumberHint": "Max. 50 characters / min. 3",
+    "partNumberRequired": "Part Number is required",
+    "partNumberMinLength": "Part Number must be at least 3 characters",
+    "groupLabel": "Group",
+    "groupPlaceholder": "E.g.: SMT-A",
+    "groupHint": "Max. 50 characters / min. 3",
+    "groupRequired": "Group is required",
+    "groupMinLength": "Group must be at least 3 characters",
+    "successCreate": "BOM successfully entered.",
+    "errorCreate": "Error registering BOM",
+    "successInformed": "BOM successfully entered.",
+    "errorCreateBom": "Error creating BOM."
+  },
+  "cadastroWo": {
+    "title": "Report W.O SAP",
+    "woNumberLabel": "W.O",
+    "woNumberPlaceholder": "E.g.: WVH-64S6994-1",
+    "woNumberHint": "Max. 15 characters / min. 3",
+    "woNumberRequired": "W.O is required",
+    "woNumberMinLength": "W.O must be at least 3 characters",
+    "woSapNumberLabel": "W.O SAP",
+    "woSapNumberPlaceholder": "E.g.: 83056994",
+    "woSapNumberHint": "Max. 15 characters / min. 3",
+    "woSapNumberRequired": "W.O SAP is required",
+    "woSapNumberMinLength": "W.O SAP must be at least 3 characters",
+    "woSapNumberPattern": "W.O SAP must contain numbers only",
+    "partNumberLabel": "Part number",
+    "partNumberDescriptionLabel": "Description",
+    "partNumberPlaceholder": "E.g.: YGVWK",
+    "partNumberDescriptionPlaceholder": "E.g.: Skywalker",
+    "partNumberHint": "Max. 50 characters / min. 3",
+    "partNumberDescriptionHint": "Max. 50 characters / min. 3",
+    "partNumberRequired": "Part Number is required",
+    "partNumberDescriptionRequired": "Description is required",
+    "partNumberMinLength": "Part Number must be at least 3 characters",
+    "partNumberDescriptionMinLength": "Description must be at least 3 characters",
+    "smtLineLabel": "SMT Line",
+    "smtLinePlaceholder": "E.g.: MAO10",
+    "smtLineHint": "Max. 50 characters / min. 3",
+    "smtLineRequired": "SMT Line is required",
+    "smtLineMinLength": "SMT Line must be at least 3 characters",
+    "errorCreate": "Error registering Work Order"
+  },
+  "tabs": {
+    "current": "Current",
+    "progress": "In progress",
+    "history": "History",
+    "next": "Next",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
+  },
+  "table": {
+    "sort": {
+      "numericDesc": "Highest to lowest",
+      "numericAsc": "Lowest to highest",
+      "dateDesc": "Newest to oldest",
+      "dateAsc": "Oldest to newest",
+      "clear": "Clear"
+    },
+    "actions": {
+      "view": "View",
+      "toggle_status": "Activate/Deactivate",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "signalAbsence": "Signal absence",
+      "edit": "Edit"
+    },
+    "checklist": {
+      "duplicate": "Duplicate checklist",
+      "review": "Review",
+      "edit": "Edit"
+    },
+    "progress": {
+      "delivered": "{{value}}% delivered"
+    },
+    "badge": {
+      "time": "Elapsed Time: ",
+      "delay": "Delayed time: "
+    },
+    "columns": {
+      "workOrder": "W.O",
+      "woSap": "W.O SAP",
+      "wfPriority": "W.O Priority",
+      "partNumber": "Part Number",
+      "smtLine": "SMT Line",
+      "feederList": "Feeder List",
+      "wf": "W.F",
+      "wfStatus": "WF Status",
+      "totalTime": "Total Time",
+      "delayTime": "Delay Time",
+      "group": "Group",
+      "quantity": "Quantity",
+      "initialPpid": "Initial PPID",
+      "finalPpid": "Final PPID",
+      "priority": "Priority",
+      "conclusion": "Estimated completion",
+      "startTime": "Start time",
+      "endTime": "End time",
+      "loadingDateTime": "Loading Date and Time",
+      "openingDate": "Opening Date",
+      "status": "Status",
+      "statusChangeOver": "Change Over Status",
+      "actions": "Actions",
+      "name": "Name",
+      "involvedDepartments": "Involved Departments",
+      "useTo": "For",
+      "createdAt": "Creation Date"
+    },
+    "notFound": {
+      "noCurrentWorkOrders": "No Work Orders in progress",
+      "noHistoryWorkOrders": "No Work Orders in history",
+      "noBillOfMaterials": "No BOM found",
+      "noChecklistInProgress": "No checklist in progress.",
+      "noHistoryCheckLists": "No checklist history found.",
+      "noFlowEnabled": "No flows enabled.",
+      "noFlowDisabled": "No flows disabled.",
+      "noRecursoEnabled": "No resources enabled.",
+      "noRecursoDisabled": "No resources disabled.",
+      "noAutoScaleEnabled": "No automatic escalations enabled.",
+      "noAutoScaleDisabled": "No automatic escalations disabled.",
+      "noResults": "No results found."
+    }
+  },
+  "filters": {
+    "title": "Filters",
+    "close": "Close filters",
+    "sections": {
+      "priority": "Priority",
+      "status": "Status",
+      "partNumber": "Part Number",
+      "type": "Type",
+      "smtLine": "SMT Line",
+      "period": "Period",
+      "currentEmployee": "Current employee",
+      "substituteEmployee": "Substitute"
+    },
+    "priority": {
+      "noPriority": "No priority"
+    },
+    "period": {
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "clearDates": "Clear dates",
+      "clearStartTime": "Clear start time",
+      "clearEndTime": "Clear end time"
+    },
+    "buttons": {
+      "apply": "Apply",
+      "clear": "Clear"
+    },
+    "statusList": {
+      "completed": "Completed",
+      "inProgress": "In Progress",
+      "rejected": "Rejected",
+      "cancelled": "Canceled"
+    }
+  },
+  "status": {
+    "IN_PROGRESS": "In Progress",
+    "COMPLETED": "Completed",
+    "REJECTED": "Rejected",
+    "CANCELLED": "Canceled",
+    "DRAFT": "Draft",
+    "APPROVED": "Approved",
+    "PENDING": "Pending",
+    "NO_STARTED": "Not Started",
+    "PARTIAL_DELIVERY": "Partial Delivery",
+    "DEFAULT": "Unknown",
+    "LATE": "Late",
+    "INCOMING": "Incoming",
+    "BOM_LOADED": "BOM Loaded",
+    "FINISHED_DELAYED": "Completed",
+    "FEEDER_LIST_GENERATED": "Feeder List Generated",
+    "WF_GENERATED": "WF successfully reported.",
+    "TR_GENERATED": "TR Generated",
+    "IN_SEPARATION": "In Separation",
+    "SEPARATION_FINALIZED": "Separation Finalized",
+    "ASSEMBLY_STARTED": "Assembly Started",
+    "ASSEMBLY_FINALIZED": "Assembly Finalized"
+  },
+  "resourceCategory": {
+    "label": "Category",
+    "MAN": "Man (People)",
+    "MACHINE": "Machine",
+    "METHOD": "Method",
+    "MATERIAL": "Material",
+    "MEASUREMENT": "Measurement",
+    "MOTHER_NATURE": "Mother Nature (Environment)"
+  },
+  "modals": {
+    "recurso": {
+      "titleCreate": "Resource",
+      "titleEdit": "Edit Resource",
+      "descriptionLabel": "Resource name*",
+      "categoryLabel": "Category",
+      "maxChars": "Max. 50 characters"
+    },
+    "viewDetails": {
+      "titleAssembly": "Assembly View",
+      "titleWO": "Work Order View",
+      "titleWF": "WF View",
+      "titleFlow": "Flow View",
+      "titleApprove": "Approval View",
+      "titleBOM": "BOM View",
+      "titleFeederList": "Feeder List View",
+      "history": "View all action history",
+      "labels": {
+        "history": "History",
+        "details": "Details",
+        "date": "Date",
+        "action": "Action",
+        "user": "User",
+        "status": "Status",
+        "name": "Name",
+        "departments": "Departments",
+        "type": "Type",
+        "useTo": "For",
+        "createdAt": "Creation Date"
+      }
+    },
+    "history": {
+      "at": "at",
+      "by": "by",
+      "noHistory": "No history available",
+      "system": "System"
+    },
+    "priority": {
+      "title": " W.O with priority {{priority}} already exists.",
+      "message": "What would you like to do?",
+      "buttons": {
+        "reorder": "Reorder automatically",
+        "replace": "Replace current item",
+        "cancel": "Cancel"
+      }
+    },
+    "reorderConfirm": {
+      "title": "Confirm automatic reordering?",
+      "message": "All items after priority {{priority}} will be moved one position down. If there is already an item at priority 9, it will lose its priority.",
+      "buttons": {
+        "confirm": "Confirm reordering",
+        "cancel": "Cancel"
+      }
+    },
+    "replaceConfirm": {
+      "title": "Confirm item replacement?",
+      "message": "The current item at priority {{priority}} will be left without priority, and this new item will take the position.",
+      "buttons": {
+        "confirm": "Confirm replacement",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "userResponsibility": {
+    "APPROVE": "Approval",
+    "TECHNICIAN": "Technician",
+    "COORDINATOR": "Administrator",
+    "MANAGER": "Manager",
+    "OBSERVER": "Science"
+  },
+  "history": {
+    "priorityUpdated": "Priority updated to {{priority}}",
+    "workOrderCreated": "W.O Created",
+    "wfGenerated": "W.F generated version {{version}}",
+    "wfUpdated": "W.F updated version {{version}}",
+    "feederListGenerated": "Feeder List Version {{version}} Generated",
+    "feederListUpdated": "Feeder List updated to version {{version}}",
+    "bomLoaded": "BOM Version {{version}} Loaded",
+    "bomUpdated": "BOM updated to version {{version}}",
+    "workOrderCancelled": "W.O Cancelled",
+    "changePerformed": "Change performed",
+    "flowCreated": "Approval flow created",
+    "flowRemoved": "Approval flow removed",
+    "flowUpdated": "Approval flow updated",
+    "flowEnabled": "Approval flow enabled",
+    "flowDisabled": "Approval flow disabled",
+    "flowUserAdded": "User {{register}} added to flow",
+    "flowUserRemoved": "User {{register}} removed from flow",
+    "flowMemberUpdated": "Flow member updated",
+    "flowTitleUpdated": "Name updated from '{{old}}' to '{{new}}'",
+    "flowSequentialUpdated": "Type updated to {{type}}",
+    "flowType": {
+      "sequencial": "Sequential",
+      "paralelo": "Parallel"
+    },
+    "flowUseToUpdated": "Use destination updated to '{{useTo}}'",
+    "flowResponsibilityUpdated": "Responsibility updated to '{{responsibility}}'",
+    "flowPositionUpdated": "Position updated to {{position}}",
+    "flowDelayUpdated": "Wait time updated to {{minutes}} minute(s)"
+  },
+  "messages": {
+    "success": {
+      "newWorkOrderCreated": "W.O SAP reported successfully.",
+      "newWorkOrderCreatedWithSameSapNumber": "W.O SAP already existing.",
+      "priorityUpdated": "Priority updated successfully.",
+      "statusUpdated": "Status updated successfully.",
+      "priorityUpdatedManually": "Priority updated successfully.",
+      "automaticReorderCompleted": "Automatic reordering completed successfully.",
+      "itemReplaceCompleted": "Item replacement completed successfully.",
+      "flowActivated": "Activated.",
+      "flowDeactivated": "Deactivated.",
+      "flowEmployeeLoaded": "Employee loaded successfully.",
+      "flowLevelAdded": "Item added.",
+      "flowLevelRemoved": "Item removed.",
+      "flowUpdated": "Changes made.",
+      "flowCreated": "Registered successfully",
+      "flowHeaderSaved": "Registered successfully.",
+      "flowApprovalSaved": "Approval flow saved successfully.",
+      "autoScaleSaved": "Escalation saved successfully.",
+      "signalAbsenceSaved": "Absence reported.",
+      "signalAbsenceUpdated": "Changes made.",
+      "recursoCancelled": "Registration cancelled.",
+      "recursoCreated": "Resource registered successfully.",
+      "recursoUpdated": "Changes made.",
+      "recursoActivated": "Activated.",
+      "recursoDeactivated": "Deactivated."
+    },
+    "error": {
+      "priorityUpdateFailed": "Could not update priority",
+      "priorityReorderFailed": "Could not reorder priority",
+      "replaceFailed": "Could not perform replacement",
+      "loadPartNumbersFailed": "Error loading part numbers",
+      "loadSmtLinesFailed": "Error loading SMT lines",
+      "loadWorkOrderHistoryFailed": "Error fetching WO history",
+      "loadFlowsFailed": "Error loading flows.",
+      "loadFlowHistoryFailed": "Error loading flow history.",
+      "loadFlowFailed": "Error loading flow.",
+      "updateFlowFailed": "Error updating.",
+      "checklistReportError": "Error generating the report.",
+      "flowLoadResponsibilitiesFailed": "Error loading levels.",
+      "flowLoadUseToListFailed": "Error loading destination list.",
+      "flowLoadPartNumbersFailed": "Error loading Part Numbers.",
+      "flowLoadWhatsAppGroupsFailed": "Error loading WhatsApp groups.",
+      "flowEmployeeNotFound": "Employee not found. Check the registration number.",
+      "flowFillRequired": "Fill in all required fields.",
+      "flowDuplicateEmployee": "This employee has already been added to the flow.",
+      "flowUpdateFailed": "Error updating flow. Please try again.",
+      "flowCreateFailed": "Error saving flow. Please try again.",
+      "flowDuplicateTitle": "Flow name already exists.",
+      "flowHeaderSaveFailed": "Error saving flow data.",
+      "flowApprovalSaveFailed": "Error saving approval flow.",
+      "autoScaleHeaderSaveFailed": "Error saving escalation data.",
+      "autoScaleDuplicateTitle": "Escalation name already exists.",
+      "autoScaleDuplicatePartNumber": "An escalation is already active for part number.",
+      "signalAbsenceSavedFailed": "Error signaling absence.",
+      "signalAbsenceUpdatedFailed": "Error while making changes.",
+      "loadRecursosFailed": "Error loading resources.",
+      "saveRecursoFailed": "Error saving resource.",
+      "toggleRecursoFailed": "Error updating resource status.",
+      "loadFeederListHistoryFailed": "Error loading Feeder List history."
+    },
+    "info": {
+      "permitPopupAlert": "Please allow pop-ups to view the report.",
+      "flowItemLoadedForEdit": "Item loaded for editing.",
+      "operationCancelled": "Operation cancelled."
+    }
+  },
+  "details": {
+    "labels": {
+      "status": "Status",
+      "workOrderStatus": "Status da Ordem",
+      "wfStatus": "WF Status",
+      "priority": "W.O Priority",
+      "woSap": "W.O SAP",
+      "partNumber": "Part Number",
+      "smtLine": "SMT Line",
+      "bomImport": "BOM Import",
+      "wfExport": "WF Export",
+      "generatedVersion": "Generated Version",
+      "bomRevision": "BOM Revision",
+      "loadingDate": "Loading Date",
+      "loadingDateTime": "Loading Date and Time",
+      "loadedVersion": "Loaded Version",
+      "group": "Group",
+      "signalAbsenceCurrentEmployeeLabel": "Current employee",
+      "signalAbsencePeriodAbsenceLabel": "Period of absence",
+      "signalAbsenceSubstituteEmployeeDropdownLabel": "Temporary employee",
+      "signalAbsenceSubstituteEmployeeCorporateCellPhoneLabel": "Corporate cell phone"
+    },
+    "placeholders": {
+      "signalAbsenceCurrentEmployeePlaceholder": "Current employee",
+      "signalAbsenceSubstituteEmployeeDropdownPlaceholder": "Search by registration number",
+      "signalAbsenceSubstituteEmployeeSearchPlaceholder": "Registration number (ex.: 000000)",
+      "signalAbsenceSubstituteEmployeeCorporateCellPhonePlaceholder": "Ex.: (00) 00000-0000",
+      "genericDropdownComponentEmptyValue": "No records found"
+    },
+    "descriptions": {
+      "signalAbsenceDescription": "Report an employee's absence. At the end of the period, they automatically return to the flow."
+    }
+  },
+  "genericDropdown": {
+    "placeholder": "Select...",
+    "searchPlaceholder": "Search...",
+    "apply": "Apply",
+    "clearFilter": "Clear filter",
+    "remaining": "({{count}} more)"
+  },
+  "actions": {
+    "view": "View checklist in progress",
+    "deadline": "On time",
+    "delay": "Late",
+    "critical": "Critical delay"
+  },
+  "nextTab": {
+    "columns": {
+      "priority": "Priority",
+      "woSabre": "W.O SABRE",
+      "partNumber": "Part Number",
+      "smtLine": "SMT Line",
+      "status": "Status",
+      "startChecklist": "Start Checklist"
+    }
+  },
+  "startChangeover": {
+    "title": "Change Over Execution",
+    "sections": {
+      "template": "Template",
+      "escalada": "Escalation",
+      "type": "Type"
+    },
+    "labels": {
+      "template": "Select template",
+      "escalada": "Select escalation",
+      "type": "Select type",
+      "collaborators": "Collaborators"
+    },
+    "buttons": {
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "close": "Close"
+  },
+  "useTo": {
+    "CHECKLIST": "Checklist",
+    "FAI": "FAI",
+    "CHANGE_OVER_REPORT": "Change Over Report",
+    "AUTO_SCALE": "Auto Escalation"
+  },
+  "login": {
+    "errors": {
+      "invalidCredentials": "Invalid credentials.",
+      "accountBlocked": "Account is blocked due to too many failed login attempts. Please reset your password.",
+      "systemError": "System error. Contact Admin.",
+      "connectionError": "Could not connect to server. Please try again.",
+      "unexpectedError": "Unexpected error. Contact Admin."
+    },
+    "title": "Login",
+    "nameSystem": "SMT Setup Management System",
+    "id": "ID",
+    "password": "Password",
+    "forgotPassword": "Reset password",
+    "register": "Registration number",
+    "backLogin": "Back to login",
+    "forgotPasswordSubtitle": "Enter your registration number and we'll send a password reset link to your corporate email.",
+    "subtitleBold": "Welcome",
+    "subtitle": "Please provide your credentials below to access the system",
+    "alertPassword": "Forgot your password? Contact the administrator",
+    "altLogoChangeOver": "ChangeOver Logo",
+    "altLogoFoxconn": "Foxconn Logo",
+    "verifyEmail": "Check your email",
+    "messageLinkEmail": "If your registration number is registered in the system, you will receive an email with the password recovery link shortly.",
+    "altLanguageFlag": "Selected language flag",
+    "placeholderPassword": "Enter your password",
+    "placeholderRegister": "Enter your registration number",
+    "backToTotem": "Back to totem",
+    "manual": "System manual"
+  },
+  "forgotPassword": {
+    "sending": "Sending...",
+    "sendRecoveryLink": "Send recovery link",
+    "errors": {
+      "registrationNotFound": "Registration not found. Contact admin.",
+      "tooManyRequests": "Please wait 1 minute before requesting a new recovery link.",
+      "noFirstPassword": "Set your first password via the link received by email or contact the admin."
+    }
+  },
+  "formPassword": {
+    "errors": {
+      "confirmPassword": "Confirm your password",
+      "minLength": "Minimum 6 characters",
+      "maxLength": "Maximum 12 characters",
+      "passwordMismatch": "Passwords do not match!",
+      "pendingValidation": "Pending validation"
+    }
+  },
+  "signup": {
+    "title": "Create Password",
+    "subtitle": "For your first access, please register your password.",
+    "welcomeBold": "Welcome.",
+    "backLogin": "Back to login",
+    "passwordLabel": "Password",
+    "confirmPasswordLabel": "Confirm Password",
+    "registerButton": "Create Password",
+    "passwordRequirements": {
+      "title": "Your password must contain:",
+      "minMaxLength": "Min. 6 characters and max. 12",
+      "number": "At least one number",
+      "uppercase": "At least one uppercase letter"
+    }
+  },
+  "resetPassword": {
+    "title": "Reset Password",
+    "subtitle": "Set your new password.",
+    "success": "Password updated.",
+    "passwordLabel": "New Password",
+    "confirmPasswordLabel": "Repeat New Password",
+    "registerButton": "Set New Password",
+    "errors": {
+      "validation": "Validation error. Check your password.",
+      "invalidLink": "Invalid or expired link.",
+      "systemError": "System error. Contact Admin.",
+      "connectionError": "Could not connect to server. Please try again.",
+      "unexpectedError": "Unexpected error. Contact Admin."
+    }
+  },
+  "checklist": {
+    "titleVersion": "Version Data",
+    "titleChecklist": "Template Data",
+    "noVersionHistory": "No approved version",
+    "version": "Version",
+    "status": "Status",
+    "toolTips": {
+      "duplicateChecklist": "Duplicate checklist",
+      "versionHistory": "Version history",
+      "viewFile": "View\nfile",
+      "actionHistory": "Actions history",
+      "templateName": "Max. 100 characters"
+    },
+    "graph": {
+      "title": "Por departamento",
+      "concluida": "concluída",
+      "concluidas": "concluidas",
+      "departamento": "departamento",
+      "departamentos": "departamentos"
+    },
+    "listagem": {
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "newChecklist": "Register New Checklist",
+      "notFoundDefault": "No checklists registered.",
+      "notFoundActive": "No results found.",
+      "notFoundDisabled": "No results found.",
+      "notFoundSearch": "No results found.",
+      "errorIdNotFound": "Error: Checklist ID not found.",
+      "successEnabled": "Checklist enabled",
+      "successDisabled": "Checklist disabled",
+      "errorForbidden": "You do not have permission to perform this action.",
+      "errorUpdateStatus": "Failed to update checklist status.",
+      "errorDuplicate": "Error duplicating checklist.",
+      "breadcrumbTitle": "Checklist",
+      "breadcrumbSubtitle": "Template"
+    },
+    "cadastro": {
+      "templateNameLabel": "Template Name",
+      "templateNamePlaceholder": "E.g.: Template A",
+      "smtLineLabel": "SMT Line",
+      "typeLabel": "Type",
+      "duplicateTooltip": "Change the template name to enable saving.",
+      "estimatedTimeLabel": "Total estimated time:",
+      "itemsSectionTitle": "Checklist Items",
+      "approvalTitle": "Checklist Approval",
+      "postPlaceholder": "Post/Process",
+      "departmentPlaceholder": "Department",
+      "activityDescriptionLabel": "Activity description",
+      "activityDescriptionPlaceholder": "Max. 200 characters",
+      "activityTimeLabel": "Activity Time (min)",
+      "activityTimePlaceholder": "E.g.: 15",
+      "headers": {
+        "post": "Post/Process",
+        "department": "Department",
+        "requirements": "Requirement",
+        "task": "Check / Perform",
+        "time": "Time (min)",
+        "actions": "Actions"
+      },
+      "tooltips": {
+        "comment": "Comment",
+        "subitems": "Sub-items",
+        "requirements": "Requirements",
+        "resources": "Resources",
+        "edit": "Edit",
+        "delete": "Delete",
+        "hasCommentsBlocksApproval": "There are items with comments pending adjustment. Remove them to be able to approve."
+      },
+      "observationsLabel": "Observations",
+      "approvalSectionTitle": "Approval Flow",
+      "approvalBoxTitle": "Approvers",
+      "createdByLabel": "Created by *",
+      "approvalFlowLabel": "Approval flow",
+      "savedAtLabel": "Saved at:",
+      "buttons": {
+        "back": "Back",
+        "sendApproval": "Send for approval",
+        "cancel": "Cancel",
+        "reject": "Reject",
+        "approve": "Approve"
+      },
+      "errors": {
+        "loadApprovals": "Error loading approvals",
+        "loadPartNumbers": "Error loading Part Numbers.",
+        "incompleteItem": "Checklist item is incomplete.",
+        "invalidActivityTime": "The \"Activity Time\" field must be a valid number greater than zero.",
+        "noItemsBeforeSend": "Add at least one item before sending.",
+        "saveBeforeSend": "Save the checklist before sending for approval.",
+        "idNotFound": "Checklist ID not found.",
+        "noApprovalSelected": "Select an approval flow.",
+        "duplicatePartNumber": "A checklist already exists for this Part Number and SMT Line.",
+        "requiredFields": "Please fill in all required fields.",
+        "deleteItemNotFound": "Could not identify the item for deletion.",
+        "reorderError": "Error reordering items after deletion.",
+        "updatePositionsError": "Error updating positions. Data has been reloaded.",
+        "createFirstChecklist": "Create a basic checklist first before adding items.",
+        "rejectError": "Error trying to reject.",
+        "approveError": "Error trying to approve.",
+        "sendApprovalError": "Failed to send for approval.",
+        "invalidData": "Error: invalid checklist data.",
+        "saveChanges": "Error saving changes, please try again."
+      },
+      "success": {
+        "itemUpdated": "Item updated successfully.",
+        "itemAdded": "Item added to checklist successfully.",
+        "itemDeleted": "Item deleted successfully.",
+        "checklistAnalyzed": "Checklist reviewed successfully.",
+        "sendApproval": "Sent for approval.",
+        "updatePositions": "Item positions updated successfully.",
+        "savedAsDraft": "Saved as draft.",
+        "checklistUpdated": "Checklist updated successfully.",
+        "approvalFlowRegistered": "Approval flow registered successfully."
+      },
+      "formTitle": "Checklist Template Form",
+      "breadcrumb": {
+        "registration": "Registration"
+      }
+    },
+    "controle": {
+      "breadcrumbTitle": "Checklist",
+      "breadcrumbSubtitle": "Execution"
+    },
+    "checklistValidation": {
+      "errors": {
+        "loadChecklist": "Error loading checklist.",
+        "checklistNotFound": "Error: checklist not found.",
+        "saveChanges": "Error saving changes, please try again."
+      },
+      "success": {
+        "updated": "Checklist updated successfully.",
+        "analyzed": "Checklist reviewed successfully."
+      }
+    }
+  },
+  "validation": {
+    "minLength": "Minimum number of characters: {{min}}",
+    "maxLength": "Maximum number of characters: {{max}}"
+  },
+  "websocket": {
+    "connection": {
+      "established": "Real-time server connection established.",
+      "lost": "Real-time connection lost."
+    }
+  },
+  "flow": {
+    "sectionTitle": "Flow Data",
+    "nameLabel": "Name",
+    "namePlaceholder": "Enter name",
+    "nameHint": "Max. 20 characters",
+    "paraPlaceholder": "For",
+    "selectPlaceholder": "Select",
+    "partNumberSearch": "Search or select",
+    "sendEmail": "Send Email",
+    "sendWhatsApp": "Send WhatsApp",
+    "whatsAppGroup": "WhatsApp Group",
+    "sequentialLabel": "Sequential approval?",
+    "yes": "Yes",
+    "no": "No",
+    "hierarchyTitle": "Hierarchy",
+    "employeeLabel": "Employee",
+    "matriculaPlaceholder": "Registration (e.g.: 000000)",
+    "departmentLabel": "Department",
+    "delayLabel": "Delay (min)",
+    "delayPlaceholder": "E.g.: 30",
+    "corporateEmail": "Corporate email",
+    "sequenceColumn": "Sequence",
+    "actionsColumn": "Actions",
+    "editTooltip": "Edit",
+    "deleteTooltip": "Delete",
+    "backButton": "Back",
+    "searchPlaceholder": "Search by name or department",
+    "notFound": "No flows found",
+    "viewPrefix": "View",
+    "editPrefix": "Edit",
+    "config": {
+      "escalada": {
+        "responsibilityLabel": "Level",
+        "phoneLabel": "Corporate phone",
+        "formTitle": "Escalation Registration",
+        "formSection": "Escalation Flow",
+        "listTitle": "List"
+      },
+      "approval": {
+        "responsibilityLabel": "Type",
+        "phoneLabel": "Corporate phone",
+        "formTitle": "Approval Flow Registration",
+        "formSection": "Approval flow",
+        "listTitle": "List"
+      }
+    },
+    "breadcrumbs": {
+      "escalada": "Auto Escalation",
+      "listing": "List",
+      "registration": "Registration",
+      "edit": "Edit",
+      "view": "View",
+      "generalRegistrations": "General Registrations",
+      "approvalFlow": "Approval Flow"
+    },
+    "messages": {
+      "channelRequired": "Select at least one sending channel (email or WhatsApp).",
+      "emailRegistrationRequired": "At least one recipient is required when email sending is enabled."
+    }
+  },
+
+  "rolesModal": {
+    "title": "Roles & Permissions",
+    "close": "Close"
+  },
+  "users": {
+    "searchPlaceholder": "Search by name or registration number",
+    "listagem": {
+      "title": "Users",
+      "rolePlaceholder": "Role",
+      "departmentPlaceholder": "Department",
+      "rolesInfoTooltip": "Roles",
+      "newUser": "Register New User",
+      "notFound": "No users found.",
+      "searchOrFilter": "Search or select a filter to view user details.",
+      "breadcrumb": {
+        "users": "Users",
+        "listagem": "Listing"
+      },
+      "columns": {
+        "fullName": "Full Name",
+        "registrationNumber": "Registration",
+        "profile": "Profile",
+        "department": "Department",
+        "corporatePhone": "Corporate Phone",
+        "corporateEmail": "Corporate Email",
+        "actions": "Actions"
+      },
+      "tooltips": {
+        "passwordRegistered": "Password already registered",
+        "resendAccess": "Resend 1st access link",
+        "edit": "Edit",
+        "deactivate": "Deactivate",
+        "activate": "Activate"
+      },
+      "toast": {
+        "errorLoad": "Error loading users.",
+        "linkSent": "Link sent successfully.",
+        "errorResendLink": "Error resending registration email.",
+        "deactivated": "Deactivated.",
+        "activated": "Activated.",
+        "errorUpdateStatus": "Error updating status."
+      },
+      "toggleModal": {
+        "deactivateTitle": "Deactivate user",
+        "activateTitle": "Activate user",
+        "deactivateContent": "Do you want to deactivate this user?",
+        "activateContent": "Do you want to activate this user?"
+      }
+    },
+    "cadastro": {
+      "panels": {
+        "userData": "User Data",
+        "accessControl": "Settings",
+        "roles": "Roles"
+      },
+      "fullNameLabel": "Full name",
+      "fullNameHint": "Max. 30 characters / min. 10",
+      "fullNameError": "Full name must be at least 10 characters",
+      "registrationLabel": "Registration No.",
+      "registrationHint": "Min. 3 characters",
+      "registrationPlaceholder": "Numbers only",
+      "phoneLabel": "Corporate phone",
+      "emailLabel": "Corporate email",
+      "departmentPlaceholder": "Department",
+      "profileLabel": "Profile",
+      "adminCheckbox": "Super Admin",
+      "adminNotice": "Administrators have unrestricted access to all modules.",
+      "table": {
+        "groupAccessControl": "Access Control",
+        "groupPreferences": "Preferences",
+        "notificationsCol": "Notifications"
+      },
+      "buttons": {
+        "back": "Back",
+        "cancel": "Cancel",
+        "save": "Save"
+      },
+      "rolesDescription": {
+        "operatorName": "Operator",
+        "operatorItem3": "Start/Finish Checklist;",
+        "operatorItem5": "View/continue filling out the checklist (e.g. shift change);",
+        "operatorItem6": "View history tab;",
+        "operatorItem7": "Monitor the production overview panel (Dashboard);",
+        "operatorItem8": "Access the system manual;",
+        "operatorItem9": "Access support.",
+        "technicianName": "Technician",
+        "technicianItem1": "View full history;",
+        "technicianItem3": "Register/Edit/Enable and Disable Checklists;",
+        "technicianItem4": "Register/Edit/Enable and Disable Resources.",
+        "coordinatorName": "Administrator",
+        "coordinatorItem1": "Define and change W.O priorities in planning and prioritization;",
+        "coordinatorItem2": "Receive the final changeover report;",
+        "coordinatorItem3": "Approve registered checklists;",
+        "coordinatorItem5": "View reports.",
+        "managerName": "Manager",
+        "managerItem1": "View all reports.",
+        "adminName": "Admin",
+        "adminItem1": "Full system control + user registration, editing, activation/deactivation."
+      },
+      "breadcrumb": {
+        "registration": "Registration",
+        "edit": "Editing",
+        "view": "View"
+      },
+      "pageTitle": {
+        "view": "User View",
+        "edit": "User Editing",
+        "registration": "User Registration"
+      },
+      "cancelModal": {
+        "editTitle": "Cancel user editing?",
+        "registrationTitle": "Cancel user registration?",
+        "content": "Filled data will not be saved."
+      },
+      "toast": {
+        "editCancelled": "Editing cancelled.",
+        "saved": "Changes saved.",
+        "created": "Registered successfully.",
+        "errorLoad": "Error loading user data.",
+        "errorLoadDepts": "Error loading departments.",
+        "errorUpdate": "Error updating user. Please try again.",
+        "errorCreate": "Error registering user. Please try again.",
+        "duplicateUser": "User already registered.",
+        "invalidEmail": "Please enter a valid email."
+      }
+    }
+  },
+  "toast": {
+    "wf_generated_success": "WF successfully reported.",
+    "wf_error_no_feeder_list": "No Feeder List found for this part number",
+    "wf_error_no_linked_bom": "Feeder List is not linked with last B.O.M",
+    "wf_error_unknown": "Unknown error generating WF"
+  },
+  "checklistExecution": {
+    "title": "Execution",
+    "searchPlaceholder": "Checklist item",
+    "breadcrumbs": {
+      "checklist": "Checklist",
+      "operator": "Operator"
+    },
+    "graph": {
+      "medidor": "Meter",
+      "title": "By department",
+      "concluida": "completed",
+      "concluidas": "completed",
+      "departamento": "department",
+      "departamentos": "departments"
+    },
+    "escalation": {
+      "title": "Escalation Flow:",
+      "responsible": "responsible",
+      "responsibles": "responsibles",
+      "description": "In case of delay, the following responsible parties will be notified in sequence:",
+      "notifiedAfter": "Notified after",
+      "minutes": "minutes of delay",
+      "ofDelay": ""
+    },
+    "accordion": {
+      "title": "Department Summary",
+      "advice": "Least completed at the top",
+      "concluida": "completed",
+      "concluidas": "completed"
+    },
+    "executedBy": "Executed by:",
+    "noItemsInitialized": "No items initialized.",
+    "noItemsForDepartment": "No items registered for the department.",
+    "loadingChecklist": "Loading checklist.",
+    "dateAt": "at",
+    "dateTimeFormat": "MM/dd/yyyy 'at' HH:mm",
+    "card": {
+      "wo": "W.O SAP:",
+      "viewOccurrences": "Incident History",
+      "noOccurrences": "No occurrences registered"
+    },
+    "details": {
+      "partNumber": "PartNumber:",
+      "partNumberDescription": "Description: ",
+      "smtLine": "SMT Line:",
+      "priority": "Priority:",
+      "type": "Type:",
+      "start": "Start",
+      "end": "End",
+      "checklist": "Checklist",
+      "percentFilled": "filled",
+      "itemsRemaining": "items remaining",
+      "generalOccurrences": "General occurrences",
+      "total": "Total",
+      "pending": "Pending",
+      "resolved": "Resolved",
+      "flow": "Escalation",
+      "participantDelayUnit": "min"
+    },
+    "item": {
+      "departmentHeader": "Department:",
+      "responsibleId": "Responsible ID",
+      "departmentLabel": "Department",
+      "startDate": "Start Date",
+      "elapsedTime": "Elapsed time",
+      "estimatedTime": "Estimated",
+      "autoEscalation": "Escalation",
+      "yes": "Yes",
+      "no": "No",
+      "startActivity": "Start Activity",
+      "requirement": "Requirement",
+      "requirements": "Requirements"
+    },
+    "response": {
+      "proceduresPerformed": "Procedures performed?",
+      "selectAnswer": "Select an answer",
+      "yes": "Yes",
+      "no": "No",
+      "na": "N/A",
+      "newOccurrence": "New Occurrence",
+      "occurrenceHistory": "Occurrence History",
+      "noOccurrences": "You have no occurrences yet. Add one when needed."
+    },
+    "occurrence": {
+      "title": "Occurrence {{index}}",
+      "typeLabel": "Occurrence type",
+      "technique": "Technical",
+      "nonTechnique": "Non-technical",
+      "selectType": "Select an option",
+      "problemLabel": "Describe the problem found",
+      "solutionLabel": "Describe the appropriate solution",
+      "minLength": "Describe with at least 10 characters",
+      "minLengthHint": "Min. 10 characters",
+      "historyTitle": "Occurrence History",
+      "occurrenceLabel": "Occurrence {{number}}",
+      "dateAt": "at",
+      "buttons": {
+        "cancel": "Cancel",
+        "save": "Save",
+        "close": "Close"
+      }
+    },
+    "buttons": {
+      "back": "Back"
+    },
+    "errors": {
+      "loadChecklist": "Error loading checklist: ",
+      "accessDenied": "You do not have access to perform this action",
+      "startTask": "Error starting the task. Please try again.",
+      "updateResponse": "Error updating the response. Please try again.",
+      "saveOccurrence": "Error saving occurrence. Please try again."
+    },
+    "success": {
+      "occurrenceAdded": "Occurrence added to item.",
+      "completed": "Checklist completed"
+    },
+    "info": {
+      "fillOccurrenceField": "Please fill in the occurrence field."
+    }
+  },
+  "checklistView": {
+    "title": "View",
+    "breadcrumbs": {
+      "checklist": "Checklist",
+      "view": "View"
+    },
+    "loadingChecklist": "Loading checklist.",
+    "item": {
+      "responseLabel": "Response",
+      "noResponse": "N/A",
+      "occurrences": "Occurrences",
+      "noOccurrences": "No occurrences recorded for this item.",
+      "solutionLabel": "Solution:"
+    },
+    "actionsHistory": {
+      "button": "Actions History",
+      "title": "Actions History",
+      "registration": "Registration:",
+      "empty": "No actions recorded.",
+      "actions": {
+        "play": "Activity started",
+        "response": "Answer recorded",
+        "report": "Occurrence recorded"
+      }
+    },
+    "buttons": {
+      "back": "Back"
+    },
+    "errors": {
+      "loadChecklist": "Error loading checklist: "
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "breadcrumb": "Dashboard",
+    "analytics": "Analytics",
+    "tabs": {
+      "changeover": "Change Over",
+      "analytics": "Analytics"
+    },
+    "generalData": "General Data",
+    "generalVision": "General semantic overview",
+    "generalPattern": "Problem pattern",
+    "map": "Concentration map",
+    "between": "Comparison between change overs",
+    "detail": "Breakdown by Change over",
+    "CARDS": {
+      "DETECTED_PATTERNS": {
+        "TITLE": "Detected Patterns",
+        "SUBTITLE": "Recurring problem types identified"
+      },
+      "RECOGNIZED": {
+        "TITLE": "Recognized",
+        "SUBTITLE": "Occurrences belonging to a known pattern"
+      },
+      "NEW_UNRECOGNIZED": {
+        "TITLE": "New / Unrecognized",
+        "SUBTITLE": "No match with existing patterns"
+      },
+      "ACTIVITIES_WITH_OCCURRENCES": {
+        "TITLE": "Activities with Occurrences",
+        "SUBTITLE": "Checklist activities that generated occurrences"
+      }
+    },
+    "GRAPHS": {
+      "MOST_FREQUENT_PATTERNS": {
+        "TITLE": "Most Frequent Patterns",
+        "SUBTITLE": "Number of occurrences per pattern.",
+        "FOOTER": "Hover over the code to see the full pattern description."
+      },
+      "ACTIVITIES_AFFECTED_BY_PATTERN": {
+        "TITLE": "Activities Affected by Pattern",
+        "SUBTITLE": "Number of distinct checklist activities where each pattern appeared.",
+        "FOOTER": "act. = distinct checklist activities where the pattern appeared."
+      },
+      "RECOGNITION_RATE_BY_SMT_LINE": {
+        "TITLE": "Recognition Rate by SMT Line",
+        "SUBTITLE": "Percentage of recognized occurrences by line.",
+        "FOOTER": "Lines highlighted in red accumulate more unidentified pattern occurrences."
+      },
+      "PATTERN_FREQUENCY_BY_PART_NUMBER": {
+        "TITLE": "Pattern Frequency by Part Number",
+        "SUBTITLE": "Products with the highest number of occurrences categorized by semantic pattern."
+      }
+    },
+    "COMPARISON": {
+      "RECOGNIZED_VS_NEW_BY_MONTH": {
+        "TITLE": "Recognized vs New per Month",
+        "SUBTITLE": "System learning trend. As data volume grows, more occurrences are recognized as existing patterns.",
+        "FOOTER": "The increasing gap between the blue and orange bars indicates that the system is progressively learning."
+      },
+      "LEGEND": {
+        "RECOGNIZED": "Recognized",
+        "NEW": "New"
+      }
+    },
+    "TABLE": {
+      "PATTERNS_BY_LINE_AND_PRODUCT": {
+        "TITLE": "Patterns by Line and Product",
+        "SUBTITLE": "Occurrence concentration by pattern across each line and product combination. Hover over the code to view the description. Darker cells indicate higher recurrence.",
+        "FOOTER": "Intensity"
+      },
+      "COLUMN_PATTERN": "Pattern",
+      "INTENSITY": {
+        "LOW_TO_HIGH": "Low → High"
+      }
+    },
+    "SESSION": {
+      "RECOGNIZED_VS_NEW_BY_SESSION": {
+        "TITLE": "Recognized vs New Patterns by Session",
+        "SUBTITLE": "For each changeover session, ratio between recognized pattern occurrences and new occurrences. Sessions with more new patterns tend to show greater planning deviation.",
+        "FOOTER": "Sessions with lower pattern recognition tend to show greater planning deviation. This analysis is only possible with the semantic system."
+      },
+      "TABS": {
+        "RECOGNIZED_PATTERNS": "Recognized Patterns",
+        "NEW_OCCURRENCES": "New Occurrences"
+      }
+    },
+    "DETAIL": {
+      "TITLE": "Changeover Details",
+      "WO_SAP": "SAP W.O",
+      "PART_NUMBER": "Part Number",
+      "SMT_LINE": "SMT Line",
+      "IDENTIFIED_PATTERNS": "Identified Patterns",
+      "NEW_OCCURRENCES": "New Occurrences",
+      "SEMANTIC_STATUS": "Semantic Status",
+      "NO_PATTERN": "No pattern identified",
+      "STATUS": {
+        "RECOGNIZED": "Fully Recognized",
+        "PARTIAL": "Partially New",
+        "NEW": "All New"
+      }
+    },
+    "filters": {
+      "period": "Period",
+      "smtLine": "SMT Line",
+      "partNumber": "Part Number",
+      "all": "All",
+      "refresh": "Refresh",
+      "justUpdated": "Just updated",
+      "updatedAgoSeconds": "Updated {{seconds}}s ago",
+      "updatedAgo": "Updated {{minutes}}min ago",
+      "periodOptions": {
+        "7d": "7 days",
+        "30d": "30 days",
+        "6m": "6 months",
+        "1y": "1 year"
+      }
+    },
+    "cards": {
+      "incoming": "Not started",
+      "inProgress": "In progress",
+      "completed": "Completed",
+      "avgTime": "Average time"
+    },
+    "charts": {
+      "avgBySmtLine": "Average time by SMT line",
+      "bottlenecks": "Top bottlenecks - slower activities",
+      "compliance": "Deadline: Planned vs. Actual",
+      "onTime": "On time",
+      "late": "Late",
+      "avgDeviation": "Average deviation",
+      "monthlyTrend": "Monthly execution - last 6 months",
+      "avgByPartNumber": "Average time by Part Number",
+      "noData": "No data for the selected period."
+    },
+    "history": {
+      "title": "Last 5 completed Change Overs",
+      "empty": "No changeovers completed in the selected period.",
+      "col": {
+        "wo": "W.O SAP",
+        "partNumber": "Part Number",
+        "smtLine": "SMT Line",
+        "template": "Template",
+        "planned": "Planned time",
+        "actual": "Actual time",
+        "status": "Status"
+      },
+      "status": {
+        "ON_TIME": "On time",
+        "LATE": "Late"
+      }
+    }
+  },
+  "sidenav": {
+    "planningPrioritization": "Planning & Prioritization",
+    "inDevelopment": "In Development",
+    "products": "Products",
+    "feederList": "Feeder List",
+    "kitting": "Kitting",
+    "wf": "WF",
+    "assembly": "Assembly",
+    "warehouse": "Warehouse",
+    "checklist": "Checklist",
+    "checklistManagement": "Template",
+    "operator": "Execution",
+    "autoEscalation": "Auto Escalation",
+    "resourceManagement": "Resource Management",
+    "generalRegistrations": "General Registrations",
+    "approvalFlow": "Approval Flow",
+    "users": "Users",
+    "waha": "WAHA Monitor",
+    "checklistDashboard": "Reports",
+    "checklistOccurrences": "Occurrences",
+    "manual": "Manual",
+    "support": "Support"
+  },
+  "confirmation": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "manual": {
+    "title": "Manual",
+    "openInNewTab": "Open in new tab",
+    "permissionsLabel": "Role permissions",
+    "cover": {
+      "subtitle": "User Manual",
+      "description": "SMT Line Setup Management System",
+      "copyright": "©CHANGE OVER CONTROL ©2026 Hon Hai Precision Industry Co. All rights reserved",
+      "roleOperator": "Operator",
+      "roleTechnician": "Technician",
+      "roleAdmin": "Administrator",
+      "roleManager": "Manager",
+      "roleSuperAdmin": "Super Admin"
+    }
+  },
+  "main": {
+    "notifications": "Notifications",
+    "expandMenu": "Expand menu",
+    "collapseMenu": "Collapse menu"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "markRead": "Mark as read",
+    "empty": "No notifications found.",
+    "loading": "Loading...",
+    "seeAll": "See all notifications",
+    "columns": {
+      "subject": "Subject",
+      "description": "Description",
+      "module": "Module",
+      "date": "Date",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "read": "Read",
+      "unread": "Unread"
+    },
+    "filters": {
+      "all": "All",
+      "read": "Read",
+      "unread": "Unread",
+      "statusPlaceholder": "Status"
+    },
+    "markReadTooltip": "Mark as read",
+    "markUnreadTooltip": "Mark as unread",
+    "loadError": "Error loading notifications.",
+    "markReadError": "Error marking notification as read.",
+    "markUnreadError": "Error marking notification as unread."
+  },
+  "warehouse": {
+    "searchPlaceholder": "Search by W.O, TR or part number",
+    "deliveryTooltip": "Perform Delivery",
+    "notFound": {
+      "current": "No TR in progress",
+      "currentDot": "No TR in progress.",
+      "history": "No TR in history.",
+      "search": "No results found."
+    },
+    "toast": {
+      "priorityUpdated": "Priority updated",
+      "woCreated": "WO created",
+      "deliverySuccess": "Delivery completed successfully!",
+      "deliveryError": "Error performing delivery",
+      "exceedsLimit": "Exceeds limit"
+    }
+  },
+  "montagem": {
+    "toast": {
+      "started": "Assembly started: {{wo}}",
+      "paused": "Assembly paused: {{wo}}",
+      "resumed": "Assembly resumed: {{wo}}",
+      "finished": "Assembly finished: {{wo}}",
+      "materialUpdated": "Material updated: WO {{wo}}",
+      "startedSuccess": "Assembly started successfully!",
+      "finishedSuccess": "Assembly finished successfully!",
+      "separationIncomplete": "Cannot start assembly. Separation has not been completed.",
+      "startError": "Error starting assembly.",
+      "finishError": "Error finishing assembly."
+    }
+  },
+  "wahaMonitor": {
+    "title": "WAHA Message Monitor",
+    "cards": {
+      "dailySent": "Sent today",
+      "limitReached": "Limit reached",
+      "alertWarning": "⚠ Alert: {{percent}}% — suspension at {{threshold}}",
+      "percentAlert": "{{percent}}% (alert at {{threshold}})",
+      "queue": "Send queue",
+      "queueSub": "Waiting 5 min",
+      "hourlyLimit": "Hourly limit",
+      "hourlyLimitSub": "Max. {{max}} msgs / hour",
+      "currentStatus": "Current Status",
+      "resumesAt": "Resumes at {{time}}",
+      "dailyLimit": "Limit: {{threshold}} msg/day",
+      "sendingStatus": "Sending status",
+      "dailySentTitle": "Daily sends",
+      "wahaStatus": "WAHA status",
+      "active": "Active",
+      "paused": "Paused",
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "unknown": "Monitoring disabled",
+      "sendingActiveDesc": "Message traffic is operating normally.",
+      "sendingPausedDesc": "Message sending via WhatsApp is temporarily paused.",
+      "wahaAvailableDesc": "WAHA service connected and operating normally for message delivery.",
+      "wahaUnavailableDesc": "WAHA service unavailable for message delivery.",
+      "wahaUnknownDesc": "WAHA connectivity health check is disabled on the server.",
+      "unavailableSince": "Unavailable since {{date}}.",
+      "cbInfoTooltip": "The system uses a Circuit Breaker as a protection mechanism for the corporate number. To prevent blocking, message sending is temporarily suspended when the limit is reached."
+    },
+    "chart": {
+      "title": "Sends per hour — today",
+      "realtime": "Real time (SSE)",
+      "chartTitle": "Messages sent per hour today",
+      "axisX": "Hour",
+      "axisY": "Messages",
+      "seriesSent": "Messages sent",
+      "seriesLimit": "Send limit"
+    },
+    "tabs": {
+      "history": "History",
+      "pending": "Pending"
+    },
+    "table": {
+      "headers": {
+        "datetime": "Date/Time",
+        "smtLine": "SMT Line",
+        "partNumber": "Part Number",
+        "delayedItems": "Delayed Items",
+        "template": "Template",
+        "generalDelay": "General Delay",
+        "status": "Status",
+        "operationId": "Operation ID",
+        "scheduledFor": "Scheduled For",
+        "createdAt": "Created At"
+      },
+      "detail": {
+        "messageSent": "Message sent",
+        "messageNotSent": "Message not sent",
+        "messageWouldBeSent": "Message that would be sent",
+        "reason": "Reason",
+        "error": "Error"
+      },
+      "empty": {
+        "noLogs": "No records found.",
+        "noPending": "No scheduled sends."
+      },
+      "status": {
+        "sent": "Sent",
+        "failed": "Failed",
+        "skipped": "Discarded"
+      },
+      "actions": {
+        "viewDetails": "View details",
+        "close": "Close"
+      }
+    },
+    "errors": {
+      "loadStats": "Error loading statistics",
+      "loadLogs": "Error loading logs"
+    },
+    "dialog": {
+      "title": "Monitoring History Details"
+    },
+    "pageTitle": "WAHA Message Monitoring",
+    "refresh": "Refresh"
+  },
+  "checklistModals": {
+    "subitens": {
+      "title": "Sub-items",
+      "postLabel": "Post/Process: ",
+      "taskLabel": "Check/Perform: ",
+      "departmentLabel": "Department: ",
+      "descriptionLabel": "Sub-item description",
+      "maxChars": "Max. 200 characters",
+      "headers": {
+        "sequence": "Sequence",
+        "description": "Description"
+      },
+      "success": {
+        "added": "Sub-item added successfully.",
+        "removed": "Sub-item removed successfully."
+      },
+      "errors": {
+        "add": "Error adding sub-item.",
+        "remove": "Error removing sub-item."
+      }
+    },
+    "requirements": {
+      "title": "Requirements",
+      "itemLabel": "Requirement item*",
+      "headers": {
+        "sequence": "Sequence",
+        "description": "Description"
+      },
+      "success": {
+        "added": "Requirement added successfully.",
+        "removed": "Requirement removed successfully."
+      },
+      "errors": {
+        "duplicate": "This requirement has already been added.",
+        "add": "Error adding requirement.",
+        "remove": "Error removing requirement."
+      }
+    },
+    "resource": {
+      "title": "Resources",
+      "tabs": {
+        "createList": "Create list",
+        "createResource": "Create resource"
+      },
+      "resourceLabel": "Resource*",
+      "quantityLabel": "Quantity*",
+      "categoryLabel": "Category",
+      "headers": {
+        "description": "Description",
+        "quantity": "Quantity",
+        "category": "Category"
+      },
+      "resourceDescriptionLabel": "Resource description*",
+      "maxChars": "Max. 200 characters",
+      "success": {
+        "added": "Resource added successfully.",
+        "removed": "Resource removed successfully.",
+        "updated": "Resource updated successfully!",
+        "created": "Resource created successfully!"
+      },
+      "errors": {
+        "add": "Error creating resource item",
+        "notFound": "Selected resource not found.",
+        "remove": "Error removing selected resource",
+        "invalidId": "Invalid resource ID for removal.",
+        "update": "Error updating resource",
+        "create": "Error adding resource"
+      }
+    }
+  },
+  "invalidLink": {
+    "titlePassword": "Expired or invalid link",
+    "messagePassword": "The password setup link is invalid, has already expired, or has already been used. Please request a new link from the system administrator.",
+    "titleNotification": "Invalid approval link",
+    "messageNotification": "This approval link is invalid, has expired, or has already been used. Check the notifications in the system for more information.",
+    "titleDefault": "Expired or invalid link",
+    "messageDefault": "This link is not valid or has already expired.",
+    "backToLogin": "Go to Login"
+  },
+  "inDevelopment": {
+    "title": "Module in development.",
+    "subtitle": "This feature is still under development. It will be available soon."
+  },
+  "checklistList": {
+    "name": "Name",
+    "totalTime": "Total Time(min)",
+    "version": "Version",
+    "registrationDate": "Registration Date",
+    "actions": "Actions",
+    "title": "Template"
+  },
+  "workOrder": {
+    "modalHistory": {
+      "partNumberDescription": "Part Number Description"
+    }
+  },
+  "checklistDashboard": {
+    "title": "Checklist Execution Reports",
+    "subtitle": "Track performance indicators for checklist operations",
+    "filters": {
+      "title": "Filters",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "department": "Department",
+      "smtLine": "SMT Line",
+      "partNumber": "Part Number",
+      "allDepartments": "All departments",
+      "allLines": "All lines",
+      "allPartNumbers": "All part numbers",
+      "apply": "Apply",
+      "clear": "Clear"
+    },
+    "options": {
+      "title": "Display Options"
+    },
+    "sort": {
+      "label": "Sort by",
+      "MOST_DELAYED": "Most delayed",
+      "FASTEST": "Fastest",
+      "MOST_OPERATIONS": "Most operations",
+      "COMPLIANCE_RATE": "Compliance rate",
+      "MOST_RECENT": "Most recent"
+    },
+    "rankBy": {
+      "label": "Group ranking by",
+      "SMT_LINE": "SMT Line",
+      "PART_NUMBER": "Part Number",
+      "DEPARTMENT": "Department"
+    },
+    "groupBy": {
+      "label": "Group by",
+      "DAY": "Day",
+      "WEEK": "Week",
+      "MONTH": "Month",
+      "NONE": "No grouping"
+    },
+    "standardDuration": {
+      "label": "Standard Duration"
+    },
+    "summary": {
+      "totalOperations": "Total Operations",
+      "completedExecutions": "completed executions",
+      "avgTime": "Average Time",
+      "perOperation": "per operation",
+      "onTime": "On Time",
+      "late": "Delayed"
+    },
+    "timeSeries": {
+      "title": "Operations by Period",
+      "period": "Period",
+      "operations": "Operations",
+      "delayed": "Delayed",
+      "noData": "No data for the selected period",
+      "modeTime": "Execution Time",
+      "modeCount": "Count",
+      "avgDuration": "Avg Execution Time",
+      "exactDuration": "Execution Time",
+      "onTime": "On time",
+      "standardDuration": "Standard Duration"
+    },
+    "ranking": {
+      "title": "Ranking",
+      "group": "Group",
+      "operations": "Operations",
+      "avgDelay": "Avg Delay (min)",
+      "compliance": "Compliance (%)",
+      "noData": "No ranking data"
+    },
+    "operations": {
+      "title": "Operations Detail",
+      "partNumber": "Part Number",
+      "smtLine": "SMT Line",
+      "department": "Department",
+      "operator": "Operator",
+      "start": "Start",
+      "end": "End",
+      "totalTime": "Total Time (min)",
+      "delay": "Delay (min)",
+      "status": "Status",
+      "noData": "No operations found"
+    },
+    "pdf": {
+      "generate": "Generate PDF",
+      "generating": "Generating..."
+    },
+    "status": {
+      "FINISHED": "Finished",
+      "IN_EXECUTION": "In execution",
+      "NOT_STARTED": "Not started"
+    },
+    "dtFormat": "MM/dd/yyyy HH:mm",
+    "dateFormat": "MM/dd/yyyy"
+  },
+  "checklistOccurrences": {
+    "title": "Checklist Occurrences",
+    "dtFormat": "MM/dd/yyyy 'at' HH:mm",
+    "options": {
+      "title": "Display Options"
+    },
+    "filters": {
+      "woSap": "W.O SAP",
+      "smtLine": "SMT Line",
+      "partNumber": "Part Number"
+    },
+    "groupBy": {
+      "DEPARTMENT": "Department",
+      "POST": "Post"
+    },
+    "occurrencesCount": "occurrences",
+    "newOccurrenceToast": "New occurrence registered.",
+    "table": {
+      "workOrder": "Work Order",
+      "technique": "Type",
+      "techniqueSort": {
+        "technicalFirst": "Technical first",
+        "nonTechnicalFirst": "Non-technical first"
+      },
+      "item": "Activity",
+      "occurrence": "Occurrence",
+      "operator": "Operator",
+      "time": "Time"
+    },
+    "noOccurrencesInSection": "No occurrences reported yet.",
+    "noActiveExecutions": "No active checklist execution at the moment.",
+    "noFilterResults": "No results found."
+  },
+  "support": {
+    "title": "Technical support",
+    "pageTitle": "Open Ticket",
+    "titleMinLength": "Field must be at least 10 characters long",
+    "breadcrumb": "Technical support",
+    "userNameLabel": "User",
+    "whatHappening": "What is happening?",
+    "category": "Category",
+    "selectCategory": "Select a category",
+    "urgency": "How urgent is it?",
+    "urgencyDesc": "Choose what best describes your situation now:",
+    "ticketTitle": "Ticket title",
+    "titlePlaceholder": "Summarize the problem in one sentence",
+    "descriptionLabel": "Describe the problem",
+    "descriptionPlaceholder": "Explain what happened. \nIf possible, describe a step-by-step process to reproduce the error.",
+    "descriptionMinLength": "Field must be at least 20 characters long",
+    "attachment": "Attachment",
+    "optional": "optional",
+    "addFile": "Add photo or file",
+    "submit": "Send ticket",
+    "autoCollect": "System technical data is collected automatically.",
+    "problems": {
+      "accessIssue": "I can't access it",
+      "slowSystem": "It is very slow",
+      "screenError": "Screen error",
+      "wrongData": "Wrong or missing data",
+      "otherIssue": "Other error"
+    },
+    "categories": {
+      "emptyLabel": "Select a category",
+      "emptyDescription": "A category must be selected.",
+      "bugLabel": "Bug",
+      "bugDescription": "Error, glitch, or defect in the system.",
+      "improvementLabel": "Improvement",
+      "improvementDescription": "Something to improve, enhancement, optimization.",
+      "unavailabilityLabel": "Unavailability",
+      "unavailabilityDescription": "Some information or part of the system is down.",
+      "otherLabel": "Other",
+      "otherDescription": "Does not fit into the categories above."
+    },
+    "urgencies": {
+      "urgentLabel": "Urgent",
+      "urgentDescription": "System is down, I am blocked right now.",
+      "highLabel": "High",
+      "highDescription": "I cannot perform my task.",
+      "mediumLabel": "Medium",
+      "mediumDescription": "It is getting in the way, but I haven't completely stopped.",
+      "lowLabel": "Low",
+      "lowDescription": "Minor inconvenience, I can still work."
+    },
+    "messages": {
+      "formInvalid": "Please fill in all required fields.",
+      "success": "Your ticket has been successfully submitted! You will receive an update shortly."
+    }
+  }
+}

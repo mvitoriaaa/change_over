@@ -1,0 +1,51 @@
+<br>
+
+<div class="form-container">
+  <mat-form-field class="input-field">
+    <mat-label>{{ 'checklistModals.resource.resourceDescriptionLabel' | translate }}</mat-label>
+    <input matInput maxlength="200" [(ngModel)]="descricaoRecurso" />
+    <mat-hint class="hint-style" align="start">{{ 'checklistModals.resource.maxChars' | translate }}</mat-hint>
+  </mat-form-field>
+
+  <app-generic-dropdown
+    class="input-field"
+    [items]="categoryOptions()"
+    [formControl]="categoryControl"
+    bindLabel="label"
+    bindValue="value"
+    [label]="'checklistModals.resource.categoryLabel' | translate"
+    [showSearch]="false"
+    [required]="true"
+  />
+
+  <app-button
+    class="button-check"
+    [text]="''"
+    [icon]="'check'"
+    [disabled]="!descricaoRecurso || descricaoRecurso.trim().length === 0 || !categoryControl.value"
+    (clicked)="adicionarRecurso()"
+  >
+  </app-button>
+</div>
+
+<div class="list-container">
+  <div
+    class="list-item"
+    *ngFor="let recurso of recursos; let i = index"
+  >
+    <span class="index"> {{ recursos.length - i }} </span>
+
+    <span class="text">{{ recurso.description }}</span>
+    <span class="category">{{ recurso.category | resourceCategoryLabel }}</span>
+
+    <div class="actions">
+      <button mat-icon-button (click)="editarRecurso(i)">
+        <mat-icon>edit_outlined</mat-icon>
+      </button>
+
+      <button mat-icon-button (click)="removerRecurso(recurso)">
+        <mat-icon>delete_outlined</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

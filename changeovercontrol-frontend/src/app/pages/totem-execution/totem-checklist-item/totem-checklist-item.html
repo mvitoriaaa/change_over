@@ -1,0 +1,138 @@
+<mat-expansion-panel
+  [attr.id]="'item-panel-' + result().checklistItem.position"
+  [expanded]="panelOpenState()"
+  class="{{status()}}"
+  [class.disabled]="!allRequimentsOk()">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <div class="px-3 flex align-items-center justify-content-between w-full h-full">
+        <div class="col-6 flex align-items-center">
+          @if (status() !== 'todo') {
+            <div [attr.id]="'item-icon-box-' + result().checklistItem.position" class="icon-box mr-2">
+              <mat-icon fontSet="material-symbols-outlined">{{status() | taskIcon}}</mat-icon>
+            </div>
+          }
+          <span [attr.id]="'item-post-name-' + result().checklistItem.position" class="text-bold">{{ result().checklistItem.post.name }}</span>
+        </div>
+        <div class="col-6">
+          <span [attr.id]="'item-department-header-' + result().checklistItem.position"><span class="text-bold">{{ 'checklistExecution.item.departmentHeader' | translate }}</span> {{ ('departments.' + result().checklistItem.department.name) | translate }}</span>
+        </div>
+      </div>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <div class="pt-3 pb-2 flex">
+    <div>
+      <div class="flex gap-3 xl:gap-4">
+        <!-- <div [attr.id]="'item-responsible-' + result().checklistItem.position" class="content-header-execution-item min-item-height">
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.responsibleId' | translate }}</span><br>
+          <span class="text-bold">{{ lastOperator() }}</span>
+        </div> -->
+
+        <div [attr.id]="'item-start-date-' + result().checklistItem.position" class="content-header-execution-item min-item-height border-item pr-3 xl:pr-4">
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.startDate' | translate }}</span><br>
+          <span class="text-bold">{{ (result().startTime | date: "dd/MM/yyyy")??"--/--/----" }}</span>
+        </div>
+
+        <div [attr.id]="'item-elapsed-time-' + result().checklistItem.position" class="content-header-execution-item min-item-height border-item pr-3 xl:pr-4">
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.elapsedTime' | translate }}</span><br>
+
+          <div class="bar-line-height">
+            <span class="text-xs opacity-70">{{ progress().totalTime | timeToHour: true }} ({{ progress().viewProgress }}%)</span> <br>
+            <app-custom-progress-bar
+              [attr.id]="'item-progress-bar-' + result().checklistItem.position"
+              [width]="82"
+              [value]="progress().viewProgress"
+              [valueColor]="valueBarColor()"
+              class="mt-1"
+            /> <br>
+            <div class="bar-size flex justify-content-between">
+              <span [attr.id]="'item-start-time-' + result().checklistItem.position" class="text-xs opacity-70">{{ (result().startTime | date: "HH:mm")??"00:00" }}</span>
+
+              @if (!result().endTime) {
+                <span [attr.id]="'item-pretend-end-time-' + result().checklistItem.position" class="text-xs opacity-70">{{ (progress().pretendEndTime | date: "HH:mm")??"00:00" }}</span>
+              } @else {
+                <span [attr.id]="'item-end-time-' + result().checklistItem.position" class="text-xs opacity-70">{{ (result().endTime | date: "HH:mm")??"00:00" }}</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div [attr.id]="'item-estimated-time-' + result().checklistItem.position" class="content-header-execution-item min-item-height border-item pr-3 xl:pr-4">
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.estimatedTime' | translate }}</span><br>
+          <span class="text-bold">{{ result().checklistItem.activityTime | timeToHour: true }}</span>
+        </div>
+
+        <div
+          [attr.id]="'item-auto-escalation-' + result().checklistItem.position"
+          class="content-header-execution-item min-item-height pr-3 xl:pr-4"
+          [class.border-item]="result().checklistItem.requirements.length > 0"
+        >
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.autoEscalation' | translate }}</span><br>
+          <span class="text-bold">{{ result().autoEscalation ? ('checklistExecution.item.yes' | translate) : ('checklistExecution.item.no' | translate) }}</span>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <div class="flex gap-3">
+          <button
+            [attr.id]="'btn-start-item-' + result().checklistItem.position"
+            class="action-button start-button {{status()}}"
+            [title]="'checklistExecution.item.startActivity' | translate"
+            (click)="onStartClick()"
+            [disabled]="!allRequimentsOk() || readonly()"
+          >
+            <mat-icon
+              fontSet="{{(status() | taskIcon: true) | matIconFontSet}}">
+              {{ status() | taskIcon: true }}
+            </mat-icon>
+          </button>
+
+          <div class="mt-1 text-wrap">
+            <span [attr.id]="'item-position-' + result().checklistItem.position" class="text-bold item-number">{{ result().checklistItem.position }}</span>
+            <span class="mx-2 item-number">→</span>
+            <span [attr.id]="'item-description-' + result().checklistItem.position" class="text-wrap">{{result().checklistItem.description}}</span>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <app-totem-checklist-item-response
+            [attr.id]="'item-response-' + result().checklistItem.position"
+            [(result)]="result"
+            [(status)]="status"
+            (onChangeOption)="updateStatus()"
+            [disabled]="!allRequimentsOk() || readonly()"
+          />
+        </div>
+      </div>
+    </div>
+
+    @if (result().checklistItem.requirements.length > 0) {
+      <div [attr.id]="'item-requirements-' + result().checklistItem.position" class="flex-1 pl-3 xl:pl-4" style="min-width: 200px">
+        <div class="content-header-execution-item min-item-height">
+          <span class="text-xs opacity-70" [class.requirement-label]="!allRequimentsOk()">{{ result().checklistItem.requirements.length > 1 ? ('checklistExecution.item.requirements' | translate) : ('checklistExecution.item.requirement' | translate) }}</span><br>
+          @for (requirement of result().checklistItem.requirements; track requirement) {
+            <div
+              class="flex flex-wrap"
+              [attr.id]="'requirement-' + result().checklistItem.position + '-' + $index"
+              [class.requirement-not-ok]="!itemsOkDict().get(requirement.id)"
+              [class.requirement-ok]="itemsOkDict().get(requirement.id)"
+            >
+              @if (itemsOkDict().get(requirement.id)) {
+                <div style="width: 20px;">
+                  <span class="text-bold requirement-ok">✓</span>
+                </div>
+              } @else {
+                <div style="width: 18px; margin-left: 2px;">
+                  <span class="text-bold requirement-not-ok">!</span>
+                </div>
+              }
+              <span>{{result().checklistItem.requirements[$index].post}} | {{ result().checklistItem.requirements[$index].position }}</span>
+              → {{result().checklistItem.requirements[$index].description}}
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</mat-expansion-panel>

@@ -1,0 +1,124 @@
+<app-dashboard-filters
+  [smtLineOptions]="smtLineFilterOptions()"
+  [partNumberOptions]="partNumberFilterOptions()"
+  [lastUpdated]="lastUpdated()"
+  (filtersChange)="onFiltersChange($event)"
+  (refreshClick)="manualRefresh()"
+/>
+
+<app-panel-title [title]="'dashboard.generalVision' | translate" />
+
+<!-- cards -->
+<div class="analytics-cards">
+  <app-analytics-card
+    [title]="'dashboard.CARDS.DETECTED_PATTERNS.TITLE' | translate"
+    [value]="12"
+    [subtitle]="'dashboard.CARDS.DETECTED_PATTERNS.SUBTITLE' | translate"
+    color="#143A7B">
+  </app-analytics-card>
+
+  <app-analytics-card
+    [title]="'dashboard.CARDS.RECOGNIZED.TITLE' | translate"
+    value="87%"
+    [subtitle]="'dashboard.CARDS.RECOGNIZED.SUBTITLE' | translate"
+    color="#16A34A">
+  </app-analytics-card>
+
+  <app-analytics-card
+    [title]="'dashboard.CARDS.NEW_UNRECOGNIZED.TITLE' | translate"
+    [value]="29"
+    [subtitle]="'dashboard.CARDS.NEW_UNRECOGNIZED.SUBTITLE' | translate"
+    color="#F59E0B">
+  </app-analytics-card>
+
+  <app-analytics-card
+    [title]="'dashboard.CARDS.ACTIVITIES_WITH_OCCURRENCES.TITLE' | translate"
+    [value]="143"
+    [subtitle]="'dashboard.CARDS.ACTIVITIES_WITH_OCCURRENCES.SUBTITLE' | translate"
+    color="#143A7B">
+  </app-analytics-card>
+</div>
+
+<app-panel-title [title]="'dashboard.generalPattern' | translate" />
+
+<div class="analytics-graphs">
+  <app-analytics-graph
+    [graphTitle]="'dashboard.GRAPHS.MOST_FREQUENT_PATTERNS.TITLE' | translate"
+    [graphSubtitle]="'dashboard.GRAPHS.MOST_FREQUENT_PATTERNS.SUBTITLE' | translate"
+    [footer]="'dashboard.GRAPHS.MOST_FREQUENT_PATTERNS.FOOTER' | translate"
+    color="#F59E0B"
+    [items]="frequentPatterns">
+  </app-analytics-graph>
+
+  <app-analytics-graph
+    [graphTitle]="'dashboard.GRAPHS.ACTIVITIES_AFFECTED_BY_PATTERN.TITLE' | translate"
+    [graphSubtitle]="'dashboard.GRAPHS.ACTIVITIES_AFFECTED_BY_PATTERN.SUBTITLE' | translate"
+    [footer]="'dashboard.GRAPHS.ACTIVITIES_AFFECTED_BY_PATTERN.FOOTER' | translate"
+    color="#8B5CF6"
+    [items]="affectedActivities">
+  </app-analytics-graph>
+
+  <app-analytics-graph
+    [graphTitle]="'dashboard.GRAPHS.RECOGNITION_RATE_BY_SMT_LINE.TITLE' | translate"
+    [graphSubtitle]="'dashboard.GRAPHS.RECOGNITION_RATE_BY_SMT_LINE.SUBTITLE' | translate"
+    [footer]="'dashboard.GRAPHS.RECOGNITION_RATE_BY_SMT_LINE.FOOTER' | translate"
+    color="#3B82F6"
+    [items]="recognitionRate">
+  </app-analytics-graph>
+
+  <app-analytics-graph
+    [graphTitle]="'dashboard.GRAPHS.PATTERN_FREQUENCY_BY_PART_NUMBER.TITLE' | translate"
+    [graphSubtitle]="'dashboard.GRAPHS.PATTERN_FREQUENCY_BY_PART_NUMBER.SUBTITLE' | translate"
+    color="#22C55E"
+    [items]="partNumberFrequency">
+  </app-analytics-graph>
+</div>
+
+
+
+<div class="analytics-comparison">
+
+  <app-analytics-comparison
+    [title]="'dashboard.COMPARISON.RECOGNIZED_VS_NEW_BY_MONTH.TITLE' | translate"
+    [subtitle]="'dashboard.COMPARISON.RECOGNIZED_VS_NEW_BY_MONTH.SUBTITLE' | translate"
+    [footer]="'dashboard.COMPARISON.RECOGNIZED_VS_NEW_BY_MONTH.FOOTER' | translate"
+    [items]="monthlyComparison">
+  </app-analytics-comparison>
+</div>
+
+<app-panel-title [title]="'dashboard.map' | translate" />
+
+
+<div class="analytics-comparison">
+
+  <app-analytics-table
+    [tableTitle]="'dashboard.TABLE.PATTERNS_BY_LINE_AND_PRODUCT.TITLE' | translate"
+    [tableSubtitle]="'dashboard.TABLE.PATTERNS_BY_LINE_AND_PRODUCT.SUBTITLE' | translate"
+    [footer]="'dashboard.TABLE.PATTERNS_BY_LINE_AND_PRODUCT.FOOTER' | translate"
+    [columns]="patternColumns"
+    [rows]="patternMatrix">
+  </app-analytics-table>
+</div>
+
+<app-panel-title [title]="'dashboard.map' | translate" />
+
+
+<div class="analytics-comparison">
+
+  <app-analytics-session
+    [title]="'dashboard.SESSION.RECOGNIZED_VS_NEW_BY_SESSION.TITLE' | translate"
+    [subtitle]="'dashboard.SESSION.RECOGNIZED_VS_NEW_BY_SESSION.SUBTITLE' | translate"
+    [footer]="'dashboard.SESSION.RECOGNIZED_VS_NEW_BY_SESSION.FOOTER' | translate"
+    [recognizedItems]="sessionPatterns"
+    [newItems]="newOccurrences">
+  </app-analytics-session>
+</div>
+
+<app-panel-title [title]="'dashboard.detail' | translate" />
+<div class="analytics-comparison">
+
+<app-analytics-detail
+  [title]="'dashboard.DETAIL.TITLE' | translate"
+  [items]="changeoverDetails">
+</app-analytics-detail>
+</div>

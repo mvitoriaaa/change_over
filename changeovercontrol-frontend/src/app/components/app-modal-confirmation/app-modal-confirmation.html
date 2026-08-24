@@ -1,0 +1,10 @@
+<div class="my-3">
+  <h2 mat-dialog-title class="confirmation-title">{{ data.title }}</h2>
+
+  <a class="subtitle">{{ data.content }}</a>
+
+  <mat-dialog-actions class="confirmation-actions mb-3">
+    <app-button class="button-modal" [text]="'confirmation.no' | translate" [variant]="'outline'" (click)="onCancel()"></app-button>
+    <app-button class="button-modal" [text]="'confirmation.yes' | translate" [variant]="'primary'" (click)="onConfirm()"></app-button>
+  </mat-dialog-actions>
+</div>

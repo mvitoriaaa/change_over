@@ -1,0 +1,57 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"/>
+<app-title [title]="config.listTitle | translate"/>
+
+<div class="flex justify-content-between align-items-center gap-3 flex-wrap">
+  <app-searchbar
+    class="flex-1"
+    style="min-width: 250px; max-width: 21rem;"
+    [placeholder]="searchPlaceholder()"
+    (searchChange)="onSearch($event)"
+  />
+</div>
+
+<div class="tabs-and-table-wrapper">
+  <!-- Header -->
+  <div class="tabs-header-row">
+    <div class="tabs-header">
+    <button
+      class="tab-button"
+      [class.active]="activeTab() === 'enabled'"
+      (click)="selectTab('enabled')"
+    >
+      {{ 'tabs.enabled' | translate }}
+    </button>
+
+    <button
+      class="tab-button"
+      [class.active]="activeTab() === 'disabled'"
+      (click)="selectTab('disabled')"
+    >
+      {{ 'tabs.disabled' | translate }}
+    </button>
+  </div>
+
+    <div class="mb-3 ml-auto">
+      <app-button
+        class="button-modal"
+        [text]="config.newButtonLabel | translate"
+        [icon]="'add'"
+        [routerLink]="config.formRoute"
+      >
+      </app-button>
+    </div>
+  </div>
+  <div class="table-content h-full">
+    @if (activeTab() === 'enabled') {
+      <app-listagem-ativados
+        [searchTerm]="searchTerm()"
+        [config]="config"
+      />
+    } @else if (activeTab() === 'disabled') {
+      <app-listagem-desativados
+        [searchTerm]="searchTerm()"
+        [config]="config"
+      />
+    }
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="section-container">
+  <mat-accordion>
+    <mat-expansion-panel
+      [(expanded)]="panelOpenState"
+      (opened)="panelOpenState.set(true)"
+      (closed)="panelOpenState.set(false)"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title
+          (click)="onPanelEvent($event)"
+        >
+          <div
+            class="pl-3 flex align-items-center h-full"
+            (click)="stopEvent($event)"
+          >
+            <button class="btn-section-title cursor-pointer">
+              @if (showInput()) {
+                <input
+                  id="inputTitle_{{index()}}"
+                  type="text"
+                  (click)="stopEvent($event)"
+                  [formControl]="inputControl"
+                  class="section-title-input px-3"
+                  maxlength="50"
+                  (blur)="onInputBlur()"
+                  (input)="onInputChange()"
+                  autocomplete="off"
+                  (keydown.enter)="onPanelEvent($event)"
+                  (keyup.enter)="onInputBlur()"
+                  (keydown.space)="$event.stopPropagation()"
+                >
+              } @else {
+                <span (click)="toggleInput($event)" class="text-bold text-section-title w-full px-3">
+                  {{ section().name }}
+                </span>
+              }
+            </button>
+          </div>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <div class="pt-3 pb-2">
+        @for (group of section().groups; track group) {
+          <div id="section_{{index()}}_group_{{$index+1}}" class="mb-3 flip">
+            <app-fai-group
+              [(group)]="section().groups[$index]"
+              [index]="$index"
+              [sectionIndex]="index()"
+              (onDelete)="removeGroup($index)"
+            />
+          </div>
+        } @empty {
+          <div>
+            <span>Adicione um novo grupo clicando no botão "+ Grupo".</span>
+          </div>
+        }
+
+        <div class="flex justify-content-between align-items-end default-btns add-group-btn">
+          <div>
+            <a (click)="onDelete.emit()" class="delete-text">Excluir seção</a>
+          </div>
+
+          <app-button
+            text="Grupo"
+            variant="filter"
+            icon="add"
+            (click)="addGroup()"
+          />
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>

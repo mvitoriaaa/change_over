@@ -1,0 +1,16 @@
+<div id="checklist-items-container" class="checklist-container">
+  <mat-accordion id="checklist-items-accordion" multi>
+    <div id="checklist-items-list" class="flex flex-column gap-4 pt-4">
+      @for (resultId of showItems(); track resultId) {
+        <app-totem-checklist-item
+          [attr.id]="'checklist-item-' + resultId"
+          [(itemsOkDict)]="itemsOkDict"
+          [result]="results().get(resultId)!"
+          (resultChange)="updateResult($event)"
+          [index]="$index"
+          [readonly]="readonly()"
+        />
+      }
+    </div>
+  </mat-accordion>
+</div>

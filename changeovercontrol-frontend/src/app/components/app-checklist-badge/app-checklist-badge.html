@@ -1,0 +1,20 @@
+<div class="flex flex-row w-full justify-content-center gap-5 mb-3">
+
+  <span class="delay-badge elapsed-badge">
+    <span class="label">{{ 'table.badge.time' | translate }}</span>
+    <span class="value">{{ elapsedTimeLabel() }}</span>
+  </span>
+
+<!--  @if (hasDelay()) {-->
+    <span
+      class="delay-badge"
+      [class.deadline]="delayStyleClass() === 'deadline'"
+      [class.delay]="delayStyleClass() === 'delay'"
+      [class.critical]="delayStyleClass() === 'critical'"
+    >
+      <span class="label">{{ 'table.badge.delay' | translate }}</span>
+      <span class="value">{{ delayTimeLabel() }}</span>
+    </span>
+<!--  }-->
+
+</div>

@@ -1,0 +1,164 @@
+@use "../../../typography" as *;
+@use "../../../variables" as *;
+
+:host {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 45px;
+}
+
+app-page-header {
+  margin-bottom: 0;
+}
+
+.content-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.content-inner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.container-period {
+  position: relative;
+  display: block;
+  width: 100%;
+
+  ::ng-deep {
+    .mat-mdc-input-element,
+    .mat-mdc-form-field-flex {
+      cursor: pointer !important;
+    }
+  }
+
+  &.has-period-data {
+    .mat-mdc-input-element {
+      color: $primary-color;
+    }
+
+    .clear-icon,
+    .drop-icon {
+      color: $primary-color;
+    }
+
+    ::ng-deep .mat-datepicker-toggle {
+      .mat-datepicker-toggle-default-icon {
+        color: $primary-color;
+      }
+    }
+  }
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 5px 5px -3px rgba(0, 0, 0, 0.2),
+  0px 8px 10px 1px rgba(0, 0, 0, 0.14),
+  0px 3px 14px 2px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  max-height: 300px;
+  overflow: auto;
+  animation: mat-select-fade-in 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes mat-select-fade-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.tabs-and-table-wrapper {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+
+  ::ng-deep .custom-paginator {
+    box-shadow: none;
+  }
+
+  ::ng-deep {
+    .mat-mdc-cell {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
+    }
+  }
+}
+
+.back-button {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding: 0 32px 30px;
+  margin-top: 15px;
+
+  ::ng-deep .outline-button {
+    width: 154px;
+    height: 48px;
+    padding: 0 15px;
+    color: #000000;
+    border-color: #0000001F;
+
+    .button-icon { color: #000000; }
+
+    &:hover:not(:disabled) {
+      background: rgba(0, 0, 0, 0.10);
+      border-color: #0000001F;
+    }
+  }
+}
+
+// Em janelas mais baixas (ex.: notebook 1536x730), a soma do cabeçalho + card de
+// info + botão "Voltar" não deixa espaço vertical suficiente para a tabela — a
+// imagem/mensagem de "sem resultados" chegava a ficar cortada. Nessa faixa de
+// altura, removemos o botão e enxugamos os respiros verticais; em telas normais
+// (desktop) o layout permanece como estava.
+@media (max-height: 800px) {
+  .back-button {
+    display: none;
+  }
+
+  ::ng-deep app-history-info-card > div {
+    margin-top: 8px !important;
+    margin-bottom: 10px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+
+  .content-inner.pt-3 {
+    padding-top: 8px !important;
+  }
+
+  ::ng-deep .tabs-and-table-wrapper {
+    img[alt="empty table"] {
+      width: 90px !important;
+      height: auto !important;
+    }
+
+    .not-found {
+      font-size: 16px !important;
+      margin-top: 4px !important;
+    }
+  }
+}

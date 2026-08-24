@@ -1,0 +1,1794 @@
+{
+  "roles": {
+    "OPERATOR": "Operador",
+    "TECHNICIAN": "Técnico",
+    "COORDINATOR": "Administrador",
+    "MANAGER": "Gestor",
+    "ADMIN": "Super Admin",
+    "OBSERVER": "Observador"
+  },
+  "dialog": {
+    "msg": "Deseja duplicar um checklist\njá existente?",
+    "yes": "Sim",
+    "no": "Não"
+  },
+  "modules": {
+    "DASHBOARD": "Dashboard",
+    "REPORTS_SETUP_EFFICIENCY": "Eficiência de Setup",
+    "REPORTS_PROD_SEQUENCING": "Seq. da Produção",
+    "REPORTS_BOTTLENECK_DETECT": "Detecção de Gargalos",
+    "REPORTS_TASK_PRIORITY": "Priorização de Tarefas",
+    "TRACEABILITY": "Rastreabilidade",
+    "PLANNING_PRIORITIZATION": "Planejamento e Priorização",
+    "PRODUCTS": "Produtos",
+    "FEEDER_LIST": "Feeder List",
+    "KITTING_WF": "Kitting WF",
+    "KITTING_ASSEMBLY": "Montagem",
+    "WAREHOUSE": "Warehouse",
+    "CHECKLIST_MANAGEMENT": "Cadastro de Checklist",
+    "CHECKLIST_OPERATOR": "Checklist Operador",
+    "FAI_MANAGEMENT": "Cadastros FAI",
+    "FAI_OPERATOR": "FAI Operador",
+    "AUTO_ESCALATION": "Escalada Automática",
+    "RESOURCE_MANAGEMENT": "Gestão de Recursos",
+    "USERS": "Usuários",
+    "ADMINS": "Administradores"
+  },
+  "departments": {
+    "ENG": "Engenharia",
+    "MFG": "Manufatura",
+    "QA": "Qualidade"
+  },
+  "profileCard": {
+    "registration": "Matrícula",
+    "email": "E-mail",
+    "profile": "Perfil",
+    "department": "Departamento",
+    "logout": "Sair",
+    "logoutDialog": {
+      "message": "Deseja sair do sistema?",
+      "confirm": "Sim",
+      "cancel": "Não"
+    }
+  },
+  "paginator": {
+    "itemsPerPage": "Itens por página:",
+    "nextPage": "Próxima página",
+    "previousPage": "Página anterior",
+    "firstPage": "Primeira página",
+    "lastPage": "Última página",
+    "noItems": "0 de 0 ",
+    "rangeLabel": "{{startIndex}} - {{endIndex}} de {{length}}"
+  },
+  "breadcrumb": {
+    "home": "Change Over Control",
+    "planning": "Planejamento e Priorização",
+    "billOfMaterials": "Lista de Materiais",
+    "checklist": "Checklist",
+    "operator": "Execução"
+  },
+  "titles": {
+    "workOrders": "Work Orders",
+    "products": "Produtos",
+    "billOfMaterials": "Lista de Materiais",
+    "sinalAbsence": "Sinalizar Ausência"
+  },
+  "search": {
+    "placeholder": "W.O SAP, part number ou linha SMT",
+    "partNumber": "Pesquise por part number ou grupo",
+    "templateName": "Nome do Template"
+  },
+  "buttons": {
+    "filters": "Filtros",
+    "clear": "Limpar",
+    "report": "Ver relatório",
+    "enter": "Entrar",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "newFlow": "Cadastrar Novo Fluxo",
+    "newEscalada": "Cadastrar Nova Escalada",
+    "informBom": "Informar BOM",
+    "registerWo": "Informar W.O SAP",
+    "newRecurso": "Cadastrar Recurso",
+    "back": "Voltar"
+  },
+  "feederList": {
+    "columns": {
+      "partNumber": "Part Number",
+      "group": "Grupo",
+      "bomUpdated": "BOM Atualizada",
+      "feederListGenerated": "Feeder List Gerado",
+      "status": "Status Feeder List",
+      "actions": "Ações"
+    },
+    "notFound": "Sem Feeder List em andamento."
+  },
+  "feederListHistory": {
+    "title": "Histórico de Ações",
+    "searchPlaceholder": "Pesquise por ação",
+    "breadcrumb": {
+      "history": "Histórico de Ações"
+    },
+    "info": {
+      "partNumber": "Part Number",
+      "grupo": "Grupo",
+      "statusAtual": "Status Atual",
+      "woVinculada": "W.O Vinculada"
+    },
+    "columns": {
+      "action": "Ação",
+      "version": "Versão",
+      "dateTime": "Data/Hora",
+      "user": "Usuário"
+    },
+    "noResults": "Nenhum histórico encontrado.",
+    "messages": {
+      "bomLoaded": "BOM carregada versão {{version}}",
+      "generated": "Feeder List gerado versão {{version}}",
+      "updated": "Feeder List atualizado para versão {{version}}",
+      "bomUpdated": "BOM atualizada para versão {{version}}",
+      "workCreated": "Work criada com Feeder List versão {{version}}",
+      "changed": "Alteração no Feeder List"
+    }
+  },
+  "checklistHistory": {
+    "title": "Histórico de Ações",
+    "searchPlaceholder": "Pesquise por ação",
+    "breadcrumb": {
+      "history": "Histórico de Ações"
+    },
+    "info": {
+      "templateName": "Nome do Template",
+      "statusAtual": "Status Atual",
+      "versao": "Versão"
+    },
+    "columns": {
+      "description": "Descrição",
+      "dateTime": "Data/Hora",
+      "user": "Usuário"
+    },
+    "noResults": "Sem resultados encontrados.",
+    "error": {
+      "loadFailed": "Erro ao carregar histórico do checklist."
+    }
+  },
+  "recursos": {
+    "title": "Gestão de Recursos",
+    "searchPlaceholder": "Pesquisar por nome do recurso",
+    "breadcrumb": {
+      "management": "Cadastros Gerais",
+      "resources": "Recursos"
+    }
+  },
+  "cadastroBom": {
+    "title": "Informar BOM",
+    "partNumberLabel": "Part Number",
+    "partNumberPlaceholder": "Ex: ABC-001",
+    "partNumberHint": "Máx. 50 caracteres / mín. 3",
+    "partNumberRequired": "Part Number é obrigatório",
+    "partNumberMinLength": "Part Number deve ter no mínimo 3 caracteres",
+    "groupLabel": "Grupo",
+    "groupPlaceholder": "Ex: SMT-A",
+    "groupHint": "Máx. 50 caracteres / mín. 3",
+    "groupRequired": "Grupo é obrigatório",
+    "groupMinLength": "Grupo deve ter no mínimo 3 caracteres",
+    "successCreate": "BOM informada com sucesso",
+    "errorCreate": "Erro ao cadastrar BOM",
+    "successInformed": "BOM informada com sucesso.",
+    "errorCreateBom": "Erro ao criar BOM."
+  },
+  "cadastroWo": {
+    "title": "Informar W.O SAP",
+    "woNumberLabel": "W.O",
+    "woNumberPlaceholder": "Ex: WVH-64S6994-1",
+    "woNumberHint": "Máx. 15 caracteres / mín. 3",
+    "woNumberRequired": "W.O é obrigatório",
+    "woNumberMinLength": "W.O deve ter no mínimo 3 caracteres",
+    "woSapNumberLabel": "W.O SAP",
+    "woSapNumberPlaceholder": "Ex: 83056994",
+    "woSapNumberHint": "Máx. 15 caracteres / mín. 3",
+    "woSapNumberRequired": "W.O SAP é obrigatório",
+    "woSapNumberMinLength": "W.O SAP deve ter no mínimo 3 caracteres",
+    "woSapNumberPattern": "W.O SAP deve conter apenas números",
+    "partNumberLabel": "Part number",
+    "partNumberDescriptionLabel": "Descrição",
+    "partNumberPlaceholder": "Ex: YGVWK",
+    "partNumberDescriptionPlaceholder": "Ex: Skywalker",
+    "partNumberHint": "Máx. 50 caracteres / mín. 3",
+    "partNumberDescriptionHint": "Máx. 50 caracteres / mín. 3",
+    "partNumberRequired": "Part Number é obrigatório",
+    "partNumberDescriptionRequired": "Descrição é obrigatório",
+    "partNumberMinLength": "Part Number deve ter no mínimo 3 caracteres",
+    "partNumberDescriptionMinLength": "Descrição deve ter no mínimo 3 caracteres",
+    "smtLineLabel": "Linha SMT",
+    "smtLinePlaceholder": "Ex: MAO10",
+    "smtLineHint": "Máx. 50 caracteres / mín. 3",
+    "smtLineRequired": "Linha SMT é obrigatória",
+    "smtLineMinLength": "Linha SMT deve ter no mínimo 3 caracteres",
+    "errorCreate": "Erro ao cadastrar Work Order"
+  },
+  "tabs": {
+    "current": "Atual",
+    "history": "Histórico",
+    "progress": "Em andamento",
+    "next": "Próximos",
+    "enabled": "Ativados",
+    "disabled": "Desativados"
+  },
+  "table": {
+    "sort": {
+      "numericDesc": "Maior para menor",
+      "numericAsc": "Menor para maior",
+      "dateDesc": "Mais recente para mais antiga",
+      "dateAsc": "Mais antiga para mais recente",
+      "clear": "Limpar"
+    },
+    "actions": {
+      "view": "Visualizar",
+      "toggle_status": "Ativar/Desativar",
+      "activate": "Ativar",
+      "deactivate": "Desativar",
+      "signalAbsence": "Sinalizar ausência",
+      "edit": "Editar"
+    },
+    "checklist": {
+      "duplicate": "Duplicar checklist",
+      "review": "Análise",
+      "edit": "Editar"
+    },
+    "progress": {
+      "delivered": "{{value}}% delivered"
+    },
+    "badge": {
+      "time": "Tempo corrido: ",
+      "delay": "Tempo atrasado: "
+    },
+    "columns": {
+      "workOrder": "W.O",
+      "woSap": "W.O SAP",
+      "wfPriority": "Prioridade W.O",
+      "partNumber": "Part Number",
+      "smtLine": "Linha SMT",
+      "feederList": "Feeder List",
+      "wf": "W.F",
+      "wfStatus": "Status WF",
+      "totalTime": "Tempo Total",
+      "delayTime": "Tempo Atraso",
+      "group": "Grupo",
+      "quantity": "Quantidade",
+      "initialPpid": "PpidInicial",
+      "finalPpid": "PpidFinal",
+      "priority": "Prioridade",
+      "conclusion": "Conclusão estimada",
+      "startTime": "Data início",
+      "endTime": "Data fim",
+      "openingDate": "Data de abertura",
+      "loadingDateTime": "Data e hora do carregamento",
+      "status": "Status",
+      "statusChangeOver": "Status Change Over",
+      "actions": "Ações",
+      "name": "Nome",
+      "involvedDepartments": "Departamentos envolvidos",
+      "useTo": "Para",
+      "createdAt": "Data criação"
+    },
+    "notFound": {
+      "noCurrentWorkOrders": "Sem Work Order em andamento",
+      "noBillOfMaterials": "Sem BOM carregada.",
+      "noHistoryWorkOrders": "Sem Work Order no histórico",
+      "noChecklistInProgress": "Sem checklists em andamento.",
+      "noHistoryCheckLists": "Sem histórico de checklists.",
+      "noFlowEnabled": "Sem fluxos ativados.",
+      "noFlowDisabled": "Sem fluxos desativados.",
+      "noAutoScaleEnabled": "Sem escaladas automáticas ativadas.",
+      "noAutoScaleDisabled": "Sem escaladas automáticas desativadas.",
+      "noResults": "Sem resultados encontrados.",
+      "noRecursoEnabled": "Sem recursos ativados.",
+      "noRecursoDisabled": "Sem recursos desativados."
+    }
+  },
+  "filters": {
+    "title": "Filtros",
+    "close": "Fechar filtros",
+    "sections": {
+      "priority": "Prioridade",
+      "status": "Status",
+      "partNumber": "Part Number",
+      "type": "Tipo",
+      "smtLine": "Linha SMT",
+      "period": "Período",
+      "currentEmployee": "Funcionário atual",
+      "substituteEmployee": "Substituto"
+    },
+    "priority": {
+      "noPriority": "Sem prioridade"
+    },
+    "period": {
+      "startTime": "Hora Inicial",
+      "endTime": "Hora Final",
+      "clearDates": "Limpar datas",
+      "clearStartTime": "Limpar hora inicial",
+      "clearEndTime": "Limpar hora final"
+    },
+    "buttons": {
+      "apply": "Aplicar",
+      "clear": "Limpar"
+    },
+    "statusList": {
+      "completed": "Concluído",
+      "inProgress": "Em Andamento",
+      "rejected": "Reprovado",
+      "cancelled": "Cancelado"
+    }
+  },
+  "status": {
+    "IN_PROGRESS": "Em Andamento",
+    "COMPLETED": "Concluído",
+    "REJECTED": "Reprovado",
+    "CANCELLED": "Cancelado",
+    "DRAFT": "Rascunho",
+    "APPROVED": "Aprovado",
+    "PENDING": "Pendente",
+    "NO_STARTED": "Não iniciado",
+    "PARTIAL_DELIVERY": "Entrega parcial",
+    "DEFAULT": "Desconhecido",
+    "LATE": "Em Atraso",
+    "INCOMING": "Em Entrada",
+    "BOM_LOADED": "BOM Carregado",
+    "FINISHED_DELAYED": "Concluído",
+    "FEEDER_LIST_GENERATED": "Feeder List Gerado",
+    "WF_GENERATED": "WF Informada com sucesso.",
+    "TR_GENERATED": "Tr Gerado",
+    "IN_SEPARATION": "Em Separação",
+    "SEPARATION_FINALIZED": "Separação Finalizada",
+    "ASSEMBLY_STARTED": "Montagem Iniciada",
+    "ASSEMBLY_FINALIZED": "Montagem Finalizada"
+  },
+  "resourceCategory": {
+    "label": "Categoria",
+    "MAN": "Mão de Obra (Pessoas)",
+    "MACHINE": "Máquina",
+    "METHOD": "Método",
+    "MATERIAL": "Material",
+    "MEASUREMENT": "Medição",
+    "MOTHER_NATURE": "Meio Ambiente"
+  },
+  "modals": {
+    "recurso": {
+      "titleCreate": "Recurso",
+      "titleEdit": "Editar Recurso",
+      "descriptionLabel": "Nome do recurso*",
+      "categoryLabel": "Categoria",
+      "maxChars": "Máx. 50 caracteres"
+    },
+    "viewDetails": {
+      "titleAssembly": "Visualização da Montagem",
+      "titleWO": "Visualização de Work Order",
+      "titleWF": "Visualização de WF",
+      "titleFlow": "Visualização da Escalada",
+      "titleApprove": "Visualização da Aprovação",
+      "titleBOM": "Visualização de BOM",
+      "titleFeederList": "Visualização de Feeder List",
+      "history": "Ver todo histórico de ações",
+      "labels": {
+        "history": "Histórico",
+        "details": "Detalhes",
+        "date": "Data",
+        "action": "Ação",
+        "user": "Usuário",
+        "status": "Status",
+        "name": "Nome",
+        "departments": "Departamentos",
+        "type": "Tipo",
+        "useTo": "Para",
+        "createdAt": "Data de criação"
+      }
+    },
+    "history": {
+      "at": "às",
+      "by": "por",
+      "noHistory": "Nenhum histórico disponível",
+      "system": "Sistema"
+    },
+    "priority": {
+      "title": "Já existe uma W.O com prioridade {{priority}}.",
+      "message": "O que você deseja fazer?",
+      "buttons": {
+        "reorder": "Reordenar automaticamente",
+        "replace": "Substituir item atual",
+        "cancel": "Cancelar"
+      }
+    },
+    "reorderConfirm": {
+      "title": "Confirmar reordenação automática?",
+      "message": "Todos os itens após a prioridade {{priority}} serão movidos uma posição para baixo. Se já houver um item na prioridade 9, ele perderá a prioridade.",
+      "buttons": {
+        "confirm": "Confirmar reordenação",
+        "cancel": "Cancelar"
+      }
+    },
+    "replaceConfirm": {
+      "title": "Confirmar substituição de item?",
+      "message": "O item atual da prioridade {{priority}} ficará sem prioridade, e este novo item assumirá a posição.",
+      "buttons": {
+        "confirm": "Confirmar substituição",
+        "cancel": "Cancelar"
+      }
+    }
+  },
+  "userResponsibility": {
+    "APPROVE": "Aprovação",
+    "TECHNICIAN": "Técnico",
+    "COORDINATOR": "Administrador",
+    "MANAGER": "Gestor",
+    "OBSERVER": "Ciência"
+  },
+  "history": {
+    "priorityUpdated": "Prioridade atualizada para {{priority}}",
+    "workOrderCreated": "W.O Criada",
+    "wfGenerated": "W.F gerada versão {{version}}",
+    "wfUpdated": "W.F atualizada versão {{version}}",
+    "feederListGenerated": "Feeder List Versão {{version}} Gerado",
+    "feederListUpdated": "Feeder List atualizado para versão {{version}}",
+    "bomLoaded": "BOM carregada versão {{version}}",
+    "bomUpdated": "BOM atualizada para versão {{version}}",
+    "workOrderCancelled": "W.O Cancelada",
+    "changePerformed": "Alteração realizada",
+    "flowCreated": "Fluxo de aprovação criado",
+    "flowRemoved": "Fluxo de aprovação removido",
+    "flowUpdated": "Fluxo de aprovação atualizado",
+    "flowEnabled": "Fluxo de aprovação ativado",
+    "flowDisabled": "Fluxo de aprovação desativado",
+    "flowUserAdded": "Usuário {{register}} adicionado ao fluxo",
+    "flowUserRemoved": "Usuário {{register}} removido do fluxo",
+    "flowMemberUpdated": "Membro do fluxo atualizado",
+    "flowTitleUpdated": "Nome atualizado de '{{old}}' para '{{new}}'",
+    "flowSequentialUpdated": "Tipo atualizado para {{type}}",
+    "flowType": {
+      "sequencial": "Sequencial",
+      "paralelo": "Paralelo"
+    },
+    "flowUseToUpdated": "Destino de uso atualizado para '{{useTo}}'",
+    "flowResponsibilityUpdated": "Responsabilidade atualizada para '{{responsibility}}'",
+    "flowPositionUpdated": "Posição atualizada para {{position}}",
+    "flowDelayUpdated": "Tempo de espera atualizado para {{minutes}} minuto(s)"
+  },
+  "messages": {
+    "success": {
+      "newWorkOrderCreated": "W.O SAP informada com sucesso.",
+      "newWorkOrderCreatedWithSameSapNumber": "W.O SAP já existente.",
+      "priorityUpdated": "Prioridade atualizada com sucesso",
+      "statusUpdated": "Status atualizado com sucesso",
+      "priorityUpdatedManually": "Prioridade atualizada com sucesso",
+      "automaticReorderCompleted": "Reordenação automática realizada com sucesso",
+      "itemReplaceCompleted": "Substituição do item realizada com sucesso",
+      "flowActivated": "Ativado.",
+      "flowDeactivated": "Desativado.",
+      "flowEmployeeLoaded": "Funcionário carregado com sucesso.",
+      "flowLevelAdded": "Item adicionado.",
+      "flowLevelRemoved": "Item removido.",
+      "flowUpdated": "Alterações realizadas.",
+      "flowCreated": "Cadastrado com sucesso.",
+      "flowHeaderSaved": "Cadastrado com sucesso.",
+      "flowApprovalSaved": "Fluxo de aprovação salvo com sucesso.",
+      "autoScaleSaved": "Escalada salva com sucesso.",
+      "signalAbsenceSaved": "Ausência informada.",
+      "signalAbsenceUpdated": "Alterações realizadas.",
+      "recursoCancelled": "Cadastro cancelado.",
+      "recursoCreated": "Recurso cadastrado com sucesso.",
+      "recursoUpdated": "Alterações realizadas.",
+      "recursoActivated": "Ativado.",
+      "recursoDeactivated": "Desativado."
+    },
+    "error": {
+      "priorityUpdateFailed": "Não foi possível atualizar a prioridade",
+      "priorityReorderFailed": "Não foi possível reordenar a prioridade",
+      "replaceFailed": "Não foi possível realizar a substituição",
+      "loadPartNumbersFailed": "Erro ao carregar part numbers",
+      "loadSmtLinesFailed": "Erro ao carregar linhas SMT",
+      "loadWorkOrderHistoryFailed": "Erro ao buscar histórico da WO",
+      "loadFlowsFailed": "Erro ao carregar fluxos.",
+      "loadFlowHistoryFailed": "Erro ao carregar histórico do fluxo.",
+      "loadFlowFailed": "Erro ao carregar fluxo.",
+      "updateFlowFailed": "Erro ao atualizar.",
+      "checklistReportError": "Erro ao gerar o relatório.",
+      "flowLoadResponsibilitiesFailed": "Erro ao carregar os níveis.",
+      "flowLoadUseToListFailed": "Erro ao carregar a lista de destinos.",
+      "flowLoadPartNumbersFailed": "Erro ao carregar os Part Numbers.",
+      "flowLoadWhatsAppGroupsFailed": "Erro ao carregar os grupos do WhatsApp.",
+      "flowEmployeeNotFound": "Funcionário não encontrado. Verifique a matrícula.",
+      "flowFillRequired": "Preencha todos os campos obrigatórios.",
+      "flowDuplicateEmployee": "Este funcionário já foi adicionado ao fluxo.",
+      "flowUpdateFailed": "Erro ao atualizar o fluxo. Tente novamente.",
+      "flowCreateFailed": "Erro ao salvar o fluxo. Tente novamente.",
+      "flowDuplicateTitle": "Nome de fluxo já existente.",
+      "flowHeaderSaveFailed": "Erro ao salvar os dados do fluxo.",
+      "flowApprovalSaveFailed": "Erro ao salvar o fluxo de aprovação.",
+      "autoScaleHeaderSaveFailed": "Erro ao salvar os dados da escalada.",
+      "autoScaleDuplicateTitle": "Nome de escalada já existe.",
+      "autoScaleDuplicatePartNumber": "Já existe uma escalada ativa para o part number.",
+      "signalAbsenceSavedFailed": "Erro ao sinalizar ausência.",
+      "signalAbsenceUpdatedFailed": "Erro ao realizar alterações.",
+      "loadRecursosFailed": "Erro ao carregar recursos.",
+      "saveRecursoFailed": "Erro ao salvar recurso.",
+      "toggleRecursoFailed": "Erro ao atualizar status do recurso.",
+      "loadFeederListHistoryFailed": "Erro ao carregar histórico do Feeder List."
+    },
+    "info": {
+      "permitPopupAlert": "Por favor, permita pop-ups para visualizar o relatório.",
+      "flowItemLoadedForEdit": "Item carregado para edição.",
+      "operationCancelled": "Operação cancelada."
+    }
+  },
+  "details": {
+    "labels": {
+      "status": "Status",
+      "workOrderStatus": "Status da Ordem",
+      "wfStatus": "Status WF",
+      "priority": "Prioridade W.O",
+      "woSap": "W.O SAP",
+      "partNumber": "Part Number",
+      "smtLine": "Linha SMT",
+      "bomImport": "BOM Import",
+      "wfExport": "WF Export",
+      "generatedVersion": "Versão Gerada",
+      "bomRevision": "Revisão BOM",
+      "loadingDate": "Data de Carregamento",
+      "loadingDateTime": "Data e Hora Carregamento",
+      "loadedVersion": "Versão Carregada",
+      "group": "Grupo",
+      "signalAbsenceCurrentEmployeeLabel": "Funcionário atual",
+      "signalAbsencePeriodAbsenceLabel": "Período de ausência",
+      "signalAbsenceSubstituteEmployeeDropdownLabel": "Funcionário temporário",
+      "signalAbsenceSubstituteEmployeeCorporateCellPhoneLabel": "Celular corporativo"
+    },
+    "placeholders": {
+      "signalAbsenceCurrentEmployeePlaceholder": "Funcionário atual",
+      "signalAbsenceSubstituteEmployeeDropdownPlaceholder": "Pesquise por matrícula",
+      "signalAbsenceSubstituteEmployeeSearchPlaceholder": "Matrícula (ex.: 000000)",
+      "signalAbsenceSubstituteEmployeeCorporateCellPhonePlaceholder": "Ex.: (00) 00000-0000",
+      "genericDropdownComponentEmptyValue": "Nenhum registro encontrado"
+    },
+    "descriptions": {
+      "signalAbsenceDescription": "Informe a ausência de um funcionário. Ao final do período, ele retorna automaticamente ao fluxo."
+    }
+  },
+  "genericDropdown": {
+    "placeholder": "Selecione...",
+    "searchPlaceholder": "Pesquisar...",
+    "apply": "Aplicar",
+    "clearFilter": "Limpar filtro",
+    "remaining": "({{count}} restantes)"
+  },
+  "actions": {
+    "view": "Checklist em Andamento",
+    "history": "Histórico de Ocorrências",
+    "deadline": "No prazo",
+    "delay": "Atraso",
+    "critical": "Atraso crítico"
+  },
+  "nextTab": {
+    "columns": {
+      "priority": "Prioridade",
+      "woSabre": "W.O SABRE",
+      "partNumber": "Part Number",
+      "smtLine": "Linha SMT",
+      "status": "Status",
+      "startChecklist": "Iniciar Checklist"
+    }
+  },
+  "startChangeover": {
+    "title": "Execução Change Over",
+    "sections": {
+      "template": "Template",
+      "escalada": "Escalada automática",
+      "type": "Tipo"
+    },
+    "labels": {
+      "template": "Selecionar template",
+      "escalada": "Selecionar escalada",
+      "type": "Selecionar tipo",
+      "collaborators": "Colaboradores"
+    },
+    "buttons": {
+      "confirm": "Confirmar",
+      "cancel": "Cancelar"
+    },
+    "close": "Fechar"
+  },
+  "useTo": {
+    "CHECKLIST": "Checklist",
+    "FAI": "FAI",
+    "CHANGE_OVER_REPORT": "Relatório Change Over",
+    "AUTO_SCALE": "Escalada Automática"
+  },
+  "login": {
+    "errors": {
+      "invalidCredentials": "Credenciais inválidas.",
+      "accountBlocked": "Acesso bloqueado devido ao número de tentativas inválidas. Redefina sua senha para acessar o Sistema.",
+      "systemError": "Erro de Sistema. Contate o Admin.",
+      "connectionError": "Não foi possível conectar ao servidor. Tente novamente.",
+      "unexpectedError": "Erro inesperado. Contate o Admin."
+    },
+    "title": "Login",
+    "id": "ID",
+    "nameSystem": "Sistema de Gestão de Setup SMT",
+    "password": "Senha",
+    "forgotPassword": "Esqueci minha senha",
+    "register": "Nº de matrícula",
+    "backLogin": "Voltar para login",
+    "forgotPasswordSubtitle": "Digite sua matrícula e enviaremos um link de recuperação de senha para o seu e-mail corporativo.",
+    "subtitleBold": "Seja bem-vindo",
+    "subtitle": "Forneça suas credenciais abaixo para acessar o sistema",
+    "alertPassword": "Esqueceu sua senha? Entre em contato com o administrador",
+    "altLogoChangeOver": "Logo ChangeOver",
+    "altLogoFoxconn": "Logo Foxconn",
+    "altLanguageFlag": "Bandeira do idioma selecionado",
+    "verifyEmail": "Verifique seu e-mail",
+    "messageLinkEmail": "Enviamos um e-mail com um link para redefinição de sua senha.",
+    "placeholderPassword": "Digite sua senha",
+    "placeholderRegister": "Digite seu número de matrícula",
+    "backToTotem": "Voltar ao totem",
+    "manual": "Manual do sistema"
+  },
+  "forgotPassword": {
+    "sending": "Enviando...",
+    "sendRecoveryLink": "Enviar link de recuperação",
+    "errors": {
+      "registrationNotFound": "Matrícula não cadastrada. Contate o admin.",
+      "tooManyRequests": "Aguarde 1 minuto antes de solicitar um novo link de recuperação.",
+      "noFirstPassword": "Cadastre sua primeira senha via link recebido no e-mail ou contate o admin."
+    }
+  },
+  "formPassword": {
+    "errors": {
+      "confirmPassword": "Confirme sua senha",
+      "minLength": "Mínimo 6 caracteres",
+      "maxLength": "Máximo 12 caracteres",
+      "passwordMismatch": "As senhas não se correspondem!",
+      "pendingValidation": "Validação pendente"
+    }
+  },
+  "signup": {
+    "title": "Cadastrar Senha",
+    "subtitle": "No primeiro acesso pedimos que você cadastre sua senha.",
+    "welcomeBold": "Seja bem-vindo.",
+    "backLogin": "Voltar para o login",
+    "passwordLabel": "Senha",
+    "confirmPasswordLabel": "Confirmar Senha",
+    "registerButton": "Cadastrar Senha",
+    "passwordRequirements": {
+      "title": "Sua senha deve conter:",
+      "minMaxLength": "Min. 6 Caracteres e máx. 12",
+      "number": "Ao menos um número",
+      "uppercase": "Ao menos uma letra maiúscula"
+    }
+  },
+  "resetPassword": {
+    "title": "Redefinir senha",
+    "subtitle": "Cadastre sua nova senha.",
+    "success": "Senha atualizada.",
+    "passwordLabel": "Nova senha",
+    "confirmPasswordLabel": "Repetir Nova senha",
+    "registerButton": "Cadastrar Nova Senha",
+    "errors": {
+      "validation": "Erro de validação. Verifique sua senha.",
+      "invalidLink": "Link inválido ou expirado.",
+      "systemError": "Erro de Sistema. Contate o Admin.",
+      "connectionError": "Não foi possível conectar ao servidor. Tente novamente.",
+      "unexpectedError": "Erro inesperado. Contate o Admin."
+    }
+  },
+  "checklist": {
+    "titleVersion": "Dados da Versão",
+    "titleChecklist": "Dados do Template",
+    "version": "Versão",
+    "status": "Status",
+    "toolTips": {
+      "duplicateChecklist": "Duplicar checklist",
+      "noVersionHistory": "Sem versão aprovada",
+      "versionHistory": "Histórico de versões",
+      "viewFile": "Visualizar\narquivo",
+      "actionHistory": "Histórico de ações",
+      "templateName": "Máx. 100 caracteres"
+    },
+    "listagem": {
+      "enabled": "Ativados",
+      "disabled": "Desativados",
+      "newChecklist": "Cadastrar Novo Checklist",
+      "notFoundDefault": "Sem checklists cadastrados.",
+      "notFoundActive": "Sem resultados encontrados.",
+      "notFoundDisabled": "Sem resultados encontrados.",
+      "notFoundSearch": "Sem resultados encontrados.",
+      "errorIdNotFound": "Erro: ID do checklist não encontrado.",
+      "successEnabled": "Checklist habilitado",
+      "successDisabled": "Checklist desabilitado",
+      "errorForbidden": "Você não tem permissão para realizar esta ação.",
+      "errorUpdateStatus": "Erro ao atualizar o status do checklist.",
+      "errorDuplicate": "Erro ao duplicar checklist.",
+      "breadcrumbTitle": "Checklist",
+      "breadcrumbSubtitle": "Template"
+    },
+    "cadastro": {
+      "templateNameLabel": "Nome do Template",
+      "templateNamePlaceholder": "Ex: Template A",
+      "smtLineLabel": "Linha SMT",
+      "typeLabel": "Tipo",
+      "duplicateTooltip": "Altere o nome do template para que o salvamento seja habilitado.",
+      "estimatedTimeLabel": "Tempo total estimado:",
+      "itemsSectionTitle": "Itens do Checklist",
+      "approvalTitle": "Aprovação de Checklists",
+      "postPlaceholder": "Posto/Processo",
+      "departmentPlaceholder": "Departamento",
+      "activityDescriptionLabel": "Descrição da atividade",
+      "activityDescriptionPlaceholder": "Máx. 200 caracteres",
+      "activityTimeLabel": "Tempo Atividade (min)",
+      "activityTimePlaceholder": "Ex.: 15",
+      "headers": {
+        "post": "Posto/Processo",
+        "department": "Departamento",
+        "requirements": "Requisito",
+        "task": "Verificar / Efetuar",
+        "time": "Tempo (min)",
+        "actions": "Ações"
+      },
+      "tooltips": {
+        "comment": "Comentário",
+        "subitems": "Subitens",
+        "requirements": "Requisitos",
+        "resources": "Recursos",
+        "edit": "Editar",
+        "delete": "Deletar",
+        "hasCommentsBlocksApproval": "Existem itens com comentários pendentes de ajuste. Remova-os para poder aprovar."
+      },
+      "observationsLabel": "Observações",
+      "approvalSectionTitle": "Fluxo de Aprovação",
+      "approvalBoxTitle": "Aprovadores",
+      "createdByLabel": "Criado por *",
+      "approvalFlowLabel": "Fluxo de aprovação",
+      "savedAtLabel": "Salvo em:",
+      "buttons": {
+        "back": "Voltar",
+        "sendApproval": "Enviar para aprovação",
+        "cancel": "Cancelar",
+        "reject": "Reprovar",
+        "approve": "Aprovar"
+      },
+      "errors": {
+        "loadApprovals": "Erro ao carregar aprovações",
+        "loadPartNumbers": "Erro ao carregar Part Numbers.",
+        "incompleteItem": "Item do checklist está incompleto.",
+        "invalidActivityTime": "O campo \"Tempo de Atividade\" deve ser um número válido maior que zero.",
+        "noItemsBeforeSend": "Adicione ao menos um item antes de enviar.",
+        "saveBeforeSend": "Salve o checklist antes de enviar para aprovação.",
+        "idNotFound": "ID do checklist não encontrado.",
+        "noApprovalSelected": "Selecione um fluxo de aprovação.",
+        "duplicatePartNumber": "Já existe checklist para o Part Number e Linha SMT.",
+        "requiredFields": "Preencha todos os campos obrigatórios.",
+        "deleteItemNotFound": "Não foi possível identificar o item para exclusão.",
+        "reorderError": "Erro ao reordenar itens após exclusão.",
+        "updatePositionsError": "Erro ao atualizar posições. Os dados foram recarregados.",
+        "createFirstChecklist": "Crie primeiro um checklist básico antes de adicionar itens.",
+        "rejectError": "Erro ao tentar rejeitar.",
+        "approveError": "Erro ao tentar aprovar.",
+        "sendApprovalError": "Falha ao enviar para aprovação.",
+        "invalidData": "Erro: dados do checklist inválidos.",
+        "saveChanges": "Erro ao salvar alterações, tente novamente."
+      },
+      "success": {
+        "itemUpdated": "Item atualizado com sucesso.",
+        "itemAdded": "Item adicionado ao checklist com sucesso.",
+        "itemDeleted": "Item excluído com sucesso.",
+        "checklistAnalyzed": "Checklist analisado com sucesso.",
+        "sendApproval": "Enviado para aprovação.",
+        "updatePositions": "Posições dos itens atualizadas com sucesso.",
+        "savedAsDraft": "Salvo como rascunho.",
+        "checklistUpdated": "Checklist atualizado com sucesso.",
+        "approvalFlowRegistered": "Fluxo de aprovação cadastrado com sucesso."
+      },
+      "formTitle": "Formulário para modelo de Checklists",
+      "breadcrumb": {
+        "registration": "Cadastro"
+      }
+    },
+    "checklistValidation": {
+      "errors": {
+        "loadChecklist": "Erro ao carregar checklist.",
+        "checklistNotFound": "Erro: checklist não encontrado.",
+        "saveChanges": "Erro ao salvar alterações, tente novamente."
+      },
+      "success": {
+        "updated": "Checklist atualizado com sucesso.",
+        "analyzed": "Checklist analisado com sucesso."
+      }
+    },
+    "controle": {
+      "breadcrumbTitle": "Checklist",
+      "breadcrumbSubtitle": "Execução"
+    }
+  },
+  "validation": {
+    "minLength": "Quantidade mínima de caracteres: {{min}}",
+    "maxLength": "Quantidade máxima de caracteres: {{max}}"
+  },
+  "websocket": {
+    "connection": {
+      "established": "Conexão com o servidor em tempo real.",
+      "lost": "Conexão em tempo real perdida."
+    }
+  },
+  "flow": {
+    "sectionTitle": "Dados do Fluxo",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Digite o nome",
+    "nameHint": "Máx. 20 caracteres",
+    "paraPlaceholder": "Para",
+    "selectPlaceholder": "Selecione",
+    "partNumberSearch": "Pesquise ou selecione",
+    "sendEmail": "Enviar E-mail",
+    "sendWhatsApp": "Enviar WhatsApp",
+    "whatsAppGroup": "Grupo do WhatsApp",
+    "sequentialLabel": "Aprovação sequencial?",
+    "yes": "Sim",
+    "no": "Não",
+    "hierarchyTitle": "Hierarquia",
+    "employeeLabel": "Funcionário",
+    "matriculaPlaceholder": "Matrícula (ex: 000000)",
+    "departmentLabel": "Departamento",
+    "delayLabel": "Atraso (min)",
+    "delayPlaceholder": "Ex.: 30",
+    "corporateEmail": "E-mail corporativo",
+    "sequenceColumn": "Sequência",
+    "actionsColumn": "Ações",
+    "editTooltip": "Editar",
+    "deleteTooltip": "Deletar",
+    "backButton": "Voltar",
+    "searchPlaceholder": "Pesquise por nome ou departamento",
+    "notFound": "Nenhum fluxo encontrado",
+    "viewPrefix": "Visualização",
+    "editPrefix": "Edição",
+    "config": {
+      "escalada": {
+        "responsibilityLabel": "Nível",
+        "phoneLabel": "Celular corporativo",
+        "formTitle": "Cadastro de Escalada",
+        "formSection": "Fluxo de Escalada",
+        "listTitle": "Listagem"
+      },
+      "approval": {
+        "responsibilityLabel": "Tipo",
+        "phoneLabel": "Celular corporativo",
+        "formTitle": "Cadastro de Fluxo de Aprovação",
+        "formSection": "Fluxo de aprovação",
+        "listTitle": "Listagem"
+      }
+    },
+    "breadcrumbs": {
+      "escalada": "Escalada Automática",
+      "listing": "Listagem",
+      "registration": "Cadastro",
+      "edit": "Edição",
+      "view": "Visualização",
+      "generalRegistrations": "Cadastros Gerais",
+      "approvalFlow": "Fluxo de Aprovações"
+    },
+    "messages": {
+      "channelRequired": "Selecione ao menos um canal de envio (e-mail ou WhatsApp).",
+      "emailRegistrationRequired": "É necessário ao menos um destinatário quando o envio por e-mail está habilitado."
+    }
+  },
+  "rolesModal": {
+    "title": "Papéis e Permissões",
+    "close": "Fechar"
+  },
+  "users": {
+    "searchPlaceholder": "Pesquise por nome ou matrícula",
+    "listagem": {
+      "title": "Usuários",
+      "rolePlaceholder": "Perfil",
+      "departmentPlaceholder": "Departamento",
+      "rolesInfoTooltip": "Papéis",
+      "newUser": "Cadastrar Novo Usuário",
+      "notFound": "Nenhum usuário encontrado.",
+      "searchOrFilter": "Pesquise ou selecione um filtro para visualizar detalhes do usuário.",
+      "breadcrumb": {
+        "users": "Usuários",
+        "listagem": "Listagem"
+      },
+      "columns": {
+        "fullName": "Nome Completo",
+        "registrationNumber": "Matrícula",
+        "profile": "Perfil",
+        "department": "Departamento",
+        "corporatePhone": "Celular Corporativo",
+        "corporateEmail": "E-mail Corporativo",
+        "actions": "Ações"
+      },
+      "tooltips": {
+        "passwordRegistered": "Senha já cadastrada",
+        "resendAccess": "Reenviar link de 1º acesso",
+        "edit": "Editar",
+        "deactivate": "Desativar",
+        "activate": "Ativar"
+      },
+      "toast": {
+        "errorLoad": "Erro ao carregar usuários.",
+        "linkSent": "Link enviado com sucesso.",
+        "errorResendLink": "Erro ao reenviar e-mail de cadastro.",
+        "deactivated": "Desativado.",
+        "activated": "Ativado.",
+        "errorUpdateStatus": "Erro ao atualizar status."
+      },
+      "toggleModal": {
+        "deactivateTitle": "Desativar usuário",
+        "activateTitle": "Ativar usuário",
+        "deactivateContent": "Deseja desativar este usuário?",
+        "activateContent": "Deseja ativar este usuário?"
+      }
+    },
+    "cadastro": {
+      "panels": {
+        "userData": "Dados do Usuário",
+        "accessControl": "Configurações",
+        "roles": "Papéis"
+      },
+      "fullNameLabel": "Nome completo",
+      "fullNameHint": "Máx. 30 caracteres / mín. 10",
+      "fullNameError": "Nome completo deve ter no mínimo 10 caracteres",
+      "registrationLabel": "Nº de matrícula",
+      "registrationHint": "Mín. 3 caracteres",
+      "registrationPlaceholder": "Somente números",
+      "phoneLabel": "Celular corporativo",
+      "emailLabel": "E-mail corporativo",
+      "departmentPlaceholder": "Departamento",
+      "profileLabel": "Perfil",
+      "adminCheckbox": "Super Admin",
+      "adminNotice": "Administradores têm acesso irrestrito a todos os módulos.",
+      "table": {
+        "groupAccessControl": "Controle de Acesso",
+        "groupPreferences": "Preferências",
+        "notificationsCol": "Notificações"
+      },
+      "buttons": {
+        "back": "Voltar",
+        "cancel": "Cancelar",
+        "save": "Salvar"
+      },
+      "rolesDescription": {
+        "operatorName": "Operador",
+        "operatorItem3": "Iniciar/Finalizar Checklist;",
+        "operatorItem5": "Visualizar/continuar preenchimento do checklist (em casos de troca de turno por exemplo);",
+        "operatorItem6": "Visualizar aba de histórico;",
+        "operatorItem7": "Acompanhar o painel geral da produção (Dashboard);",
+        "operatorItem8": "Consultar o manual do sistema;",
+        "operatorItem9": "Acessar o suporte.",
+        "technicianName": "Técnico",
+        "technicianItem1": "Visualizar histórico completo;",
+        "technicianItem3": "Cadastrar/Editar/Ativar e Desativar Checklist;",
+        "technicianItem4": "Cadastrar/Editar/Ativar e Desativar Recursos.",
+        "coordinatorName": "Administrador",
+        "coordinatorItem1": "Definir e alterar prioridades de W.O em planejamento e priorização;",
+        "coordinatorItem2": "Recebimento do relatório final de change over;",
+        "coordinatorItem3": "Aprovar checklists cadastrados;",
+        "coordinatorItem5": "Visualizar relatórios.",
+        "managerName": "Gestor",
+        "managerItem1": "Visualizar todos os relatórios.",
+        "adminName": "Super Admin",
+        "adminItem1": "Controle total do sistema + cadastros, edição e ativação/desativação dos usuários."
+      },
+      "breadcrumb": {
+        "registration": "Cadastro",
+        "edit": "Edição",
+        "view": "Visualização"
+      },
+      "pageTitle": {
+        "view": "Visualização de Usuário",
+        "edit": "Edição de Usuário",
+        "registration": "Cadastro de Usuário"
+      },
+      "cancelModal": {
+        "editTitle": "Deseja cancelar a edição do usuário?",
+        "registrationTitle": "Deseja cancelar o cadastro do usuário?",
+        "content": "Os dados preenchidos não serão salvos."
+      },
+      "toast": {
+        "editCancelled": "Edição cancelada.",
+        "saved": "Alterações realizadas.",
+        "created": "Cadastrado com sucesso.",
+        "errorLoad": "Erro ao carregar dados do usuário.",
+        "errorLoadDepts": "Erro ao carregar departamentos.",
+        "errorUpdate": "Erro ao atualizar usuário. Tente novamente.",
+        "errorCreate": "Erro ao cadastrar usuário. Tente novamente.",
+        "duplicateUser": "Usuário já cadastrado.",
+        "invalidEmail": "Insira um e-mail válido."
+      }
+    }
+  },
+  "toast": {
+    "wf_generated_success": "WF informada com sucesso.",
+    "wf_error_no_feeder_list": "Nenhuma lista de feeder encontrada para este número de peça",
+    "wf_error_no_linked_bom": "Lista de feeder não está vinculada com a última B.O.M",
+    "wf_error_unknown": "Erro desconhecido ao gerar WF"
+  },
+  "checklistExecution": {
+    "title": "Execução",
+    "searchPlaceholder": "Item do checklist",
+    "breadcrumbs": {
+      "checklist": "Checklist",
+      "operator": "Execução"
+    },
+    "executedBy": "Executado por:",
+    "noItemsInitialized": "Sem itens inicializados.",
+    "noItemsForDepartment": "Sem itens registrados para o departamento.",
+    "loadingChecklist": "Carregando checklist.",
+    "dateAt": "às",
+    "dateTimeFormat": "dd/MM/yyyy 'às' HH:mm",
+    "card": {
+      "wo": "W.O SAP:",
+      "viewOccurrences": "Histórico de Ocorrências",
+      "noOccurrences": "Sem ocorrências registradas"
+    },
+    "graph": {
+      "title": "Por departamento",
+      "medidor": "Medidor",
+      "concluida": "concluída",
+      "concluidas": "concluidas",
+      "departamento": "departamento",
+      "departamentos": "departamentos"
+    },
+    "escalation": {
+      "title": "Fluxo de Escalada:",
+      "responsible": "responsável",
+      "responsibles": "responsáveis",
+      "description": "Em caso de atraso, os responsáveis abaixo serão notificados em sequência:",
+      "notifiedAfter": "Notificado após",
+      "minutes": "minutos de atraso",
+      "ofDelay": ""
+    },
+    "accordion": {
+      "title": "Resumo por departamento",
+      "advice": "Menos concluídas no topo",
+      "concluida": "concluída",
+      "concluidas": "concluídas"
+    },
+    "details": {
+      "partNumber": "PartNumber:",
+      "partNumberDescription": "Descrição: ",
+      "smtLine": "Linha SMT:",
+      "priority": "Prioridade:",
+      "type": "Tipo:",
+      "start": "Início",
+      "end": "Fim",
+      "checklist": "Checklist",
+      "percentFilled": "preenchido",
+      "itemsRemaining": "itens restantes",
+      "generalOccurrences": "Ocorrências gerais",
+      "total": "Total",
+      "pending": "Pendentes",
+      "resolved": "Resolvidos",
+      "flow": "Escalada",
+      "participantDelayUnit": "min"
+    },
+    "item": {
+      "departmentHeader": "Departamento:",
+      "responsibleId": "ID Responsável",
+      "departmentLabel": "Departamento",
+      "startDate": "Data de Início",
+      "elapsedTime": "Tempo corrido",
+      "estimatedTime": "Estimado",
+      "autoEscalation": "Escalada",
+      "yes": "Sim",
+      "no": "Não",
+      "startActivity": "Iniciar Atividade",
+      "requirement": "Requisito",
+      "requirements": "Requisitos"
+    },
+    "response": {
+      "proceduresPerformed": "Procedimentos realizados?",
+      "selectAnswer": "Selecione uma resposta",
+      "yes": "Sim",
+      "no": "Não",
+      "na": "N/A",
+      "newOccurrence": "Nova Ocorrência",
+      "occurrenceHistory": "Histórico de Ocorrências",
+      "noOccurrences": "Você ainda não possui ocorrências. Adicione quando precisar."
+    },
+    "occurrence": {
+      "title": "Ocorrência {{index}}",
+      "typeLabel": "Tipo de ocorrência",
+      "technique": "Técnica",
+      "nonTechnique": "Não técnica",
+      "selectType": "Selecione uma opção",
+      "problemLabel": "Descreva o problema encontrado",
+      "solutionLabel": "Descreva a solução adequada",
+      "minLength": "Descreva com pelo menos 10 caracteres",
+      "minLengthHint": "Mín. 10 caracteres",
+      "historyTitle": "Histórico de Ocorrências",
+      "occurrenceLabel": "Ocorrência {{number}}",
+      "dateAt": "às",
+      "buttons": {
+        "cancel": "Cancelar",
+        "save": "Salvar",
+        "close": "Fechar"
+      }
+    },
+    "buttons": {
+      "back": "Voltar"
+    },
+    "errors": {
+      "loadChecklist": "Erro ao carregar o checklist: ",
+      "accessDenied": "Você não tem acesso para realizar essa ação",
+      "startTask": "Erro ao iniciar a tarefa. Tente novamente.",
+      "updateResponse": "Erro ao atualizar a resposta. Tente novamente.",
+      "saveOccurrence": "Erro ao salvar ocorrência. Tente novamente."
+    },
+    "success": {
+      "occurrenceAdded": "Ocorrência adicionada ao item.",
+      "completed": "Checklist finalizado"
+    },
+    "info": {
+      "fillOccurrenceField": "Por favor, preencha o campo de ocorrência."
+    }
+  },
+  "checklistView": {
+    "title": "Visualização",
+    "breadcrumbs": {
+      "checklist": "Checklist",
+      "view": "Visualização"
+    },
+    "loadingChecklist": "Carregando checklist.",
+    "item": {
+      "responseLabel": "Resposta",
+      "noResponse": "N/A",
+      "occurrences": "Ocorrências",
+      "noOccurrences": "Sem ocorrências registradas para este item.",
+      "solutionLabel": "Solução:"
+    },
+    "actionsHistory": {
+      "button": "Histórico de Ações",
+      "title": "Histórico de Ações",
+      "registration": "Matrícula:",
+      "empty": "Nenhuma ação registrada.",
+      "actions": {
+        "play": "Início da atividade",
+        "response": "Resposta registrada",
+        "report": "Ocorrência registrada"
+      }
+    },
+    "buttons": {
+      "back": "Voltar"
+    },
+    "errors": {
+      "loadChecklist": "Erro ao carregar o checklist: "
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "breadcrumb": "Dashboard",
+    "analytics": "Analytics",
+    "tabs": {
+      "changeover": "Change Over",
+      "analytics": "Analytics"
+    },
+    "generalData": "Dados Gerais",
+    "generalVision": "Visão semântica geral",
+    "generalPattern": "Padrão de problema",
+    "map": "Mapa de concentração",
+    "between": "Comparação entre change overs",
+    "detail": "Detalhamento por Change Over",
+    "CARDS": {
+      "DETECTED_PATTERNS": {
+        "TITLE": "Padrões Detectados",
+        "SUBTITLE": "Tipos de problema recorrentes identificados"
+      },
+      "RECOGNIZED": {
+        "TITLE": "Reconhecidas",
+        "SUBTITLE": "Ocorrências pertencentes a um padrão conhecido"
+      },
+      "NEW_UNRECOGNIZED": {
+        "TITLE": "Novas / Não Reconhecidas",
+        "SUBTITLE": "Sem correspondência com padrões existentes"
+      },
+      "ACTIVITIES_WITH_OCCURRENCES": {
+        "TITLE": "Atividades com Ocorrências",
+        "SUBTITLE": "Atividades do checklist que geraram ocorrências"
+      }
+    },
+    "GRAPHS": {
+      "MOST_FREQUENT_PATTERNS": {
+        "TITLE": "Padrões mais frequentes",
+        "SUBTITLE": "Quantidade de ocorrências por padrão.",
+        "FOOTER": "Passe o mouse sobre o código para ver a descrição completa do padrão."
+      },
+      "ACTIVITIES_AFFECTED_BY_PATTERN": {
+        "TITLE": "Atividades afetadas por padrão",
+        "SUBTITLE": "Quantidade de atividades distintas do checklist em que cada padrão apareceu.",
+        "FOOTER": "at. = atividades distintas do checklist em que o padrão apareceu."
+      },
+      "RECOGNITION_RATE_BY_SMT_LINE": {
+        "TITLE": "Taxa de reconhecimento por linha SMT",
+        "SUBTITLE": "Percentual de ocorrências reconhecidas por linha.",
+        "FOOTER": "Linhas em vermelho acumulam mais ocorrências sem padrão identificado."
+      },
+      "PATTERN_FREQUENCY_BY_PART_NUMBER": {
+        "TITLE": "Frequência de padrões por part number",
+        "SUBTITLE": "Produtos com mais ocorrências categorizadas por padrão semântico."
+      }
+    },
+    "COMPARISON": {
+      "RECOGNIZED_VS_NEW_BY_MONTH": {
+        "TITLE": "Reconhecidas vs novas por mês",
+        "SUBTITLE": "Tendência de aprendizado do sistema. À medida que o volume de dados cresce, mais ocorrências são reconhecidas como padrões já existentes.",
+        "FOOTER": "O aumento da diferença entre as barras azul e laranja indica que o sistema está aprendendo progressivamente."
+      },
+      "LEGEND": {
+        "RECOGNIZED": "Reconhecidas",
+        "NEW": "Novas"
+      }
+    },
+    "TABLE": {
+      "PATTERNS_BY_LINE_AND_PRODUCT": {
+        "TITLE": "Padrões por linha e produto",
+        "SUBTITLE": "Concentração de ocorrências por padrão em cada combinação de linha e produto. Passe o mouse sobre o código para ver a descrição. Células mais escuras indicam maior recorrência.",
+        "FOOTER": "Intensidade"
+      },
+      "COLUMN_PATTERN": "Padrão",
+      "INTENSITY": {
+        "LOW_TO_HIGH": "Baixa → Alta"
+      }
+    },
+    "SESSION": {
+      "RECOGNIZED_VS_NEW_BY_SESSION": {
+        "TITLE": "Padrões reconhecidos vs novos por sessão",
+        "SUBTITLE": "Para cada sessão de change over, proporção entre ocorrências de padrões reconhecidos e ocorrências novas. Sessões com mais padrões novos tendem a ter maior desvio de planejamento.",
+        "FOOTER": "Sessões com menor reconhecimento de padrões apresentam maior desvio de planejamento. Esta análise só é possível com o sistema semântico."
+      },
+      "TABS": {
+        "RECOGNIZED_PATTERNS": "Padrões reconhecidos",
+        "NEW_OCCURRENCES": "Ocorrências novas"
+      }
+    },
+    "DETAIL": {
+      "TITLE": "Detalhamento por change over",
+      "WO_SAP": "W.O SAP",
+      "PART_NUMBER": "Part Number",
+      "SMT_LINE": "Linha SMT",
+      "IDENTIFIED_PATTERNS": "Padrões identificados",
+      "NEW_OCCURRENCES": "Ocorr. novas",
+      "SEMANTIC_STATUS": "Status semântico",
+      "NO_PATTERN": "Nenhum padrão identificado",
+      "STATUS": {
+        "RECOGNIZED": "Totalmente reconhecido",
+        "PARTIAL": "Parcialmente novo",
+        "NEW": "Tudo novo"
+      }
+    },
+    "filters": {
+      "period": "Período",
+      "smtLine": "Linha SMT",
+      "partNumber": "Part Number",
+      "all": "Todos",
+      "refresh": "Atualizar",
+      "justUpdated": "Atualizado agora",
+      "updatedAgoSeconds": "Atualizado há {{seconds}}s",
+      "updatedAgo": "Atualizado há {{minutes}}min",
+      "periodOptions": {
+        "7d": "7 dias",
+        "30d": "30 dias",
+        "6m": "6 meses",
+        "1y": "1 ano"
+      }
+    },
+    "cards": {
+      "incoming": "Não iniciados",
+      "inProgress": "Em andamento",
+      "completed": "Concluídos",
+      "avgTime": "Tempo médio"
+    },
+    "charts": {
+      "avgBySmtLine": "Tempo médio por linha SMT",
+      "bottlenecks": "Top gargalos - atividades mais lentas",
+      "compliance": "Prazo - planejado vs realizado",
+      "onTime": "No prazo",
+      "late": "Em atraso",
+      "avgDeviation": "Desvio médio",
+      "monthlyTrend": "Execução mensal - últimos 6 meses",
+      "avgByPartNumber": "Tempo médio por Part Number",
+      "noData": "Sem dados para o período selecionado."
+    },
+    "history": {
+      "title": "Últimos 5 Change Overs concluídos",
+      "empty": "Nenhum change over concluído no período.",
+      "col": {
+        "wo": "W.O SAP",
+        "partNumber": "Part Number",
+        "smtLine": "Linha SMT",
+        "template": "Template",
+        "planned": "Tempo planejado",
+        "actual": "Tempo realizado",
+        "status": "Status"
+      },
+      "status": {
+        "ON_TIME": "No prazo",
+        "LATE": "Atrasado"
+      }
+    }
+  },
+  "sidenav": {
+    "planningPrioritization": "Planejamento e Priorização",
+    "inDevelopment": "Em desenvolvimento",
+    "products": "Produtos",
+    "feederList": "Feeder List",
+    "kitting": "Kitting",
+    "wf": "WF",
+    "assembly": "Montagem",
+    "warehouse": "Warehouse",
+    "checklist": "Checklist",
+    "checklistManagement": "Template",
+    "operator": "Execução",
+    "autoEscalation": "Escalada Automática",
+    "resourceManagement": "Gestão de Recursos",
+    "generalRegistrations": "Cadastros Gerais",
+    "approvalFlow": "Fluxo de Aprovações",
+    "users": "Usuários",
+    "waha": "Monitor WAHA",
+    "checklistDashboard": "Relatórios",
+    "checklistOccurrences": "Ocorrências",
+    "manual": "Manual",
+    "support": "Suporte"
+  },
+  "confirmation": {
+    "yes": "Sim",
+    "no": "Não"
+  },
+  "manual": {
+    "title": "Manual",
+    "openInNewTab": "Abrir em nova aba",
+    "permissionsLabel": "Permissões do perfil",
+    "cover": {
+      "subtitle": "Manual do Usuário",
+      "description": "Sistema de Gerenciamento de Setup de Linha SMT",
+      "copyright": "©CHANGE OVER CONTROL ©2026 Hon Hai Precision Industry Co. All rights reserved",
+      "roleOperator": "Operador",
+      "roleTechnician": "Técnico",
+      "roleAdmin": "Administrador",
+      "roleManager": "Gestor",
+      "roleSuperAdmin": "Super Admin"
+    }
+  },
+  "main": {
+    "notifications": "Notificações",
+    "expandMenu": "Expandir menu",
+    "collapseMenu": "Recolher menu"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "markAllRead": "Marcar todas como lidas",
+    "markRead": "Marcar como lida",
+    "empty": "Nenhuma notificação encontrada.",
+    "loading": "Carregando...",
+    "seeAll": "Ver todas as notificações",
+    "columns": {
+      "subject": "Assunto",
+      "description": "Descrição",
+      "module": "Módulo",
+      "date": "Data",
+      "status": "Status",
+      "actions": "Ações"
+    },
+    "status": {
+      "read": "Lida",
+      "unread": "Não lida"
+    },
+    "filters": {
+      "all": "Todos",
+      "read": "Lida",
+      "unread": "Não lida",
+      "statusPlaceholder": "Status"
+    },
+    "markReadTooltip": "Marcar como lida",
+    "markUnreadTooltip": "Retornar a não lida",
+    "loadError": "Erro ao carregar notificações.",
+    "markReadError": "Erro ao marcar notificação como lida.",
+    "markUnreadError": "Erro ao retornar notificação como não lida."
+  },
+  "warehouse": {
+    "searchPlaceholder": "Pesquise por W.O, TR ou part number",
+    "deliveryTooltip": "Realizar Entrega",
+    "notFound": {
+      "current": "Sem Tr em andamento",
+      "currentDot": "Sem Tr em andamento.",
+      "history": "Sem Tr no histórico.",
+      "search": "Sem resultados encontrados."
+    },
+    "toast": {
+      "priorityUpdated": "Prioridade atualizada",
+      "woCreated": "WO criada",
+      "deliverySuccess": "Entrega realizada com sucesso!",
+      "deliveryError": "Erro ao realizar entrega",
+      "exceedsLimit": "Superior ao limite"
+    }
+  },
+  "montagem": {
+    "toast": {
+      "started": "Montagem iniciada: {{wo}}",
+      "paused": "Montagem pausada: {{wo}}",
+      "resumed": "Montagem retomada: {{wo}}",
+      "finished": "Montagem finalizada: {{wo}}",
+      "materialUpdated": "Material atualizado: WO {{wo}}",
+      "startedSuccess": "Montagem iniciada com sucesso!",
+      "finishedSuccess": "Montagem finalizada com sucesso!",
+      "separationIncomplete": "Não é possível iniciar a montagem. A separação ainda não foi concluída.",
+      "startError": "Erro ao iniciar montagem.",
+      "finishError": "Erro ao finalizar montagem."
+    }
+  },
+  "wahaMonitor": {
+    "title": "Monitor de Envios WAHA",
+    "cards": {
+      "dailySent": "Envios hoje",
+      "limitReached": "Limite atingido",
+      "alertWarning": "⚠ Alerta: {{percent}}% — suspensão em {{threshold}}",
+      "percentAlert": "{{percent}}% (alerta em {{threshold}})",
+      "queue": "Fila de envio",
+      "queueSub": "Aguardando 5 min",
+      "hourlyLimit": "Limite por hora",
+      "hourlyLimitSub": "Máx. {{max}} msgs / hora",
+      "currentStatus": "Status Atual",
+      "resumesAt": "Retoma às {{time}}",
+      "dailyLimit": "Limite: {{threshold}} msg/dia",
+      "sendingStatus": "Status de envio",
+      "dailySentTitle": "Envio diário",
+      "wahaStatus": "Status WAHA",
+      "active": "Ativo",
+      "paused": "Em pausa",
+      "available": "Disponível",
+      "unavailable": "Indisponível",
+      "unknown": "Monitoramento desabilitado",
+      "sendingActiveDesc": "O tráfego de mensagens está operando normalmente.",
+      "sendingPausedDesc": "Período para envio de mensagens pelo WhatsApp.",
+      "wahaAvailableDesc": "Serviço WAHA conectado e operando normalmente para envio de mensagens.",
+      "wahaUnavailableDesc": "Serviço WAHA indisponível para envio de mensagens.",
+      "wahaUnknownDesc": "A verificação de conectividade com o WAHA está desabilitada no servidor.",
+      "unavailableSince": "Indisponível desde {{date}}.",
+      "cbInfoTooltip": "O sistema utiliza Circuit Breaker como mecanismo de proteção do número corporativo. Para evitar o bloqueio, o envio de mensagens é temporariamente interrompido quando o limite é atingido."
+    },
+    "chart": {
+      "title": "Envios por hora — hoje",
+      "realtime": "Tempo real (SSE)",
+      "chartTitle": "Mensagens enviadas por hora no dia",
+      "axisX": "Horas",
+      "axisY": "Mensagens",
+      "seriesSent": "Mensagens enviadas",
+      "seriesLimit": "Limite de envio"
+    },
+    "tabs": {
+      "history": "Histórico",
+      "pending": "Pendentes"
+    },
+    "table": {
+      "headers": {
+        "datetime": "Data/Hora",
+        "smtLine": "Linha SMT",
+        "partNumber": "Part Number",
+        "delayedItems": "Itens Atrasados",
+        "template": "Template",
+        "generalDelay": "Atraso Geral",
+        "status": "Status",
+        "operationId": "ID Operação",
+        "scheduledFor": "Agendado Para",
+        "createdAt": "Criado Em"
+      },
+      "detail": {
+        "messageSent": "Mensagem enviada",
+        "messageNotSent": "Mensagem não enviada",
+        "messageWouldBeSent": "Mensagem que seria enviada",
+        "reason": "Motivo",
+        "error": "Erro"
+      },
+      "empty": {
+        "noLogs": "Nenhum registro encontrado.",
+        "noPending": "Nenhum envio agendado."
+      },
+      "status": {
+        "sent": "Enviado",
+        "failed": "Falhou",
+        "skipped": "Descartado"
+      },
+      "actions": {
+        "viewDetails": "Ver detalhes",
+        "close": "Fechar"
+      }
+    },
+    "errors": {
+      "loadStats": "Erro ao carregar estatísticas",
+      "loadLogs": "Erro ao carregar logs"
+    },
+    "dialog": {
+      "title": "Visualização do Histórico de Monitoramento"
+    },
+    "pageTitle": "Monitoramento de Mensagens (WAHA)",
+    "refresh": "Atualizar"
+  },
+  "checklistModals": {
+    "subitens": {
+      "title": "Subitens",
+      "postLabel": "Posto/Processo: ",
+      "taskLabel": "Verificar/Efetuar: ",
+      "departmentLabel": "Departamento: ",
+      "descriptionLabel": "Descrição do subitem",
+      "maxChars": "Máx. 200 caracteres",
+      "headers": {
+        "sequence": "Sequência",
+        "description": "Descrição"
+      },
+      "success": {
+        "added": "Subitem adicionado com sucesso.",
+        "removed": "Subitem removido com sucesso."
+      },
+      "errors": {
+        "add": "Erro ao adicionar subitem.",
+        "remove": "Erro ao remover subitem."
+      }
+    },
+    "requirements": {
+      "title": "Requisitos",
+      "itemLabel": "Item requisito*",
+      "headers": {
+        "sequence": "Sequência",
+        "description": "Descrição"
+      },
+      "success": {
+        "added": "Requisito adicionado com sucesso.",
+        "removed": "Requisito removido com sucesso."
+      },
+      "errors": {
+        "duplicate": "Este requisito já foi adicionado.",
+        "add": "Erro ao adicionar o requisito.",
+        "remove": "Erro ao remover o requisito."
+      }
+    },
+    "resource": {
+      "title": "Recursos",
+      "tabs": {
+        "createList": "Criar lista",
+        "createResource": "Criar recurso"
+      },
+      "resourceLabel": "Recurso*",
+      "quantityLabel": "Quantidade*",
+      "categoryLabel": "Categoria",
+      "headers": {
+        "description": "Descrição",
+        "quantity": "Quantidade",
+        "category": "Categoria"
+      },
+      "resourceDescriptionLabel": "Descrição do recurso*",
+      "maxChars": "Máx. 200 caracteres",
+      "success": {
+        "added": "Recurso adicionado com sucesso.",
+        "removed": "Recurso removido com sucesso.",
+        "updated": "Recurso atualizado com sucesso!",
+        "created": "Recurso criado com sucesso!"
+      },
+      "errors": {
+        "add": "Erro ao criar item de recurso",
+        "notFound": "Recurso selecionado não encontrado.",
+        "remove": "Erro ao remover o recurso selecionado",
+        "invalidId": "ID do recurso inválido para remoção.",
+        "update": "Erro ao atualizar recurso",
+        "create": "Erro ao adicionar recurso"
+      }
+    }
+  },
+  "invalidLink": {
+    "titlePassword": "Link expirado ou inválido",
+    "messagePassword": "O link de definição de senha é inválido, já expirou ou já foi utilizado. Solicite um novo link ao administrador do sistema.",
+    "titleNotification": "Link de aprovação inválido",
+    "messageNotification": "Este link de aprovação é inválido, expirou ou já foi utilizado. Consulte as notificações no sistema para mais informações.",
+    "titleDefault": "Link expirado ou inválido",
+    "messageDefault": "Este link não é válido ou já expirou.",
+    "backToLogin": "Ir ao Login"
+  },
+  "inDevelopment": {
+    "title": "Módulo em desenvolvimento.",
+    "subtitle": "Esta funcionalidade ainda está sendo construída. Em breve estará disponível para uso."
+  },
+  "checklistList": {
+    "name": "Nome",
+    "totalTime": "Tempo Total (min)",
+    "version": "Versão",
+    "registrationDate": "Data de cadastro",
+    "actions": "Ações",
+    "title": "Template"
+  },
+  "checklistDashboard": {
+    "title": "Relatórios de Execuções de Checklist",
+    "subtitle": "Acompanhe indicadores de desempenho das operações de checklist",
+    "filters": {
+      "title": "Filtros",
+      "startDate": "Data inicial",
+      "endDate": "Data final",
+      "department": "Departamento",
+      "smtLine": "Linha SMT",
+      "partNumber": "Part Number",
+      "allDepartments": "Todos os departamentos",
+      "allLines": "Todas as linhas",
+      "allPartNumbers": "Todos os part numbers",
+      "apply": "Aplicar",
+      "clear": "Limpar"
+    },
+    "options": {
+      "title": "Opções de Exibição"
+    },
+    "sort": {
+      "label": "Ordenar por",
+      "MOST_DELAYED": "Mais atrasados",
+      "FASTEST": "Mais rápidos",
+      "MOST_OPERATIONS": "Mais operações",
+      "COMPLIANCE_RATE": "Conformidade",
+      "MOST_RECENT": "Mais recentes"
+    },
+    "rankBy": {
+      "label": "Agrupar ranking por",
+      "SMT_LINE": "Linha SMT",
+      "PART_NUMBER": "Part Number",
+      "DEPARTMENT": "Departamento"
+    },
+    "groupBy": {
+      "label": "Agrupar por",
+      "DAY": "Dia",
+      "WEEK": "Semana",
+      "MONTH": "Mês",
+      "NONE": "Sem agrupamento"
+    },
+    "standardDuration": {
+      "label": "Duração Padrão"
+    },
+    "summary": {
+      "totalOperations": "Total de Operações",
+      "completedExecutions": "execuções concluídas",
+      "avgTime": "Tempo Médio",
+      "perOperation": "por operação",
+      "onTime": "Dentro do Prazo",
+      "late": "Com Atraso"
+    },
+    "timeSeries": {
+      "title": "Operações por Período",
+      "period": "Período",
+      "operations": "Operações",
+      "delayed": "Com Atraso",
+      "noData": "Sem dados para o período selecionado",
+      "modeTime": "Tempo de Execução",
+      "modeCount": "Contagem",
+      "avgDuration": "Tempo Médio de Execução",
+      "exactDuration": "Tempo de Execução",
+      "onTime": "Dentro do prazo",
+      "standardDuration": "Duração Padrão"
+    },
+    "ranking": {
+      "title": "Ranking",
+      "group": "Agrupamento",
+      "operations": "Operações",
+      "avgDelay": "Atraso Médio (min)",
+      "compliance": "Conformidade (%)",
+      "noData": "Sem dados de ranking"
+    },
+    "operations": {
+      "title": "Detalhamento de Operações",
+      "partNumber": "Part Number",
+      "smtLine": "Linha SMT",
+      "department": "Departamento",
+      "operator": "Operador",
+      "start": "Início",
+      "end": "Fim",
+      "totalTime": "Tempo Total (min)",
+      "delay": "Atraso (min)",
+      "status": "Status",
+      "noData": "Nenhuma operação encontrada"
+    },
+    "pdf": {
+      "generate": "Gerar PDF",
+      "generating": "Gerando..."
+    },
+    "status": {
+      "FINISHED": "Concluído",
+      "IN_EXECUTION": "Em execução",
+      "NOT_STARTED": "Não iniciado"
+    },
+    "dtFormat": "dd/MM/yyyy HH:mm",
+    "dateFormat": "dd/MM/yyyy"
+  },
+  "checklistOccurrences": {
+    "title": "Ocorrências do Checklist",
+    "dtFormat": "dd/MM/yyyy 'às' HH:mm",
+    "options": {
+      "title": "Opções de Exibição"
+    },
+    "filters": {
+      "woSap": "W.O SAP",
+      "smtLine": "Linha SMT",
+      "partNumber": "Part Number"
+    },
+    "groupBy": {
+      "DEPARTMENT": "Departamento",
+      "POST": "Posto"
+    },
+    "occurrencesCount": "ocorrências",
+    "table": {
+      "workOrder": "Work Order",
+      "technique": "Tipo",
+      "techniqueSort": {
+        "technicalFirst": "Técnica",
+        "nonTechnicalFirst": "Não técnica"
+      },
+      "item": "Atividade",
+      "occurrence": "Ocorrência",
+      "operator": "Operador",
+      "time": "Horário"
+    },
+    "noOccurrencesInSection": "Nenhuma ocorrência registrada até o momento.",
+    "noActiveExecutions": "Nenhuma execução de checklist ativa no momento.",
+    "noFilterResults": "Sem resultados encontrados.",
+    "newOccurrenceToast": "Nova ocorrência informada."
+  },
+  "workOrder": {
+    "modalHistory": {
+      "partNumberDescription": "Descrição do Part Number"
+    }
+  },
+  "support": {
+    "pageTitle": "Abrir Chamado",
+    "title": "Suporte técnico",
+    "titleMinLength": "Campo deve ter no mínimo {{min}} caracteres",
+    "breadcrumb": "Suporte Técnico",
+    "userNameLabel": "Usuário",
+    "whatHappening": "O que está acontecendo?",
+    "category": "Categoria",
+    "selectCategory": "Selecione a categoria",
+    "urgency": "Qual a urgência?",
+    "urgencyDesc": "Escolha o que melhor descreve a sua situação agora:",
+    "ticketTitle": "Título do chamado",
+    "titlePlaceholder": "Resuma o problema em uma frase",
+    "descriptionLabel": "Descreva o problema",
+    "descriptionPlaceholder": "Conte o que aconteceu. \nSe possível, descreva um passo a passo para reproduzir o erro.",
+    "descriptionMinLength": "Campo deve ter no mínimo {{min}} caracteres",
+    "attachment": "Anexo",
+    "optional": "opcional",
+    "addFile": "Adicionar foto ou arquivo",
+    "submit": "Enviar chamado",
+    "autoCollect": "Dados técnicos do sistema são coletados automaticamente.",
+    "problems": {
+      "accessIssue": "Não consigo acessar",
+      "slowSystem": "Está muito lento",
+      "screenError": "Erro na tela",
+      "wrongData": "Dado errado ou sumiu",
+      "otherIssue": "Outro erro"
+    },
+    "categories": {
+      "emptyLabel": "Selecione uma categoria",
+      "emptyDescription": "É necessária a escolha de uma categoria.",
+      "bugLabel": "Bug",
+      "bugDescription": "Erro, falha ou defeito no sistema.",
+      "improvementLabel": "Melhoria",
+      "improvementDescription": "Algo para melhor, aperfeiçoamento, otimização.",
+      "unavailabilityLabel": "Indisponibilidade",
+      "unavailabilityDescription": "Alguma informação, parte do sistema está fora do ar.",
+      "otherLabel": "Outro",
+      "otherDescription": "Não se encaixa nas categorias acima."
+    },
+    "urgencies": {
+      "urgentLabel": "Urgente",
+      "urgentDescription": "Sistema parado, estou bloqueado agora.",
+      "highLabel": "Alto",
+      "highDescription": "Não consigo realizar minha tarefa.",
+      "mediumLabel": "Médio",
+      "mediumDescription": "Está atrapalhando, mas não parei de vez.",
+      "lowLabel": "Baixo",
+      "lowDescription": "Pequeno inconveniente, consigo trabalhar."
+    },
+    "messages": {
+      "formInvalid": "Por favor, preencha todos os campos obrigatórios.",
+      "success": "Seu chamado foi enviado com sucesso! Você receberá uma atualização em breve."
+    }
+  }
+}

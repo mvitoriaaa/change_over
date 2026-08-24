@@ -1,0 +1,134 @@
+.analytics-session {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #dce1ea;
+  border-radius: 8px;
+}
+
+.header {
+  margin-bottom: 1rem;
+
+  h3 {
+    margin: 0;
+    color: #132a63;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: .5rem;
+    color: #7c8aa5;
+    font-size: .75rem;
+  }
+}
+
+.tabs {
+  display: inline-flex;
+  margin-bottom: 1rem;
+
+  border: 1px solid #dce1ea;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tab {
+  padding: .75rem 1rem;
+
+  border: none;
+  background: #fff;
+
+  cursor: pointer;
+
+  &--active {
+    background: #132a63;
+    color: white;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 50px 1fr 50px 90px;
+  gap: 1rem;
+  align-items: center;
+
+  margin-bottom: .75rem;
+}
+
+.label {
+  color: #667085;
+  font-size: .75rem;
+}
+
+.bar-track {
+  height: 10px;
+  background: #edf1f5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+
+  &--success {
+    background: #2db84d;
+  }
+
+  &--warning {
+    background: #f59e0b;
+  }
+
+  &--danger {
+    background: #ef4444;
+  }
+}
+
+.percentage {
+  text-align: right;
+  font-size: .75rem;
+}
+
+.mape {
+  padding: .2rem .5rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  text-align: center;
+
+  &--success {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  &--warning {
+    background: #fef3c7;
+    color: #b45309;
+  }
+
+  &--danger {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+}
+
+.footer {
+  margin-top: 1rem;
+  font-size: .75rem;
+  font-style: italic;
+  color: #7c8aa5;
+}
+
+.occurrence-count {
+  font-size: .75rem;
+  font-weight: 600;
+
+  &--success {
+    color: #16a34a;
+  }
+
+  &--warning {
+    color: #d97706;
+  }
+
+  &--danger {
+    color: #dc2626;
+  }
+}

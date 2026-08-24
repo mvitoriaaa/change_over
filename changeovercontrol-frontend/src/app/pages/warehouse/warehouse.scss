@@ -1,0 +1,174 @@
+@use '../../../typography' as *;
+
+:host {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.left-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+  flex: 1;
+}
+
+.filters-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  flex: 1;
+}
+app-button {
+  margin-top: -8px;
+}
+
+::ng-deep app-button {
+  .custom-button {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+::ng-deep app-searchbar {
+  min-width: 400px;
+}
+
+.tabs-and-table-wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+.tabs-header {
+  width: 290px;
+  border-radius: 8px;
+  gap: -1;
+  z-index: 1;
+  background: #D9D9D9;
+  display: flex;
+//position: relative;
+}
+
+.tab-button{
+  @include body-b3-medium;
+  padding-block: 14px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border: 1px solid #d9d9d9;
+  border-bottom: none;
+  background-color: #d9d9d9;
+  cursor: pointer;
+  color: #293b78;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  height: auto;
+}
+
+.tab-button.active {
+  @include body-b3-semibold;
+  background-color: #293b78;
+  color: #ffffff;
+  font-weight: 600;
+  border-color: #293b78;
+  z-index: 3;
+}
+
+.table-content {
+  overflow: hidden;
+  width: 100%;
+  z-index: 0;
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.7);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.loading-placeholder {
+  height: 300px;
+}
+
+.popup-divider {
+  border-top-color: #0077FF;
+  opacity: 40%;
+  margin: 24px auto;
+  width: 633px;
+  max-width: 100%;
+}
+
+
+.history-view-all-link {
+  display: block;
+  margin-top: 16px;
+  text-align: left;
+  font-family: 'General Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0;
+  text-decoration: underline;
+  color: #0064D6;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+app-popup ::ng-deep h2 {
+  font-weight: 600 !important;
+}
+
+@media (max-width: 768px) {
+  .actions-container {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .left-actions {
+    flex: 1;
+    min-width: 0;
+  }
+
+  ::ng-deep app-searchbar {
+    min-width: 200px !important;
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions-container {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .left-actions {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .filters-group {
+    flex-direction: column;
+    width: 100%;
+  }
+}

@@ -1,0 +1,434 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"></app-breadcrumb>
+
+<app-title class="title-style" [title]="displayTitle()"/>
+
+
+<div class="card-container scrollable-container" [formGroup]="form">
+
+  @if (isEditMode() == 'view') {
+    <mat-panel-title class="title-container mb-2">
+    <span class="custom-badge">
+      {{ 'checklist.titleVersion' | translate }}
+    </span>
+      <span class="divider-line"></span>
+    </mat-panel-title>
+    <div class="w-full h-5rem flex flex-row align-items-center">
+      <div class="flex-column align-items-start gap-3 w-10rem">
+        <p class="title-version">
+          {{ 'checklist.status' | translate }}:
+          <span>{{ (checklistEdit()?.status?.toString() || '') | statusFormat }}</span>
+        </p>
+      </div>
+
+      <mat-divider [vertical]="true" class="h-3rem mx-2"></mat-divider>
+
+      <button
+        class="icon-wrapper tooltip-enabled"
+        mat-icon-button
+        [matTooltip]="'checklist.toolTips.actionHistory' | translate"
+        matTooltipPosition="above"
+        (click)="navigateToHistory()"
+      >
+        <mat-icon class="medium-icon icons-options">update</mat-icon>
+      </button>
+      <div class="icon-wrapper">
+        <mat-icon
+          [matTooltip]="'checklist.toolTips.viewFile' | translate"
+          matTooltipClass="multiline-tooltip"
+          matTooltipPosition="above"
+          class="material-symbols-outlined medium-icon icons-options">
+          draft
+        </mat-icon>
+      </div>
+
+    </div>
+  }
+
+
+  <mat-panel-title class="title-container mb-2">
+    <span class="custom-badge">
+      {{ 'checklist.titleChecklist' | translate }}
+    </span>
+    <span class="divider-line"></span>
+  </mat-panel-title>
+
+  <div class="form-row">
+
+    <mat-form-field class="select-field">
+      <mat-label>{{ 'checklist.cadastro.templateNameLabel' | translate }}</mat-label>
+      <input matInput formControlName="templateName" placeholder="{{ 'checklist.cadastro.templateNamePlaceholder' | translate }}" maxlength="100">
+      <mat-hint>{{ 'checklist.toolTips.templateName' | translate }}</mat-hint>
+    </mat-form-field>
+    @if (!isVisibility) {
+      <app-button
+        class="button-check"
+        [text]="''"
+        [icon]="'check'"
+        [disabled]="!isMainFormValid() || !!currentChecklistId()"
+        (clicked)="onCreateBasicChecklist()"
+      >
+      </app-button>
+    }
+
+    @if (isDuplicate) {
+      <div>
+        <span
+          class="material-symbols-outlined outlined-icon icon-duplicate"
+          [matTooltip]="'checklist.cadastro.duplicateTooltip' | translate"
+        >info</span>
+      </div>
+    }
+
+    <div class="right-align">
+      <div class="estimated-time">
+        <span class="label">{{ 'checklist.cadastro.estimatedTimeLabel' | translate }}</span>
+        <span class="value">{{ getMinutesFromTime(totalActivityTime) }}min</span>
+      </div>
+
+      <button class="icon-button">
+        <span class="material-symbols-outlined outlined-icon">leaderboard</span>
+      </button>
+    </div>
+
+  </div>
+
+  <br>
+
+  <mat-panel-title class="title-container">
+    <span class="custom-badge">{{ 'checklist.cadastro.itemsSectionTitle' | translate }}</span>
+    <span class="divider-line"></span>
+  </mat-panel-title>
+
+
+  @if (!isVisibility) {
+    <br>
+    <div class="flex">
+      <div formGroupName="auxform" class="form-row flex-1 pr-3">
+        <div class="select-field">
+          <app-generic-dropdown
+            [items]="posts()"
+            formControlName="post"
+            [placeholder]="'checklist.cadastro.postPlaceholder' | translate"
+            [searchPlaceholder]="'checklist.cadastro.postPlaceholder' | translate"
+            bindLabel="name"
+            bindValue="id"
+            [limitItems]="false"
+            [searchAttributes]="['name']"
+            [required]="true"
+            [disabled]="!isMainFormValid()"
+          />
+        </div>
+
+        <div class="select-field">
+          <app-generic-dropdown
+            [items]="departments()"
+            formControlName="department"
+            bindValue="id"
+              [placeholder]="'checklist.cadastro.departmentPlaceholder' | translate"
+            [limitItems]="false"
+            bindLabel="description"
+            [searchAttributes]="['description']"
+            [required]="true"
+            [disabled]="!isMainFormValid()"
+          />
+        </div>
+
+        <mat-form-field class="descricao-field">
+          <mat-label>{{ 'checklist.cadastro.activityDescriptionLabel' | translate }}</mat-label>
+          <textarea
+            style="height: 18px"
+            matInput
+            formControlName="description"
+            [placeholder]="'checklist.cadastro.activityDescriptionPlaceholder' | translate"
+            [disabled]="!isMainFormValid()"
+          > </textarea>
+          <mat-hint>{{ 'checklistModals.resource.maxChars' | translate }}</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="select-field">
+          <mat-label>{{ 'checklist.cadastro.activityTimeLabel' | translate }}</mat-label>
+          <input
+            matInput
+            formControlName="activityTime"
+            [placeholder]="'checklist.cadastro.activityTimePlaceholder' | translate"
+            [disabled]="!isMainFormValid()"
+          >
+        </mat-form-field>
+
+      </div>
+
+      @if (isEditMode() !== 'view') {
+        <div class="right-align">
+          <app-button
+            class="button-check"
+            [text]="''"
+            [icon]="'check'"
+            [disabled]="!isAllFormsValid()"
+            (clicked)="onSubmit()"
+          >
+          </app-button>
+        </div>
+      }
+    </div>
+
+  }
+
+  <br>
+
+  <div class="table-wrapper">
+  <div class="header">
+    <div class="cell id"></div>
+    <div class="cell posto">{{ 'checklist.cadastro.headers.post' | translate }}</div>
+    <div class="cell departamento">{{ 'checklist.cadastro.headers.department' | translate }}</div>
+    <div class="cell requisitos">{{ 'checklist.cadastro.headers.requirements' | translate }}</div>
+    <div class="cell tarefa">{{ 'checklist.cadastro.headers.task' | translate }}</div>
+    <div class="cell tempo">{{ 'checklist.cadastro.headers.time' | translate }}</div>
+    <div class="cell acoes">{{ 'checklist.cadastro.headers.actions' | translate }}</div>
+  </div>
+
+  <div
+    cdkDropList
+    #dropList="cdkDropList"
+    [cdkDropListData]="dragDropItems"
+    (cdkDropListDropped)="drop($event)"
+  >
+    @for (item of dragDropItems; track item) {
+      <div
+        class="row"
+        cdkDrag
+        [cdkDragData]="item"
+        [cdkDragDisabled]="isVisibility"
+      >
+        <div class="cell id">
+          <span class="material-symbols-outlined drag-handle">drag_indicator</span>
+          {{ item.position }}
+        </div>
+
+        <div class="cell posto">{{ item.postName }}</div>
+        <div class="cell departamento">{{ translateDepartmentName(item.departmentName) }}</div>
+
+        <div class="cell requisitos">{{ getRequirementPositions(item.id_item!) }}</div>
+
+        <div class="cell tarefa">
+          {{ item.description }}
+        </div>
+
+        <div class="cell tempo">{{ item.activityTime }}</div>
+
+        <div class="cell acoes">
+
+          @if (checklistEdit() && checklistEdit()?.status?.toString() !== 'APPROVED' && checklistEdit()?.status?.toString() !== 'DRAFT') {
+            <span class="req-badge-wrapper">
+              <span
+                class="material-symbols-outlined drag-handle"
+                [matTooltip]="'checklist.cadastro.tooltips.comment' | translate"
+                matTooltipPosition="above"
+                (click)="openModalComments(item)"
+              >
+                comment
+              </span>
+              @if (getCommentCount(item.id_item!) > 0) {
+                <span class="req-badge">{{ getCommentCount(item.id_item!) }}</span>
+              }
+            </span>
+          }
+
+          <span
+            class="material-symbols-outlined drag-handle"
+            [class.disable-pointer-event]="checklistEdit() === undefined && !currentChecklistId()"
+            [matTooltip]="'checklist.cadastro.tooltips.subitems' | translate"
+            matTooltipPosition="above"
+            (click)="openModalSubItem(item)"
+          >
+            checklist
+          </span>
+
+          <span class="req-badge-wrapper">
+            <span
+              class="material-symbols-outlined drag-handle"
+              [class.disable-pointer-event]="checklistEdit() === undefined && !currentChecklistId()"
+              [matTooltip]="'checklist.cadastro.tooltips.requirements' | translate"
+              matTooltipPosition="above"
+              (click)="openModalRequirements(item)"
+            >
+              account_tree
+            </span>
+            @if (getRequirementCount(item.id_item!) > 0) {
+              <span class="req-badge">{{ getRequirementCount(item.id_item!) }}</span>
+            }
+          </span>
+
+          <span
+            class="material-symbols-outlined drag-handle"
+            [class.disable-pointer-event]="checklistEdit() === undefined && !currentChecklistId()"
+            [matTooltip]="'checklist.cadastro.tooltips.resources' | translate"
+            matTooltipPosition="above"
+            (click)="openModalResource(item)"
+          >
+          build
+        </span>
+
+          @if (!isVisibility) {
+            <span
+              class="material-symbols-outlined drag-handle"
+              [matTooltip]="'checklist.cadastro.tooltips.edit' | translate"
+              matTooltipPosition="above"
+              (click)="editItem(item)"
+            >
+              edit
+            </span>
+
+            <span
+              class="material-symbols-outlined drag-handle"
+              [matTooltip]="'checklist.cadastro.tooltips.delete' | translate"
+              matTooltipPosition="above"
+              (click)="deleteItem(item)"
+            >
+              delete
+            </span>
+          }
+        </div>
+      </div>
+    }
+
+  </div>
+  </div>
+
+  <br>
+
+  <div class="observacao-container">
+    <mat-form-field class="observacao-field">
+      <mat-label>{{ 'checklist.cadastro.observationsLabel' | translate }}</mat-label>
+      <textarea style="height: 18px" matInput formControlName="approvalObservation" placeholder=""
+                maxlength="150"></textarea>
+      <mat-hint>{{ 'checklistModals.resource.maxChars' | translate }}</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <mat-panel-title class="title-container">
+    <span class="custom-badge">{{ 'checklist.cadastro.approvalSectionTitle' | translate }}</span>
+    <span class="divider-line"></span>
+  </mat-panel-title>
+
+  @if (approve()) {
+    <app-history-approval [people]="approvalFlowPeople" [notApproved]="checklistEdit()?.status?.toString() !== 'APPROVED'"/>
+  }
+  @if (!approve()) {
+    <br>
+    <div class="form-row">
+      <mat-form-field class="select-field">
+        <mat-label>{{ 'checklist.cadastro.createdByLabel' | translate }}</mat-label>
+        <input matInput [value]="createdBy()" disabled="true"/>
+      </mat-form-field>
+      <mat-form-field class="select-field">
+        <mat-label>{{ 'checklist.cadastro.approvalFlowLabel' | translate }}</mat-label>
+        <mat-select
+          formControlName="approval"
+          (selectionChange)="onApprovalChange($event.value)">
+          @for (approval of approvals(); track approval) {
+            <mat-option [value]="approval.id">
+              {{ approval.title }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (isEditMode() !== 'view') {
+        <div class="align-approval">
+          <app-button
+            class="button-approval"
+            [text]="''"
+            [icon]="'check'"
+            [disabled]="isEditMode() === 'edit'
+                    ? (form.get('approval')?.value === originalApprovalId() || approvalRegistered())
+                    : (!form.get('approval')?.value || approvalRegistered())"
+            (clicked)="onApproveChecklist()">
+          </app-button>
+        </div>
+      }
+
+    </div>
+
+
+    <app-history-approval [people]="currentPersonFlows()" [notApproved]="checklistEdit()?.status?.toString() !== 'APPROVED'"/>
+
+  }
+  @if (!approve()) {
+    <h5 class="salvo-em">
+      <span class="label">{{ 'checklist.cadastro.savedAtLabel' | translate }}</span> {{ salvoEm || '' | date : "dd/MM/yyyy HH:mm" }}
+    </h5>
+
+    <footer class="footer-actions">
+      <!--      <app-button-->
+      <!--        [text]="'Cancelar'"-->
+      <!--        [variant]="'filter'"-->
+      <!--        (click)="openCancelModal()">-->
+      <!--      </app-button>-->
+
+      <app-button
+        [text]="'checklist.cadastro.buttons.back' | translate"
+        [variant]="'filter'"
+        (click)="navigateToListagem()">
+      </app-button>
+
+      @if (!isVisibility) {
+        <!--        <app-button-->
+          <!--          [disabled]="isVisibility"-->
+          <!--          [text]="'Salvar Rascunho'"-->
+          <!--          [variant]="'primary'"-->
+          <!--          [value]=ChecklistStatus.DRAFT-->
+          <!--          (clicked)="onSaveDraft($event)">-->
+          <!--        </app-button>-->
+
+        <app-button
+          [disabled]="isVisibility"
+          [text]="'checklist.cadastro.buttons.sendApproval' | translate"
+          [variant]="'primary'"
+          (clicked)="onSendForApproval()">
+        </app-button>
+      }
+    </footer>
+  }
+
+  @if (approve()) {
+    <div
+      class="flex flex-row w-3 ml-auto"
+      [class.justify-content-around]="canApprove()"
+      [class.justify-content-end]="!canApprove()"
+    >
+      <app-button
+        [text]="'checklist.cadastro.buttons.cancel' | translate"
+        [variant]="'cancel'"
+        (click)="cancel()"
+        [class]="canApprove() ? 'w-full px-4' : 'px-5'">
+      </app-button>
+
+      @if (canApprove()) {
+        <app-button
+          class="w-full px-2"
+          [value]=ChecklistStatus.REJECTED
+          [text]="'checklist.cadastro.buttons.reject' | translate"
+          [variant]="'outline'"
+          (clicked)="handleReject()"
+        >
+        </app-button>
+
+        <app-button
+          class="w-full"
+          [value]=ChecklistStatus.APPROVED
+          [text]="'checklist.cadastro.buttons.approve' | translate"
+          [variant]="'primary'"
+          [disabled]="hasAnyComments()"
+          [matTooltip]="hasAnyComments() ? ('checklist.cadastro.tooltips.hasCommentsBlocksApproval' | translate) : ''"
+          matTooltipPosition="above"
+          (clicked)="handleApproval()"
+        >
+        </app-button>
+      }
+    </div>
+  }
+
+</div>
+
+
+

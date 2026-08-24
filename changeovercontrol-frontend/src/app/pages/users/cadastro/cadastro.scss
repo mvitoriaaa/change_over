@@ -1,0 +1,240 @@
+.card-container {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #fff;
+  padding: 24px 0 24px 32px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgb(32 33 36 / 0.28);
+  margin-top: 20px;
+  height: calc(100vh - 165px);
+  box-sizing: border-box;
+}
+
+.scrollable-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  padding-right: 32px;
+}
+
+.custom-mat-form-field {
+  min-width: 220px;
+}
+
+.perfil-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.admin-notice {
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+}
+
+::ng-deep.user-form {
+  .mat-mdc-form-field-hint-wrapper {
+    padding: 0;
+  }
+}
+
+// ── Checkboxes com cor primária do sistema ────────────────────
+::ng-deep {
+  .mat-mdc-checkbox .mdc-checkbox__background {
+    border-color: rgba(0, 0, 0, 0.54) !important;
+  }
+
+  .mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__background,
+  .mat-mdc-checkbox .mdc-checkbox--selected ~ .mdc-checkbox__background {
+    background-color: #0077FF !important;
+    border-color: #0077FF !important;
+  }
+
+  .mat-mdc-checkbox .mdc-checkbox__ripple,
+  .mat-mdc-checkbox .mat-ripple-element {
+    background-color: #0077FF !important;
+  }
+
+  // Checkboxes desabilitados — override mais específico que a regra geral acima
+  .mat-mdc-checkbox .mdc-checkbox--disabled .mdc-checkbox__background {
+    border-color: rgba(0, 0, 0, 0.26) !important;
+    background-color: transparent !important;
+    opacity: 0.4;
+  }
+}
+
+// ── Tabela de controle de acesso ──────────────────────────────
+.access-table {
+  border-radius: 8px;
+}
+
+.access-group-header {
+  display: flex;
+  align-items: stretch;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  min-height: 48px;
+  background: #fff;
+}
+
+.group-access-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #EEF2FA;
+  color: #003E85;
+  font-weight: 600;
+  font-size: 13px;
+  border-left: 2px solid #C5CEDF;
+  border-bottom: 2px solid #C5CEDF;
+  border-radius: 8px 0 0 0;
+}
+
+.group-preferences {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #EEF2FA;
+  color: #003E85;
+  font-weight: 600;
+  font-size: 13px;
+  border-left: 2px solid #C5CEDF;
+  border-right: 2px solid #C5CEDF;
+  border-bottom: 2px solid #C5CEDF;
+}
+
+.access-header,
+.access-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e0e0e0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.access-header {
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 13px;
+  min-height: 36px;
+  position: sticky;
+  top: 48px;
+  z-index: 2;
+  background-color: #fff;
+
+  .module-col,
+  .role-col,
+  .notification-col {
+    font-size: 13px;
+  }
+}
+
+.access-row {
+  background-color: #fff;
+  min-height: 48px;
+  font-size: 14px;
+}
+
+.access-row-alt {
+  background-color: #F5F7FA;
+}
+
+.module-col {
+  flex: 2;
+  padding: 0 16px;
+}
+
+.role-col {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.notification-na {
+  color: #aab4c8;
+  font-size: 16px;
+  font-weight: 400;
+  user-select: none;
+}
+
+.notification-col {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0;
+  color: #1a1a1a;
+  font-weight: 600;
+  align-self: stretch;
+  border-left: 2px solid #C5CEDF;
+  border-right: 2px solid #C5CEDF;
+}
+
+.module-col + .role-col {
+  border-left: 2px solid #C5CEDF;
+  align-self: stretch;
+}
+
+// ── Descrição de papéis ───────────────────────────────────────
+.roles-description {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #F9FAFB;
+  padding: 10px 20px;
+}
+
+.role-entry {
+  .role-name {
+    font-weight: 600;
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+
+    li {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.6;
+    }
+  }
+}
+
+// ── Footer dentro do card ─────────────────────────────────────
+footer.footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 32px 0 0;
+  flex-shrink: 0;
+
+  app-button {
+    height: 48px;
+    width: 111px;
+    display: flex;
+
+    ::ng-deep {
+      .filter-button, .primary-button, button {
+        height: 100% !important;
+        width: 100% !important;
+      }
+    }
+  }
+}

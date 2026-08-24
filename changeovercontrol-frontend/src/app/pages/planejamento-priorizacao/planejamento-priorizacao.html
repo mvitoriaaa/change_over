@@ -1,0 +1,76 @@
+<app-page-header
+  [breadcrumbs]="breadcrumbs()"
+  [title]="'Work Orders'"
+  [searchPlaceholder]="'search.placeholder' | translate"
+  (searchChange)="onSearchChange($event)">
+  <app-button
+    [text]="'buttons.filters' | translate"
+    [icon]="'filter_alt'"
+    [variant]="'filter'"
+    [isEngaged]="hasActiveFilters()"
+    (clicked)="openFilterModal()">
+  </app-button>
+</app-page-header>
+
+<div class="tabs-and-table-wrapper">
+  <div class="tabs-header-row">
+    <div class="tabs-header">
+      <button class="tab-button w-full" [class.active]="activeTab() === 'atuais'" (click)="selectTab('atuais')">
+        {{ 'tabs.current' | translate }}
+      </button>
+      <button class="tab-button w-full" [class.active]="activeTab() === 'historico'" (click)="selectTab('historico')">
+        {{ 'tabs.history' | translate }}
+      </button>
+    </div>
+    <div class="mb-3 ml-auto">
+      <app-button
+        class="button-modal"
+        [text]="'buttons.registerWo' | translate"
+        [icon]="'add'"
+        (clicked)="openCadastroWorkOrderDialog()">
+      </app-button>
+    </div>
+  </div>
+
+  <div class="table-content h-full">
+    <app-table
+      [textNotFound]="notFoundtxt()"
+      [showPagination]="true"
+      [showMessage]="isLoading()"
+      [columns]="currentTableColumns()"
+      [data]="tableData()"
+      [length]="totalItemsFromServer()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      [pageIndex]="pageIndex()"
+      [activeSort]="activeSortForTable()"
+      (actionClick)="onTableAction($event)"
+      (pageChange)="onPageChange($event)"
+      (priorityChange)="onPriorityUpdated($event)"
+      (sortChange)="onSortChanged($event)">
+    </app-table>
+  </div>
+</div>
+
+@if (isPriorityModalVisible()) {
+  <app-modal-priority
+    [isVisible]="isPriorityModalVisible()"
+    [priority]="conflictingPriority()"
+    (close)="handlePriorityModalClose($event)"
+  ></app-modal-priority>
+}
+@if (isReorderConfirmModalVisible()) {
+  <app-modal-reorder-confirm
+    [isVisible]="isReorderConfirmModalVisible()"
+    [priority]="conflictingPriority()"
+    (confirm)="handleReorderConfirmModalClose($event)"
+  ></app-modal-reorder-confirm>
+}
+@if (isReplaceConfirmModalVisible()) {
+  <app-modal-replace-confirm
+    [isVisible]="isReplaceConfirmModalVisible()"
+    [priority]="conflictingPriority()"
+    (confirm)="handleReplaceConfirmModalClose($event)"
+  ></app-modal-replace-confirm>
+}
+

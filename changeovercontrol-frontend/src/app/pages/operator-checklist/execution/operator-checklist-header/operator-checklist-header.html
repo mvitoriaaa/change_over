@@ -1,0 +1,14 @@
+<app-breadcrumb id="execution-breadcrumb" [breadcrumbs]="breadcrumbs()"></app-breadcrumb>
+
+<app-title id="execution-title" [title]="'checklistExecution.title' | translate"></app-title>
+
+<div id="execution-search-wrapper" class="flex align-items-end gap-3 pb-3 flex-wrap">
+  <app-searchbar
+    id="execution-searchbar"
+    class="flex-1"
+    style="min-width: 250px; max-width: 30rem;"
+    [placeholder]="'checklistExecution.searchPlaceholder' | translate"
+    [(searchTerm)]="searchTerm"
+  />
+  <ng-content />
+</div>

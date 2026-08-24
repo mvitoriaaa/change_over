@@ -1,0 +1,66 @@
+
+  <mat-sidenav-container>
+    <mat-sidenav opened mode="side" [style.width]="sidenavWidth()">
+      <app-custom-sidenav
+        [collapsed]="collapsed()"
+        (toggleSidenav)="toggleMenu()"
+      />
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content" [style.margin-left]="sidenavWidth()">
+      <mat-toolbar class="mat-elevation-z3 toolbar">
+        <span class="toolbar-spacer"></span>
+        <div class="toolbar-actions">
+<!--          @if (!(isChecklistOperator && isTablet)) {-->
+          <app-notification-bell
+            (panelOpened)="onNotificationOpened()">
+          </app-notification-bell>
+<!--          }-->
+
+          <app-language-button />
+
+          <div class="profile-container">
+            <button
+              mat-button
+              class="profile-avatar-button"
+              (click)="onProfileClick()"
+              [class.profile-active]="isProfileDropdownOpen()"
+              [attr.aria-label]="('main.profileLabel' | translate) + ' ' + userName()">
+              <div class="profile-avatar">
+                {{ userInitials() }}
+              </div>
+            </button>
+            <app-profile-card
+              [isOpen]="isProfileDropdownOpen()"
+              [userInitials]="userInitials()"
+              [userName]="userName()"
+              (onCloseMenu)="closeProfileMenu()"
+            >
+            </app-profile-card>
+          </div>
+        </div>
+      </mat-toolbar>
+
+      <div class="main-content pl-4 pt-4  pr-4">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+  <button
+    mat-icon-button
+    class="global-toggle-button"
+    (click)="collapsed.set(!collapsed())"
+    [matTooltip]="collapsed() ? ('main.expandMenu' | translate) : ('main.collapseMenu' | translate)"
+    matTooltipPosition="right"
+    [style.left]="toggleButtonPosition()"
+  >
+    <mat-icon>
+      {{ collapsed() ? 'keyboard_arrow_right' : 'keyboard_arrow_left' }}
+    </mat-icon>
+  </button>
+
+  <app-profile-card
+    [userInitials]="userInitials()"
+    [userName]="userName()"></app-profile-card>
+  

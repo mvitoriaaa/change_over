@@ -1,0 +1,156 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  // Compensa a falta de pb-4 no .main-content (pai) — escopo só do manual
+  padding-bottom: 1.5rem; // = pt-4 (24px) do container pai
+  box-sizing: border-box;
+}
+
+// Rota pública (/manual): capa em tela cheia, sem margem e ocupando toda a viewport
+:host(.fullscreen) {
+  height: 100vh;
+  padding-bottom: 0;
+}
+
+
+:host(.fullscreen) .pc-image {
+  transform: translate(80px, 45px);
+}
+
+.cover-wrapper {
+  background: #0077FF;
+  padding: clamp(28px, 4.2%, 80px) clamp(40px, 4.5%, 86px) 24px;
+  box-sizing: border-box;
+  position: relative;
+  font-family: 'General-Sans', sans-serif;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco-curves {
+  position: absolute;
+  top: 55%;
+  left: 78%;
+  width: 45%;
+  height: 90%;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco-symbol {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: clamp(220px, 27%, 400px);
+  height: 50%;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cover-header {
+  position: relative;
+  z-index: 1;
+}
+
+.foxconn-logo {
+  height: clamp(34px, 3vw, 58px);
+  width: auto;
+  object-fit: contain;
+}
+
+.version {
+  color: #ffffff;
+  font-size: clamp(18px, 1.85vw, 36px);
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: -0.03em;
+  line-height: 108%;
+  text-align: right;
+}
+
+.cover-body {
+  position: relative;
+  z-index: 1;
+}
+
+.cover-text {
+  flex: 0 0 56%;
+  min-width: 0;
+}
+
+.system-name {
+  color: #ffffff;
+  font-size: clamp(24px, 2.85vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 108%;
+}
+
+.manual-title {
+  color: #ffffff;
+  font-size: clamp(50px, 5vw, 80px);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 6px 0 0;
+}
+
+.system-desc {
+  color: #FFFFFF;
+  font-size: 25px;
+  font-weight: 400;
+  margin: 8px 0 0;
+  line-height: 55px;
+}
+
+.pc-image {
+  // No fluxo flex (acompanha o layout como os textos), mas com altura em vh
+  // → o tamanho não muda ao abrir/fechar o menu, só reposiciona junto.
+  height: clamp(410px, 68vh, 800px);
+  width: auto;
+  max-width: none;
+  display: block;
+  margin-left: -100px;
+  margin-bottom: -120px;
+  position: relative;
+  z-index: 1;
+
+  -webkit-mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
+}
+
+.cover-footer {
+  position: relative;
+  z-index: 1;
+  padding-top: 30px;
+  margin-bottom: 10px; 
+}
+
+.copyright-text {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+// Hover dos badges de perfil — cor individual via --badge-hover (padrão do sistema)
+::ng-deep .role-badge:hover {
+  background: var(--badge-hover) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}

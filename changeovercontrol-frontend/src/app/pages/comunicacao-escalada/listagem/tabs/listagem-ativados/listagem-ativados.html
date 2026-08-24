@@ -1,0 +1,49 @@
+<app-table
+  [columns]="columns()"
+  [data]="tableData()"
+  [length]="totalElements()"
+  [pageSize]="pageSize()"
+  [pageIndex]="pageIndex()"
+  [pageSizeOptions]="[5, 10, 25, 50]"
+  [showPagination]="true"
+  [showMessage]="isLoading()"
+  [textNotFound]="textNotFound()"
+  (pageChange)="onPageChange($event)"
+>
+  <ng-template actionButtons columnKey="actions" let-row>
+    <button
+      mat-icon-button
+      [matTooltip]="'table.actions.signalAbsence' | translate"
+      matTooltipPosition="above"
+      (click)="openSignalAbsenceMoldaBar(row)"
+      [disabled]="!row['isUserRelated']"
+    >
+      <mat-icon fontSet="material-icons-outlined">flag</mat-icon>
+    </button>
+
+    <button
+      mat-icon-button
+      [matTooltip]="'table.actions.edit' | translate"
+      matTooltipPosition="above"
+      (click)="navigateToEdit(row)"
+    >
+      <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
+    </button>
+
+    <button
+      mat-icon-button
+      [matTooltip]="'table.actions.view' | translate"
+      matTooltipPosition="above"
+      (click)="navigateToView(row)"
+    >
+      <mat-icon fontSet="material-icons-outlined">visibility</mat-icon>
+    </button>
+
+    <mat-slide-toggle class="flex flex-column align-items-center justify-content-center"
+                      [checked]="row.enabled"
+                      (change)="onStatusToggle(row)"
+                      [matTooltip]="'table.actions.toggle_status' | translate"
+                      matTooltipPosition="above">
+    </mat-slide-toggle>
+  </ng-template>
+</app-table>

@@ -1,0 +1,52 @@
+<app-page-header
+  [breadcrumbs]="breadcrumbs()"
+  [title]="'checklistList.title' | translate"
+  [searchPlaceholder]="'search.templateName' | translate"
+  (searchChange)="onSearchChange($event)">
+</app-page-header>
+
+<div class="tabs-and-table-wrapper">
+  <div class="tabs-header flex justify-content-between align-items-end">
+    <div class="flex-row ">
+      <button
+        class="tab-button w-full"
+        [class.active]="activeTab() === 'ativados'"
+        (click)="selectTab('ativados')">
+        {{ 'checklist.listagem.enabled' | translate }}
+      </button>
+      <button
+        class="tab-button w-full"
+        [class.active]="activeTab() === 'desativados'"
+        (click)="selectTab('desativados')">
+        {{ 'checklist.listagem.disabled' | translate }}
+      </button>
+    </div>
+    <div class="mb-3">
+      <app-button class="button-modal"
+                  [text]="'checklist.listagem.newChecklist' | translate"
+                  [icon]="'add'"
+                  (click)="openDialog()">
+      </app-button>
+    </div>
+
+  </div>
+
+  <div class="table-content h-full">
+    <app-table
+      [textNotFound]="notFoundtxt()"
+      [showMessage]="isLoading()"
+      [columns]="tableColumns"
+      [data]="filteredData()"
+      [showPagination]="true"
+      [length]="totalItemsFromServer()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      [pageIndex]="pageIndex()"
+      (pageChange)="onPageChange($event)"
+      (checklistActionClick)="onChecklistActionClick($event)"
+      (sortChange)="onSortChange($event)"
+      (statusToggle)="onStatusToggle($event.row, $event.checked)">
+    </app-table>
+
+  </div>
+</div>

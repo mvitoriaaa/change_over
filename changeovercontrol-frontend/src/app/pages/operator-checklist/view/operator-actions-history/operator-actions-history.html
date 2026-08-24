@@ -1,0 +1,58 @@
+<div id="actions-history-modal" class="filter-modal">
+
+  <div id="actions-history-header" class="modal-header">
+    <app-title id="actions-history-title" [title]="'checklistView.actionsHistory.title' | translate"></app-title>
+    <mat-icon id="btn-actions-history-close" class="close-button" (click)="closeModal()">close</mat-icon>
+  </div>
+
+  <span id="actions-history-activity" class="activity-identifier">
+    {{ data.itemPosition }} → {{ data.itemDescription }}
+  </span>
+
+  <div id="actions-history-list" class="actions-list">
+    @for (entry of entries; track entry.id) {
+      <div [attr.id]="'action-entry-' + $index" class="action-entry">
+        <div class="action-entry-header" [class.occurrence-entry-header]="entry.isOccurrence">
+          <mat-icon class="action-icon material-symbols-outlined">{{ entry.icon }}</mat-icon>
+          <span [attr.id]="'action-label-' + $index" class="action-label">{{ entry.labelKey | translate }}{{ entry.isOccurrence ? ' ' + entry.occurrenceIndex : '' }}</span>
+        </div>
+
+        <div [attr.id]="'action-content-' + $index" class="action-content">
+          <span [attr.id]="'action-registration-' + $index">
+            <span class="text-bold">{{ 'checklistView.actionsHistory.registration' | translate }}</span> {{ entry.registration }}
+          </span>
+
+          @if (entry.valueLabelKey) {
+            <span [attr.id]="'action-value-' + $index">
+              <span class="text-bold">{{ 'checklistView.item.responseLabel' | translate }}:</span> {{ entry.valueLabelKey | translate }}
+            </span>
+          }
+
+          @if (entry.occurrenceText) {
+            <span [attr.id]="'action-occurrence-' + $index" class="action-occurrence-text">{{ entry.occurrenceText }}</span>
+          }
+
+          @if (entry.solutionText) {
+            <span [attr.id]="'action-solution-' + $index">
+              <span class="text-bold">{{ 'checklistView.item.solutionLabel' | translate }}</span> {{ entry.solutionText }}
+            </span>
+          }
+
+          <span [attr.id]="'action-date-' + $index" class="action-date">{{ entry.time | date: dateTimeFormat() }}</span>
+        </div>
+      </div>
+    } @empty {
+      <span id="actions-history-empty" class="actions-empty">{{ 'checklistView.actionsHistory.empty' | translate }}</span>
+    }
+  </div>
+
+  <mat-dialog-actions id="actions-history-actions" class="action-buttons">
+    <app-button
+      id="btn-actions-history-close-action"
+      [text]="'checklistExecution.occurrence.buttons.close' | translate"
+      [variant]="'outline'"
+      (clicked)="closeModal()"
+    ></app-button>
+  </mat-dialog-actions>
+
+</div>

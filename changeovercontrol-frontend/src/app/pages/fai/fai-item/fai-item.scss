@@ -1,0 +1,40 @@
+.group-items-row {
+  display: flex;
+  align-items: center;
+
+  div {
+    padding: 6px 0;
+    font-weight: 600;
+    font-size: 14px;
+  }
+}
+
+.p-item-actions {
+  width: 80px;
+}
+
+::ng-deep.p-item-actions {
+  .mat-icon {
+    margin-top: 3px;
+    font-size: 20px;
+  }
+}
+
+.p-item-actions button {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: none;
+  background: unset;
+  color: #000;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--co-primary-color);
+    color: var(--co-text-color-light);
+  }
+}
+
+.group-item-column {
+  width: 200px;
+}

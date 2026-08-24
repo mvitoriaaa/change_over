@@ -1,0 +1,143 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"/>
+<app-title [title]="'users.listagem.title' | translate"/>
+
+<div
+  class="flex align-items-center gap-3 flex-wrap"
+>
+  <app-searchbar
+    class="flex-1"
+    style="min-width: 200px; height: 78px; max-width: 22rem;"
+    [placeholder]="'users.searchPlaceholder' | translate"
+    (searchChange)="onSearchChange($event)"
+  />
+
+  <!-- Filtro Perfil -->
+  <div style="width: 244px;">
+    <app-generic-dropdown
+      [items]="roles()"
+      bindLabel="displayName"
+      bindValue="roleId"
+      [limitItems]="false"
+      [placeholder]="'users.listagem.rolePlaceholder' | translate"
+      [showSearch]="true"
+      [multiple]="true"
+      [showActionButtons]="true"
+      [showFilterIcon]="true"
+      [appearance]="'outline'"
+      [formControl]="roleControl"
+    />
+  </div>
+
+  <!-- Filtro Departamento -->
+  <div style="width: 244px;">
+    <app-generic-dropdown
+      [items]="departments()"
+      [limitItems]="false"
+      bindLabel="description"
+      bindValue="id"
+      [placeholder]="'users.listagem.departmentPlaceholder' | translate"
+      [showSearch]="true"
+      [multiple]="true"
+      [showActionButtons]="true"
+      [showFilterIcon]="true"
+      [appearance]="'outline'"
+      [formControl]="departmentControl"
+    />
+  </div>
+
+  <div class="info-icon-wrapper" (click)="openPapeisInfo()" [matTooltip]="'users.listagem.rolesInfoTooltip' | translate" matTooltipPosition="above">
+    <span
+     class="material-symbols-outlined info-icon"
+    >info</span>
+  </div>
+
+  <div class="ml-auto button-modal-wrapper">
+    <app-button
+      class="button-modal"
+      [text]="'users.listagem.newUser' | translate"
+      icon="add"
+      variant="primary"
+      (clicked)="navigateToCadastro()"
+    />
+  </div>
+</div>
+
+<app-table
+  [columns]="columns()"
+  [data]="tableData()"
+  [length]="totalElements()"
+  [pageSize]="pageSize()"
+  [pageIndex]="pageIndex()"
+  [pageSizeOptions]="[5, 10, 25, 50]"
+  [showPagination]="true"
+  [showMessage]="isLoading()"
+  [textNotFound]="textNotFoundMessage()"
+  (pageChange)="onPageChange($event)"
+>
+  <ng-template customCell columnKey="profileLabel" let-row>
+    @if (row['profileNames'].length === 0) {
+      <span>—</span>
+    } @else {
+      <span>{{ row['profileNames'].slice(0, 2).join(', ') }}</span>
+      @if (row['profileNames'].length > 2) {
+        <sup class="profile-overflow">+{{ row['profileNames'].length - 2 }}</sup>
+      }
+    }
+  </ng-template>
+
+  <ng-template customCell columnKey="departmentLabel" let-row>
+    @if (row['departmentNames'].length === 0) {
+      <span>—</span>
+    } @else {
+      <span>{{ row['departmentNames'].join(', ') }}</span>
+    }
+  </ng-template>
+
+  <ng-template customCell columnKey="phoneLabel" let-row>
+    <span>{{ row['formattedPhone'] }}</span>
+  </ng-template>
+
+  <ng-template actionButtons columnKey="actions" let-row>
+    <span
+      [matTooltip]="row['hasPassword'] ? ('users.listagem.tooltips.passwordRegistered' | translate) : ('users.listagem.tooltips.resendAccess' | translate)"
+      matTooltipPosition="above"
+      style="display: inline-flex;"
+      class="cursor-pointer custom-user-button"
+    >
+      <button
+        mat-icon-button
+        [disabled]="row['hasPassword'] || row['status'] !== 'ACTIVE'"
+        (click)="resendRegistrationEmail(row)"
+      >
+        <mat-icon fontSet="material-icons-outlined">forward_to_inbox</mat-icon>
+      </button>
+    </span>
+
+    @if (row['status'] === 'ACTIVE') {
+      <span class="custom-user-button">
+        <button
+          mat-icon-button
+          [matTooltip]="'users.listagem.tooltips.edit' | translate"
+          matTooltipPosition="above"
+          (click)="navigateToEdit(row)"
+        >
+          <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
+        </button>
+      </span>
+    }
+
+<!--    <button-->
+<!--      mat-icon-button-->
+<!--      matTooltip="Visualizar"-->
+<!--      matTooltipPosition="above"-->
+<!--      (click)="navigateToView(row)"-->
+<!--    >-->
+<!--      <mat-icon fontSet="material-icons-outlined">visibility</mat-icon>-->
+<!--    </button>-->
+
+    <mat-slide-toggle
+      [checked]="row['status'] === 'ACTIVE'"
+      (change)="confirmToggleStatus($event, row)"
+    />
+  </ng-template>
+</app-table>

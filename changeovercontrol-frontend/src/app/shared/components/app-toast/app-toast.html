@@ -1,0 +1,7 @@
+<div class="custom-snackbar" [ngClass]="'snackbar-' + toast().type">
+  <mat-icon class="snackbar-icon">{{ getIcon() }}</mat-icon>
+  <span class="message">{{ toast().message }}</span>
+  <button class="close-btn" (click)="dismiss.emit(toast().id)">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

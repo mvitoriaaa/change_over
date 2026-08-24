@@ -1,0 +1,154 @@
+:host {
+  display: inline-block;
+  width: 100%;
+}
+
+.generic-dropdown-field {
+  width: 100%;
+}
+
+::ng-deep.mat-mdc-select-panel {
+  padding: 0 !important;
+  padding-bottom: 8px !important;
+}
+
+::ng-deep .filter-icon-panel .mat-pseudo-checkbox-checked,
+::ng-deep .filter-icon-panel .mat-pseudo-checkbox-indeterminate {
+  background-color: #0077FF !important;
+}
+
+:host ::ng-deep {
+  // --- ESTADO DE ERRO (GERAL) ---
+  .mat-form-field-invalid,
+  .mat-form-field.ng-invalid.ng-touched,
+  .mat-form-field.ng-invalid.ng-dirty {
+
+    // 1. Cor do Label e Asterisco (sempre vermelho se inválido)
+    .mat-mdc-form-field-label mat-label,
+    .mat-mdc-floating-label mat-label,
+    .mat-mdc-form-field-required-marker {
+      color: #f44336 !important;
+    }
+
+    // 2. Cor da Seta e Valor
+    .mat-mdc-select-arrow,
+    .mat-mdc-select-value {
+      color: #f44336 !important;
+    }
+
+    // 3. A LINHA INFERIOR (ESTADO REPOUSO)
+    // No estado preenchido (fill), a linha fica no container mdc-line-ripple
+    .mdc-line-ripple::before {
+      border-bottom-color: #f44336 !important;
+      border-bottom-width: 1px !important; // Linha fina por padrão
+    }
+
+    // 4. A LINHA INFERIOR (QUANDO FOCADO)
+    &.mat-focused {
+      .mdc-line-ripple::after {
+        border-bottom-color: #f44336 !important;
+        border-bottom-width: 2px !important; // Linha grossa no foco
+        transform: scaleX(1) !important;
+        opacity: 1 !important;
+      }
+
+      // Garante que o label continue vermelho no foco
+      .mat-mdc-floating-label mat-label {
+        color: #f44336 !important;
+      }
+    }
+
+    // Se NÃO estiver focado, garantimos que a linha grossa suma
+    &:not(.mat-focused) {
+      .mdc-line-ripple::after {
+        transform: scaleX(0) !important;
+        opacity: 0 !important;
+      }
+    }
+  }
+}
+
+// Hidden options: keep in DOM for MatSelect trigger label, invisible in the panel
+::ng-deep .hidden-option {
+  display: none !important;
+}
+
+// Estilos de busca e botões mantidos
+.panel-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.search-container {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: white;
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+  font-size: 14px;
+  font-family: 'General-Sans', sans-serif;
+
+  &::placeholder {
+    font-family: 'General-Sans', sans-serif;
+    font-size: 14px;
+  }
+
+  &:focus { border-color: #0077FF; }
+}
+
+::ng-deep mat-select.has-selected-items .mat-mdc-select-value {
+  color: #0077FF;
+}
+
+.material-symbols-outlined.filter-icon {
+  color: #343330;
+  font-size: 20px;
+  margin-top: 3px;
+  font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+
+  &.has-selected-items {
+    color: #0077FF;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+.clear-button-suffix {
+  .mat-icon {
+    font-size: 18px;
+    padding-top: 3px;
+  }
+
+  color: #999;
+  &:hover { color: #f44336; }
+}
+
+.action-buttons-wrapper {
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  background: white;
+  border-top: 1px solid #eee;
+  padding: 8px 12px;
+  /* stretch beyond the scrollbar so buttons fill the full panel width */
+  margin-left: -8px;
+  margin-right: -8px;
+}
+
+::ng-deep .action-buttons-panel {
+  padding-bottom: 0 !important;
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  max-height: 480px !important;
+}

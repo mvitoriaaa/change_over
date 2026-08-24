@@ -1,0 +1,14 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"/>
+<app-title [title]="title()"/>
+<div class="flex align-items-end gap-3 pb-3 flex-wrap">
+  @if (showSearch()) {
+    <app-searchbar
+      class="flex-1"
+      style="min-width: 250px; max-width: 30rem;"
+      [placeholder]="searchPlaceholder()"
+      [disabled]="searchDisabled()"
+      (searchChange)="onSearchChange($event)">
+    </app-searchbar>
+  }
+  <ng-content/>
+</div>

@@ -1,0 +1,29 @@
+<app-table
+  id="next-tab-table"
+  [textNotFound]="notFoundTxt()"
+  [showPagination]="true"
+  [showMessage]="isLoading()"
+  [columns]="tableColumns()"
+  [data]="tableData()"
+  [length]="totalItemsFromServer()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[5, 10, 25, 50]"
+  [pageIndex]="pageIndex()"
+  [activeSort]="activeSortForTable()"
+  (pageChange)="onPageChange($event)"
+  (sortChange)="onSortChanged($event)">
+
+  <ng-template actionButtons columnKey="actions" let-row>
+
+    <button
+      [attr.id]="'btn-start-changeover-' + row.id"
+      [disabled]="busySmtLines().includes(row.workOrderSmtLine)"
+      class="action-button start-button"
+      [title]="busySmtLines().includes(row.workOrderSmtLine) ? 'Linha SMT ocupada - Change Over em execução' : 'Iniciar Operação'"
+      (click)="handleStartAction(row)">
+      <mat-icon>play_arrow</mat-icon>
+    </button>
+  </ng-template>
+
+
+</app-table>

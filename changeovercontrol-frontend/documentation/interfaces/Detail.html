@@ -1,0 +1,547 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>change-over-control documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">change-over-control documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Detail</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/components/app-view-details/app-view-details.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#label" 
+>
+                                            label
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#value" 
+>
+                                            value
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="label"></a>
+                                        <span class="name "><b>label</b>
+                                            <a href="#label">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>label:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="value"></a>
+                                        <span class="name "><b>value</b>
+                                            <a href="#value">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>value:     <code>string | number | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | number | null</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {ChangeDetectionStrategy, Component, computed, inject, signal} from &#x27;@angular/core&#x27;;
+import {
+  MAT_DIALOG_DATA, MatDialogClose,
+  MatDialogContent,
+  MatDialogRef,
+  MatDialogTitle,
+} from &#x27;@angular/material/dialog&#x27;;
+import {DatePipe} from &#x27;@angular/common&#x27;;
+import {MatDivider} from &#x27;@angular/material/divider&#x27;;
+import {MatIcon} from &#x27;@angular/material/icon&#x27;;
+
+interface HistoryItem {
+  revisionType: string;
+  revisionDate: string;
+  user: string;
+  changedFields?: Record&lt;string, any&gt;;
+}
+
+interface HistoryItemDisplay {
+  description: string;
+  date: string;
+  time: string;
+  user: string;
+}
+
+enum RevisionType {
+  ADD &#x3D; &#x27;ADD&#x27;,
+  MOD &#x3D; &#x27;MOD&#x27;
+}
+
+
+export interface DialogData {
+  title: string;
+  items: any;
+  history: any[];
+  loading: boolean;
+}
+
+interface Detail {
+  label: string;
+  value: string | number | null;
+}
+
+@Component({
+  selector: &#x27;app-app-view-details&#x27;,
+  imports: [
+    MatDialogTitle,
+    MatDialogContent,
+    MatDivider,
+    MatIcon,
+    MatDialogClose,
+
+
+  ],
+  templateUrl: &#x27;./app-view-details.html&#x27;,
+  styleUrl: &#x27;./app-view-details.scss&#x27;,
+  providers: [DatePipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AppViewDetails {
+
+  readonly data &#x3D; inject&lt;DialogData&gt;(MAT_DIALOG_DATA);
+  private datePipe &#x3D; inject(DatePipe);
+  protected localItems &#x3D; signal&lt;any[]&gt;([]);
+  private readonly ignoredFields &#x3D; [&#x27;id&#x27;, &#x27;_id&#x27;, &#x27;dataFinalizacao&#x27;];
+
+
+  private readonly labelTranslations: { [key: string]: string } &#x3D; {
+    &#x27;workOrder&#x27;: &#x27;WO&#x27;,
+    &#x27;woSap&#x27;: &#x27;W.O SAP&#x27;,
+    &#x27;partNumber&#x27;: &#x27;Part Number&#x27;,
+    &#x27;linhaSmt&#x27;: &#x27;Linha SMT&#x27;,
+    &#x27;quantity&#x27;: &#x27;Quantidade&#x27;,
+    &#x27;groups&#x27;: &#x27;Grupo&#x27;,
+    &#x27;status&#x27;: &#x27;Status&#x27;,
+    &#x27;dataConclusao&#x27;: &#x27;Data de Conclusão&#x27;,
+    &#x27;priority&#x27;: &#x27;Prioridade&#x27;,
+  };
+
+  private readonly valueTranslations: { [key: string]: string } &#x3D; {
+    &#x27;IN_PROGRESS&#x27;: &#x27;Em Andamento&#x27;,
+    &#x27;COMPLETED&#x27;: &#x27;Concluído&#x27;,
+    &#x27;REJECTED&#x27;: &#x27;Rejeitado&#x27;,
+    &#x27;CANCELLED&#x27;: &#x27;Cancelado&#x27;,
+  };
+
+  constructor() {
+    console.log(&quot;os dados: &quot;, this.data);
+    if (this.data.items) {
+      this.addItemToList(this.data.items);
+    }
+  }
+
+  addItemToList(item: any): void {
+    this.localItems.update(currentItems &#x3D;&gt; [...currentItems, item]);
+  }
+
+  protected getItemDetailsFromList(): Detail[] {
+
+    const items &#x3D; this.localItems();
+    if (!items.length) return [];
+
+    const details: Detail[] &#x3D; [];
+
+    items.forEach(item &#x3D;&gt; {
+      Object.keys(item).forEach(key &#x3D;&gt; {
+        const value &#x3D; item[key];
+
+        if (this.ignoredFields.includes(key) || value &#x3D;&#x3D; null || value &#x3D;&#x3D;&#x3D; &#x27;&#x27;) return;
+
+        const detail: Detail &#x3D; {
+          label: this.translateLabel(key),
+          value: this.formatValue(key, value),
+        };
+        details.push(detail);
+      });
+    });
+
+    return details;
+  }
+
+  private readonly dateFields &#x3D; [&#x27;dataAbertura&#x27;, &#x27;dataConclusao&#x27;, &#x27;createdAt&#x27;, &#x27;updatedAt&#x27;];
+
+  getLeftItems &#x3D; computed&lt;Detail[]&gt;(() &#x3D;&gt; {
+    const allDetails &#x3D; this.getItemDetailsFromList();
+    const midPoint &#x3D; Math.ceil(allDetails.length / 2);
+    return allDetails.slice(0, midPoint);
+  });
+  getRightItems &#x3D; computed&lt;Detail[]&gt;(() &#x3D;&gt; {
+    const allDetails &#x3D; this.getItemDetailsFromList();
+    const midPoint &#x3D; Math.ceil(allDetails.length / 2);
+    return allDetails.slice(midPoint);
+  });
+
+  private translateLabel(key: string): string {
+    return this.labelTranslations[key] || this.formatKeyToLabel(key);
+  }
+
+  private formatKeyToLabel(key: string): string {
+    return key
+      .replace(/([A-Z])/g, &#x27; $1&#x27;)
+      .replace(/^./, str &#x3D;&gt; str.toUpperCase())
+      .trim();
+  }
+
+  private formatValue(key: string, value: any): string | number {
+    if (this.dateFields.includes(key) &amp;&amp; value) {
+
+      return this.datePipe.transform(value, &#x27;dd/MM/yyyy&#x27;) || value;
+
+    }
+    if (typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; this.valueTranslations[value]) {
+      return this.valueTranslations[value];
+    }
+    if (typeof value &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+      return value;
+    }
+    return value?.toString() || &#x27;-&#x27;;
+  }
+
+  formatDate(date: any): string | null {
+    return this.datePipe.transform(date, &#x27;dd/MM/yyyy&#x27;);
+  }
+
+  formatTime(date: any): string | null {
+    return this.datePipe.transform(date, &#x27;HH:mm&#x27;);
+  }
+
+
+  protected processHistoryItem(item: HistoryItem): HistoryItemDisplay {
+    return {
+      description: this.getRevisionDescription(item),
+      date: this.formatDate(item.revisionDate) || &#x27;&#x27;,
+      time: this.formatTime(item.revisionDate) || &#x27;&#x27;,
+      user: item.user
+    };
+  }
+
+  private readonly revisionDescriptions: Record&lt;string, (value: any) &#x3D;&gt; string&gt; &#x3D; {
+    &#x27;priority&#x27;: (value: any) &#x3D;&gt; {
+      return &#x60;Prioridade ${value?.message}&#x60;;
+    },
+    &#x27;status&#x27;: (value: any) &#x3D;&gt; {
+      return &#x60;Wo Cancelada&#x60;;
+    },
+    &#x27;feederList&#x27;: () &#x3D;&gt; &#x27;FeederList alterado&#x27;,
+    &#x27;quantity&#x27;: () &#x3D;&gt; &#x27;Quantidade alterada&#x27;,
+    &#x27;workOrder&#x27;: () &#x3D;&gt; &#x27;Work Order alterada&#x27;,
+    &#x27;partNumber&#x27;: () &#x3D;&gt; &#x27;Part Number alterado&#x27;
+  };
+
+  private getRevisionDescription(item: HistoryItem): string {
+    if (item.revisionType &#x3D;&#x3D;&#x3D; RevisionType.ADD) {
+      return &#x27;WO Criada&#x27;;
+    }
+    if (!item.changedFields) {
+      return &#x27;Alteração realizada&#x27;;
+    }
+    if (item.changedFields.hasOwnProperty(&#x27;status&#x27;)) {
+      return &#x27;WO Cancelada&#x27;;
+    }
+    const descriptions &#x3D; Object.entries(item.changedFields).map(([field, value]) &#x3D;&gt; {
+      console.log(&quot;field: &quot;, field)
+      const descriptionFunction &#x3D; this.revisionDescriptions[field];
+      console.log(&quot;descriptionFunction: &quot;, descriptionFunction)
+      return descriptionFunction ? descriptionFunction(value) : &#x27;&#x27;;
+    });
+    return descriptions.join(&#x27;,&#x27;);
+  }
+  protected readonly close &#x3D; close;
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Detail.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

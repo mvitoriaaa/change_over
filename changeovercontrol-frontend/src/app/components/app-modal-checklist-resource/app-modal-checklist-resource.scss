@@ -1,0 +1,232 @@
+@use '@angular/material' as mat;
+
+
+.hint-style{
+  color: #757575;
+  font-size: 12px;
+}
+
+::ng-deep .hide-tabs-header .mat-mdc-tab-header {
+  display: none;
+}
+
+.content-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.info-container {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+}
+
+.info-container .column {
+}
+
+p {
+  margin: 4px 0;
+}
+
+p strong {
+  font-weight: bold;
+  color: #333;
+}
+
+p .content {
+  font-weight: normal;
+  color: #000;
+}
+
+
+
+.custom-button {
+  width: 140px;
+  height: 48px;
+  font-size: 16px;
+}
+
+
+::ng-deep .mat-mdc-dialog-inner-container {
+  height: 590px;
+  width: 720px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.right-align {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-field {
+  flex: 8;
+  width: 260px;
+  height: 78px;
+}
+
+.select-field {
+  flex: 8;
+  width: 260px;
+  height: 78px;
+}
+
+.button-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 10;
+  margin-left: 10px;
+  ::ng-deep button {
+    height: 48px !important;
+    width: 48px !important;
+  }
+}
+
+.list-container {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 8px;
+  width: 100%;
+
+  &::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #002B5C;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #002B5C;
+  }
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+
+  .index {
+    width: 40px;
+    text-align: center;
+    color: #0064D6;
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  .text {
+    flex: 1;
+    padding: 0 8px;
+    color: #000000;
+    font-weight: 500;
+  }
+
+  .quantity {
+    flex: 1;
+    padding: 0 8px;
+    color: #000000;
+    font-weight: 500;
+  }
+
+  .actions button {
+    color: #000000; /* Altere para a cor desejada */
+    border: none;
+  }
+
+  .actions button:hover {
+    color: #000000; /* Cor ao passar o mouse */
+  }
+}
+
+.list-container.view-only {
+  max-height: 420px;
+}
+
+.list-container.view-only .list-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  .text {
+    text-align: center;
+  }
+
+  .quantity {
+    text-align: center;
+  }
+}
+
+.not-found {
+  color: #757575;
+  font-size: 16px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.title {
+  margin-top: 40px;
+  color: #0064D6;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  flex: 1;
+}
+.dialog-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.close-btn {
+  position: absolute;
+  right:8px;
+  top: 8px;
+  color: #757575;
+}
+
+
+.custom-tab-group {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.header,
+.comment-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.header {
+  background: #ffffff;
+  font-weight: 450;
+  color: #003E85;
+  border-bottom: 1px solid #003E85;
+  text-align: center;
+}
+
+.header .cell {
+  color: #003E85;
+}
+
+

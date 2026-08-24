@@ -1,0 +1,96 @@
+@use '@angular/material' as mat;
+
+::ng-deep .mat-mdc-dialog-inner-container {
+  height: 560px;
+  width: 500px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.title {
+  color: #0064D6;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  flex: 1;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 24px 24px 0;
+}
+
+.close-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  color: #757575;
+
+  &.cdk-focused, &.cdk-program-focused {
+    ::ng-deep .mat-mdc-button-persistent-ripple {
+      display: none !important;
+    }
+  }
+}
+
+.content-container {
+  display: flex;
+  flex-direction: column;
+  padding: 25px 45px !important;
+  max-height: unset !important;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 24px 60px !important;
+
+  ::ng-deep button {
+    height: 48px;
+    width: 180px;
+  }
+}
+
+::ng-deep .descricao-field {
+  height: 90px;
+
+  .mat-mdc-text-field-wrapper {
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .mat-mdc-form-field-flex {
+    height: 100%;
+  }
+
+  .mat-mdc-form-field-infix {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  textarea {
+    resize: none !important;
+    overflow-y: auto !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    box-sizing: border-box;
+  }
+}
+
+.button-cancel{
+  ::ng-deep .outline-button[_ngcontent-ng-c1691498808]{
+    color: #000000 !important;
+    border: 1px solid #c6c7c8 !important;
+  }
+}
+
+

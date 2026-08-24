@@ -1,0 +1,49 @@
+<div class="dialog-header">
+  <h2 class="title">
+    {{ (isEdit ? 'modals.recurso.titleEdit' : 'modals.recurso.titleCreate') | translate }}
+  </h2>
+  <button mat-icon-button class="close-btn" (click)="cancel()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content class="content-container">
+  <mat-form-field class="full-width" appearance="fill">
+    <mat-label>{{ 'modals.recurso.descriptionLabel' | translate }}</mat-label>
+    <input
+      matInput
+      cdkFocusInitial
+      [ngModel]="descricao()"
+      (ngModelChange)="descricao.set($event)"
+      maxlength="50"
+      autocomplete="off"
+    />
+    <mat-hint class="hint-style" align="start">{{ 'modals.recurso.maxChars' | translate }}</mat-hint>
+  </mat-form-field>
+
+  <app-generic-dropdown
+    class="full-width"
+    [items]="categoryOptions()"
+    [formControl]="categoryControl"
+    bindLabel="label"
+    bindValue="value"
+    [label]="'modals.recurso.categoryLabel' | translate"
+    [showSearch]="false"
+    [required]="true"
+  />
+</mat-dialog-content>
+
+<mat-dialog-actions class="action-buttons">
+  <app-button
+    class="button-cancel"
+    [text]="'buttons.cancel' | translate"
+    [variant]="'outline'"
+    (clicked)="cancel()"
+  ></app-button>
+  <app-button
+    [text]="'buttons.save' | translate"
+    [variant]="'primary'"
+    [disabled]="!canSave()"
+    (clicked)="save()"
+  ></app-button>
+</mat-dialog-actions>

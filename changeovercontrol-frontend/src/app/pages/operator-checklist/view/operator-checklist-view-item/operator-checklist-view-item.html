@@ -1,0 +1,167 @@
+<mat-expansion-panel
+  [attr.id]="'view-item-panel-' + result().checklistItem.position"
+  [expanded]="true"
+  class="{{status()}}">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <div class="px-3 flex align-items-center justify-content-between w-full h-full">
+        <div class="col-6 flex align-items-center">
+          @if (status() !== 'todo') {
+            <div [attr.id]="'view-item-icon-box-' + result().checklistItem.position" class="icon-box mr-2">
+              <mat-icon fontSet="material-symbols-outlined">{{ status() | taskIcon }}</mat-icon>
+            </div>
+          }
+          <span [attr.id]="'view-item-post-name-' + result().checklistItem.position" class="text-bold">{{ result().checklistItem.post.name }}</span>
+        </div>
+        <div class="col-6">
+          <span [attr.id]="'view-item-department-header-' + result().checklistItem.position"><span class="text-bold">{{ 'checklistExecution.item.departmentHeader' | translate }}</span> {{ ('departments.' + result().checklistItem.department.name) | translate }}</span>
+        </div>
+      </div>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <div
+    class="pt-3 pb-2 flex"
+    [class.flex-column]="isTablet && isPortrait"
+  >
+    <div>
+      <div
+        class="flex gap-3 xl:gap-4"
+        [class.tablet-portrait-layout]="isTablet && isPortrait"
+      >
+        <div [attr.id]="'view-item-responsible-' + result().checklistItem.position" class="content-header-view-item min-item-height">
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.responsibleId' | translate }}</span><br>
+          <span class="text-bold">{{ lastOperator() }}</span>
+        </div>
+
+        <div [attr.id]="'view-item-start-date-' + result().checklistItem.position" class="content-header-view-item min-item-height border-item pr-3 xl:pr-4">
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.startDate' | translate }}</span><br>
+          <span class="text-bold">{{ (result().startTime | date: "dd/MM/yyyy") ?? "--/--/----" }}</span>
+        </div>
+
+        <div [attr.id]="'view-item-elapsed-time-' + result().checklistItem.position" class="content-header-view-item min-item-height border-item pr-3 xl:pr-4">
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.elapsedTime' | translate }}</span><br>
+
+
+          <div class="bar-line-height">
+            <span class="text-xs opacity-70">{{ progress().totalTime | timeToHour: true }} ({{ progress().viewProgress }}%)</span> <br>
+            <app-custom-progress-bar
+              [attr.id]="'view-item-progress-bar-' + result().checklistItem.position"
+              [width]="82"
+              [value]="progress().viewProgress"
+              [valueColor]="progressBarColor()"
+              class="mt-1"
+            /> <br>
+            <div class="bar-size flex justify-content-between">
+              <span [attr.id]="'view-item-start-time-' + result().checklistItem.position" class="text-xs opacity-70">{{ (result().startTime | date: "HH:mm") ?? "00:00" }}</span>
+              <span [attr.id]="'view-item-end-time-' + result().checklistItem.position" class="text-xs opacity-70">{{ (result().endTime | date: "HH:mm") ?? "--:--" }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div [attr.id]="'view-item-estimated-time-' + result().checklistItem.position" class="content-header-view-item min-item-height border-item pr-3 xl:pr-4">
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.estimatedTime' | translate }}</span><br>
+          <span class="text-bold">{{ result().checklistItem.activityTime | timeToHour: true }}</span>
+        </div>
+
+        <div
+          [attr.id]="'view-item-auto-escalation-' + result().checklistItem.position"
+          class="content-header-view-item min-item-height pr-3 xl:pr-4"
+          [class.border-item]="result().checklistItem.requirements.length > 0"
+        >
+          <span class="text-xs opacity-70">{{ 'checklistExecution.item.autoEscalation' | translate }}</span><br>
+          <span class="text-bold">{{ result().autoEscalation ? ('checklistExecution.item.yes' | translate) : ('checklistExecution.item.no' | translate) }}</span>
+        </div>
+
+        @if (isTablet && isPortrait && result().checklistItem.requirements.length > 0) {
+          <div  class="requirements-mobile" [attr.id]="'view-item-requirements-' + result().checklistItem.position" >
+            <div class="content-header-view-item min-item-height">
+              <span class="text-xs opacity-70">{{ result().checklistItem.requirements.length > 1 ? ('checklistExecution.item.requirements' | translate) : ('checklistExecution.item.requirement' | translate) }}</span><br>
+              @for (requirement of result().checklistItem.requirements; track requirement.id) {
+                <div
+                  class="flex flex-wrap"
+                  [attr.id]="'view-requirement-' + result().checklistItem.position + '-' + $index"
+                  [class.requirement-not-ok]="!requirementsOkById().get(requirement.id)"
+                  [class.requirement-ok]="requirementsOkById().get(requirement.id)"
+                >
+                  @if (requirementsOkById().get(requirement.id)) {
+                    <div style="width: 20px;">
+                      <span class="text-bold requirement-ok">✓</span>
+                    </div>
+                  } @else {
+                    <div style="width: 18px; margin-left: 2px;">
+                      <span class="text-bold requirement-not-ok">!</span>
+                    </div>
+                  }
+                  <span>{{ requirement.post }} | {{ requirement.position }}</span>
+                  → {{ requirement.description }}
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="mt-4 text-wrap">
+        <span [attr.id]="'view-item-position-' + result().checklistItem.position" class="text-bold item-number">{{ result().checklistItem.position }}</span>
+        <span class="mx-2 item-number">→</span>
+        <!-- Achei voce -->
+        <span [attr.id]="'view-item-description-' + result().checklistItem.position" class="text-wrap item-description">{{ result().checklistItem.description }}</span>
+      </div>
+
+      <div [attr.id]="'view-item-response-row-' + result().checklistItem.position" class="mt-4 flex align-items-center gap-6">
+        <div [attr.id]="'view-item-response-' + result().checklistItem.position">
+          <span class="text-bold">{{ 'checklistView.item.responseLabel' | translate }}</span><br>
+          <span class="text-bold response-value {{status()}}">{{ responseLabelKey() | translate }}</span>
+        </div>
+
+
+<!--        aqui deve ter um contato de ocorrencia -->
+        <div class="history-button-container">
+          <app-button
+            [attr.id]="'btn-view-actions-history-' + result().checklistItem.position"
+            class="buttons"
+            [text]="'checklistView.actionsHistory.button' | translate"
+            [icon]="'history'"
+            [variant]="'outline'"
+            (clicked)="openActionsHistory()">
+          </app-button>
+
+          @if (occurrences().length > 0) {
+            <span class="occurrence-badge">
+              {{ occurrences().length }}
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+
+    @if (!(isTablet && isPortrait) &&  result().checklistItem.requirements.length > 0) {
+      <div [attr.id]="'view-item-requirements-' + result().checklistItem.position" class="flex-1 pl-3 xl:pl-4" style="min-width: 200px">
+        <div class="content-header-view-item min-item-height">
+          <span class="text-xs opacity-70">{{ result().checklistItem.requirements.length > 1 ? ('checklistExecution.item.requirements' | translate) : ('checklistExecution.item.requirement' | translate) }}</span><br>
+          @for (requirement of result().checklistItem.requirements; track requirement.id) {
+            <div
+              class="flex flex-wrap"
+              [attr.id]="'view-requirement-' + result().checklistItem.position + '-' + $index"
+              [class.requirement-not-ok]="!requirementsOkById().get(requirement.id)"
+              [class.requirement-ok]="requirementsOkById().get(requirement.id)"
+            >
+              @if (requirementsOkById().get(requirement.id)) {
+                <div style="width: 20px;">
+                  <span class="text-bold requirement-ok">✓</span>
+                </div>
+              } @else {
+                <div style="width: 18px; margin-left: 2px;">
+                  <span class="text-bold requirement-not-ok">!</span>
+                </div>
+              }
+              <span>{{ requirement.post }} | {{ requirement.position }}</span>
+              → {{ requirement.description }}
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</mat-expansion-panel>

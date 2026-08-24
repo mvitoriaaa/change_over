@@ -1,0 +1,36 @@
+.option-label-weight {
+  font-weight: 500;
+}
+
+::ng-deep {
+  .item-response .mat-mdc-radio-button .mdc-radio {
+    padding: 0 !important;
+  }
+}
+
+.report-field {
+  width: 100%;
+}
+
+textarea {
+  resize: none;
+}
+
+::ng-deep .buttons {
+  width: 188px !important;
+  height: 48px !important;
+
+  ::ng-deep .outline-button[_ngcontent-ng-c1691498808]:disabled{
+    color: #616161 !important;
+    border: 1px solid #616161 !important;
+  }
+
+  ::ng-deep .outline-button[_ngcontent-ng-c1691498808]:disabled   .button-icon[_ngcontent-ng-c1691498808]{
+    color: #616161 !important;
+  }
+
+  custom-button {
+    width: 188px !important;
+    height: 48px !important;
+  }
+}

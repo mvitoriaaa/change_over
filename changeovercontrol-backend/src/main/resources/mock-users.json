@@ -1,0 +1,51 @@
+[
+  {
+    "register": "200920",
+    "name": "Nicolas Pimentel",
+    "email": "nicolas.pimentel@foxconn.com",
+    "password": "123456",
+    "roles": ["ROLE_USER", "ROLE_ADMIN"]
+  },
+  {
+    "register": "200950",
+    "name": "Deyveson Rodrigues",
+    "email": "deyveson.rodrigues@foxconn.com",
+    "password": "123456",
+    "roles": ["ROLE_USER", "ROLE_ADMIN"]
+  },
+  {
+    "register": "200963",
+    "name": "Rodrigo Mascarenhas",
+    "email": "rodrigo.mascarenhas@foxconn.com",
+    "password": "123456",
+    "roles": ["ROLE_USER", "ROLE_ADMIN"]
+  },
+  {
+    "register": "200948",
+    "name": "Mailson Felipe",
+    "email": "mailson.felipe@foxconn.com",
+    "password": "123456",
+    "roles": ["ROLE_USER", "ROLE_ADMIN"]
+  },
+  {
+    "register": "200919",
+    "name": "Jaire Silva",
+    "email": "jaire.silva@foxconn.com",
+    "password": "123456",
+    "roles": ["ROLE_USER", "ROLE_ADMIN"]
+  },
+  {
+    "register": "200918",
+    "name": "Danilo Pinto",
+    "email": "danilo.pinto@foxconn.com",
+    "password": "123456",
+    "roles": ["ROLE_USER", "ROLE_ADMIN"]
+  },
+  {
+    "register": "200917",
+    "name": "Carlos Mafra",
+    "email": "carlos.mafra@foxconn.com",
+    "password": "123456",
+    "roles": ["ROLE_USER", "ROLE_ADMIN"]
+  }
+]

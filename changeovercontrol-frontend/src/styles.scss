@@ -1,0 +1,741 @@
+@use '@angular/material' as mat;
+@use './typography' as *;
+@use './variables' as *;
+@import "primeicons/primeicons.css";
+@import "simple-keyboard/build/css/index.css";
+
+// Color variables
+$primary-color: #0077FF;
+$primary-dark: #003E85;
+$primary-dark-hover: #002B5C;
+$primary-light: #E5F1FF;
+$primary-medium: #8AC0FF;
+$border-color-light: #BEBEBE;
+$border-color-dark: #2E8FFF;
+$text-color-dark: #000000;
+$text-color-light: #FFFFFF;
+$action-button-disabled: #0000001F;
+$action-button-disabled-text: #00000042;
+$action-button-hover: #0066E6;
+$action-button-active: #0055CC;
+$clear-button-border: #E0E0E0;
+$clear-button-disabled: #A0A0A0;
+$clear-button-hover: #F5F5F5;
+$clear-button-active: #EEEEEE;
+$secondary-text-color: #343330;
+$secondary-icon-color: #0000008A;
+
+@font-face {
+  font-family: 'Material Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/font/material-icons/font/MaterialIcons-Regular.ttf') format('truetype');
+}
+
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+@font-face {
+  font-family: 'Material Icons Outlined';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/font/material-icons/font/MaterialIconsOutlined-Regular.otf') format('opentype');
+}
+
+.material-icons-outlined {
+  font-family: 'Material Icons Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url('/font/material-symbols/variablefont/MaterialSymbolsOutlined[FILL,GRAD,opsz,wght].woff2') format('woff2'),
+       url('/font/material-symbols/variablefont/MaterialSymbolsOutlined[FILL,GRAD,opsz,wght].ttf') format('truetype');
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@font-face {
+  font-family: 'General-Sans';
+  src: url('./assets/fonts/GeneralSans-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General-Sans';
+  src: url('./assets/fonts/GeneralSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General-Sans';
+  src: url('./assets/fonts/GeneralSans-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General-Sans';
+  src: url('./assets/fonts/GeneralSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General-Sans';
+  src: url('./assets/fonts/GeneralSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  font-family: 'General-Sans', sans-serif;
+}
+
+
+$my-primary: mat.m2-define-palette(mat.$m2-light-blue-palette, 500);
+$my-accent: mat.m2-define-palette(mat.$m2-indigo-palette, 900);
+$my-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+  ),
+  density: 0,
+));
+
+@include mat.core-theme($my-theme);
+@include mat.all-component-themes($my-theme);
+
+.mat-mdc-slide-toggle.mat-accent {
+  --mat-slide-toggle-selected-icon-color: #293b78;
+  --mat-slide-toggle-disabled-selected-icon-color: white;
+  --mat-slide-toggle-selected-focus-state-layer-color: #1a237e;
+  --mat-slide-toggle-selected-handle-color: #fff;
+  --mat-slide-toggle-selected-hover-state-layer-color: #1a237e;
+  --mat-slide-toggle-selected-pressed-state-layer-color: #1a237e;
+  --mat-slide-toggle-selected-focus-handle-color: #fff;
+  --mat-slide-toggle-selected-hover-handle-color: #fff;
+  --mat-slide-toggle-selected-pressed-handle-color: #fff;
+  --mat-slide-toggle-selected-focus-track-color: #0077FF;
+  --mat-slide-toggle-selected-hover-track-color: #0077FF;
+  --mat-slide-toggle-selected-pressed-track-color: #0077FF;
+  --mat-slide-toggle-selected-track-color: #0077FF;
+
+  .mdc-switch--selected .mdc-switch__handle-track {
+    left: -5px;
+  }
+
+  .mdc-switch--unselected .mdc-switch__handle-track {
+    left: 5px;
+  }
+}
+
+:root {
+  @include mat.slide-toggle-overrides((
+    track-height: 30px,
+    track-width: 50px,
+    track-shape: 9999px,
+  ));
+
+  @include mat.progress-spinner-overrides((
+    active-indicator-color: #0077FF,
+    active-indicator-width: 132px,
+    size: 132px
+  ));
+
+  --co-primary-color: #{$primary-color};
+  --co-primary-dark: #{$primary-dark};
+  --co-primary-dark-hover: #{$primary-dark-hover};
+  --co-primary-light: #{$primary-light};
+  --co-primary-medium: #{$primary-medium};
+  --co-border-color-light: #{$border-color-light};
+  --co-border-color-dark: #{$border-color-dark};
+  --co-text-color-dark: #{$text-color-dark};
+  --co-text-color-light: #{$text-color-light};
+  --co-action-button-disabled: #{$action-button-disabled};
+  --co-action-button-disabled-text: #{$action-button-disabled-text};
+  --co-action-button-hover: #{$action-button-hover};
+  --co-action-button-active: #{$action-button-active};
+  --co-clear-button-border: #{$clear-button-border};
+  --co-clear-button-disabled: #{$clear-button-disabled};
+  --co-clear-button-hover: #{$clear-button-hover};
+  --co-clear-button-active: #{$clear-button-active};
+  --co-secondary-text-color: #{$secondary-text-color};
+  --co-secondary-icon-color: #{$secondary-icon-color};
+  --co-primary-input-bg: #0051ad;
+  --co-secondary-bg: #f5f5f5;
+  --co-secondary-bg-hover: #E2E2E2;
+  --co-secondary-input-bg: #c1c1c1;
+  --co-secondary-border-color: #757575;
+  --co-outline-btn-bg-hover: #e5f1ff;
+  --co-bg-soft-light: #F9FAFB;
+  --co-text-highlight: #0288D1;
+  --co-bg-bar-color: #C5CAE9;
+  --co-bg-btn-default: #0064D6;
+  --co-bg-default-disabled: #C1C1C1;
+  --co-bg-btn-default-disabled: #F7F7F7;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.timepicker-overlay {
+  z-index: 100000 !important;
+}
+
+.time-picker-backdrop-overlay {
+  z-index: 100000 !important;
+}
+
+.priority-modal-container .mdc-dialog__surface {
+  border-radius: 16px !important;
+  width: 412px !important;
+  padding: 64px !important;
+  box-sizing: border-box !important;
+}
+
+.success-snackbar-panel {
+  background: transparent !important;
+  box-shadow: none !important;
+
+  .mdc-snackbar__surface {
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+button[mat-primary-button][matButton="filled"] {
+  background-color: #0077FF;
+  color: white;
+}
+
+button[mat-primary-button][matButton="filled"]:disabled {
+  background-color: #0000001F;
+  color: #00000042;
+}
+
+.custom-snackbar .mdc-snackbar__surface.mat-mdc-snackbar-surface {
+  min-width: 150px !important;
+  max-width: 500px !important;
+  width: auto !important;
+}
+
+.snack-bar-success {
+  @include mat.snack-bar-overrides((
+    container-color : #43A047,
+    button-color : white,
+  ))
+}
+
+.snack-bar-error {
+  @include mat.snack-bar-overrides((
+    container-color : #E53935,
+    button-color : white,
+  ))
+}
+
+.snack-bar-warning {
+  @include mat.snack-bar-overrides((
+    container-color : #F9A825,
+    button-color : white,
+  ))
+}
+
+.snack-bar-info {
+  @include mat.snack-bar-overrides((
+    container-color : #0077FF,
+    button-color : white,
+  ))
+}
+
+::-webkit-scrollbar {
+  width: 15px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: white;
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #002B5C;
+  border-radius: 12px;
+  border: 3px solid white;
+}
+.medium-dialog {
+  @include mat.dialog-overrides((
+    container-shape: 16px,
+    container-max-width: 480px,
+    container-min-width: 460px
+  ));
+}
+
+.wf-generation-dialog {
+  @include mat.dialog-overrides((
+    container-shape: 16px,
+    container-max-width: 412px,
+    container-min-width: 412px
+  ));
+
+  .mat-mdc-dialog-surface {
+    width: 412px;
+    height: 376px;
+    max-width: 412px;
+    max-height: 376px;
+  }
+}
+
+.large-dialog {
+  @include mat.dialog-overrides((
+    container-shape: 16px,
+    container-max-width: 720px,
+    container-min-width: 700px,
+
+  ));
+}
+
+.cadastro-bom-dialog {
+  @include mat.dialog-overrides((
+    container-shape: 16px,
+    container-max-width: 660px,
+    container-min-width: 640px,
+  ));
+}
+
+.cadastro-work-order-dialog {
+  @include mat.dialog-overrides((
+    container-shape: 16px,
+    container-max-width: 660px,
+    container-min-width: 640px,
+  ));
+}
+
+.confirm-dialog {
+  @include mat.dialog-overrides((
+    container-shape: 16px,
+    container-max-width: 520px,
+    container-min-width: 520px,
+  ));
+}
+
+.autocomplete-panel-in-modal {
+  z-index: 10000 !important;
+  position: fixed !important;
+}
+
+.cdk-overlay-container {
+  z-index: 10000;
+}
+
+//primary button
+.apply-button {
+  @include body-b2-medium;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: $primary-color;
+  color: $text-color-light;
+
+  &:hover {
+    background-color: $action-button-hover;
+  }
+
+  &:active {
+    background-color: $action-button-active;
+  }
+
+  &:disabled {
+    background-color: $action-button-disabled;
+    color: $action-button-disabled-text;
+    cursor: not-allowed;
+  }
+}
+
+.clear-button {
+  @include body-b2-medium;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: white;
+  border: 1px solid $clear-button-border;
+  color: $clear-button-disabled;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.has-filters:not(:disabled) {
+    background-color: white;
+    border: 1px solid $clear-button-border;
+    color: $text-color-dark;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $clear-button-hover;
+      border-color: #CCCCCC;
+    }
+
+    &:active {
+      background-color: $clear-button-active;
+    }
+  }
+}
+
+.filter-button {
+  @include body-b2-medium;
+  padding: 16px;
+  width: 110px;
+  border: 1px solid $clear-button-border;
+  background: white;
+  color: $text-color-dark;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &:hover {
+    background: $clear-button-hover;
+  }
+}
+
+.mat-datepicker-toggle {
+  .mdc-icon-button:active, .mdc-icon-button:focus, .mdc-icon-button:hover, .mdc-icon-button:target {
+    background: transparent !important;
+  }
+
+  .mat-mdc-button-persistent-ripple:before, .mat-focus-indicator, .mat-ripple.mat-mdc-button-ripple, .mat-mdc-button-touch-target {
+    display: none !important;
+  }
+}
+
+.card-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #fff;
+  padding: 24px 32px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgb(32 33 36 / 0.28);
+  margin-top: 20px;
+  color: #202124;
+  font-size: 14px;
+
+  & * {
+    font-size: 14px;
+  }
+}
+
+
+// primeflex font-bold is 700, but it must be 600 to match the spec
+.text-bold {
+  font-weight: 600;
+}
+
+.custom-mat-form-field {
+  font-size: 14px;
+  width: 260px !important;
+  height: 72px !important;
+}
+
+// use class to default btns size in all project
+.default-btns {
+  .filter-button{
+    height: 36px !important;
+  }
+
+  ::ng-deep app-button {
+    height: 48px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    button {
+      border-radius: 6px;
+      width: 100%;
+      height: 100%;
+
+    }
+  }
+}
+
+.cancel-button {
+  @include body-b2-medium;
+  border: 1px solid $clear-button-border;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: white;
+  color: $text-color-dark;
+
+  &:hover {
+    background-color: #f8f9fa;
+  }
+}
+
+// customize radio button colors
+
+.mat-mdc-radio-button .mdc-radio__native-control:enabled:checked+.mdc-radio__background>.mdc-radio__outer-circle{
+  border-color: var(--co-primary-color) !important;
+}
+
+.mat-mdc-radio-button .mdc-radio__native-control:disabled+.mdc-radio__background>.mdc-radio__outer-circle {
+  border-color: var(--co-primary-color) !important;
+}
+
+.mat-mdc-radio-button .mdc-radio__native-control:enabled:checked+.mdc-radio__background>.mdc-radio__inner-circle {
+  background-color: var(--co-primary-color) !important;
+}
+
+.mat-mdc-radio-button .mdc-radio__native-control:disabled+.mdc-radio__background>.mdc-radio__inner-circle {
+  background-color: var(--co-primary-color) !important;
+}
+
+.login-background {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Criamos o fundo em uma camada separada */
+.login-background::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #081234 url('assets/background.png') no-repeat center center;
+  background-size: cover;
+  z-index: -1; /* Garante que o fundo fique atrás do conteúdo */
+}
+
+/* Telas na Horizontal (Modo Normal) */
+@media (orientation: landscape) {
+  .login-background::before {
+    width: 100%;
+    height: 100%;
+    transform: rotate(0deg);
+  }
+}
+
+/* Telas na Vertical (Gira o fundo em 90 graus) */
+@media (orientation: portrait) {
+  .login-background::before {
+    /* Invertemos largura e altura para a imagem não distorcer ao girar */
+    width: 100vh;
+    height: 100vw;
+
+    /* Centraliza a imagem antes de aplicar a rotação */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+}
+
+body.totem-route {
+  mat-sidenav { display: none !important; }
+  mat-sidenav-content { margin-left: 0 !important; transition: none !important; }
+  .global-toggle-button { display: none !important; }
+  mat-toolbar { display: none !important; }
+}
+
+/* Submenu lateral reduzido: renderizado no overlay global do Angular Material. */
+.cdk-overlay-pane:has(.collapsed-submenu-panel) {
+  transform: translateY(-50%) !important;
+}
+
+.cdk-overlay-pane:has(.collapsed-leaf-panel),
+.collapsed-leaf-panel,
+.collapsed-leaf-panel * {
+  cursor: pointer !important;
+}
+
+.collapsed-submenu-panel.mat-mdc-menu-panel {
+  min-width: 220px;
+  margin-left: 10px;
+  position: relative;
+  overflow: visible;
+  border: 1px solid #24345f;
+  border-radius: 8px;
+  background: #081234;
+  box-shadow: 0 8px 24px rgba(8, 18, 52, 0.28);
+
+  .mat-mdc-menu-content {
+    padding: 8px;
+  }
+
+  .collapsed-submenu-content {
+    position: relative;
+    background: #081234;
+    border-radius: 8px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -26px;
+      z-index: 1;
+      width: 26px;
+      height: 32px;
+      transform: translateY(-50%);
+      background: transparent;
+      pointer-events: auto;
+    }
+  }
+
+  .collapsed-submenu-parent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-bottom: 8px;
+    padding: 8px 14px 10px;
+    color: #fff;
+    font-weight: 600;
+    background: transparent;
+    border-bottom: 2px solid #0077ff;
+    border-radius: 0;
+  }
+
+  .collapsed-submenu-parent-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: #fff;
+  }
+
+  .mat-mdc-menu-item.cdk-program-focused:not(:hover):not(.selected-submenu-item) {
+    background-color: transparent;
+  }
+
+  .mat-mdc-menu-item {
+    min-height: 36px;
+    border-radius: 0;
+    color: #fff;
+    transition: background-color 150ms ease, color 150ms ease;
+
+    &:not([disabled]):hover {
+      color: #fff;
+      background-color: #002959;
+      border-radius: 8px;
+    }
+
+    &.selected-submenu-item,
+    &.selected-submenu-item:hover {
+      color: #fff;
+      background-color: #0077ff;
+      border-radius: 8px;
+    }
+  }
+
+}
+
+.collapsed-leaf-panel.mat-mdc-menu-panel {
+  .collapsed-submenu-content::before {
+    display: none;
+  }
+
+  .mat-mdc-menu-content {
+    padding: 4px;
+  }
+
+  .collapsed-submenu-parent {
+    min-height: 32px;
+    margin-bottom: 0;
+    padding: 6px 12px;
+    border-bottom: 0;
+  }
+}
+
+.analytics-tooltip {
+  .p-tooltip-text {
+    background: #132a63 !important;
+    color: #fff !important;
+
+    border-radius: 8px;
+    padding: 0.75rem;
+
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+}
+
+.analytics-tooltip.p-tooltip-top .p-tooltip-arrow {
+  border-top-color: #132a63 !important;
+}
+
+.analytics-tooltip.p-tooltip-bottom .p-tooltip-arrow {
+  border-bottom-color: #132a63 !important;
+}
+
+.analytics-tooltip.p-tooltip-left .p-tooltip-arrow {
+  border-left-color: #132a63 !important;
+}
+
+.analytics-tooltip.p-tooltip-right .p-tooltip-arrow {
+  border-right-color: #132a63 !important;
+}

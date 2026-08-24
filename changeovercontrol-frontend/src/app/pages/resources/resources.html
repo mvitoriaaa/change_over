@@ -1,0 +1,74 @@
+<app-page-header
+  [breadcrumbs]="breadcrumbs()"
+  [title]="'recursos.title' | translate"
+  [searchPlaceholder]="'recursos.searchPlaceholder' | translate"
+  (searchChange)="onSearch($event)"
+/>
+
+<div class="tabs-and-table-wrapper">
+  <div class="tabs-header-row">
+    <div class="tabs-header">
+      <button
+        class="tab-button"
+        [class.active]="activeTab() === 'enabled'"
+        (click)="selectTab('enabled')"
+      >
+        {{ 'tabs.enabled' | translate }}
+      </button>
+      <button
+        class="tab-button"
+        [class.active]="activeTab() === 'disabled'"
+        (click)="selectTab('disabled')"
+      >
+        {{ 'tabs.disabled' | translate }}
+      </button>
+    </div>
+
+    <div class="mb-3 ml-auto">
+      <app-button
+        class="button-new"
+        [text]="'buttons.newRecurso' | translate"
+        [icon]="'add'"
+        (clicked)="openCreateModal()"
+      />
+    </div>
+  </div>
+
+  <div class="table-content h-full">
+    <app-table
+      [columns]="columns()"
+      [data]="tableData()"
+      [length]="totalElements()"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      [showPagination]="true"
+      [showMessage]="isLoading()"
+      [textNotFound]="textNotFound()"
+      (pageChange)="onPageChange($event)"
+    >
+      <ng-template actionButtons columnKey="actions" let-row>
+        @if (activeTab() === 'enabled') {
+          <button
+            mat-icon-button
+            class="flex flex-column align-items-center justify-content-center"
+            [matTooltip]="'table.actions.edit' | translate"
+            matTooltipPosition="above"
+            (click)="openEditModal(row)"
+          >
+            <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
+          </button>
+        }
+
+        <mat-slide-toggle
+          class="flex flex-column align-items-center justify-content-center"
+          color="accent"
+          [checked]="row['enable']"
+          [matTooltip]="'table.actions.toggle_status' | translate"
+          matTooltipPosition="above"
+          (change)="onStatusToggle(row)"
+        />
+      </ng-template>
+    </app-table>
+  </div>
+</div>

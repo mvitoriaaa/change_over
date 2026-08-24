@@ -1,0 +1,55 @@
+<div class="filters-bar" [formGroup]="form">
+  <div class="filters-left">
+    <div class="filter-field filter-field--sm">
+      <app-generic-dropdown
+        formControlName="period"
+        [items]="periodOptions()"
+        appearance="outline"
+        [bindLabel]="'label'"
+        [bindValue]="'value'"
+        [label]="'dashboard.filters.period' | translate"
+        [showSearch]="false"
+        [showClearIcon]="false"
+      />
+    </div>
+
+    <div class="filter-field">
+      <app-generic-dropdown
+        formControlName="smtLines"
+        [items]="smtLineItems()"
+        appearance="outline"
+        [bindLabel]="'label'"
+        [bindValue]="'value'"
+        [label]="'dashboard.filters.smtLine' | translate"
+        [placeholder]="'dashboard.filters.all' | translate"
+        [multiple]="true"
+        [showActionButtons]="true"
+        [limitItems]="false"
+        [disabled]="smtLineItems().length === 0"
+      />
+    </div>
+
+    <div class="filter-field">
+      <app-generic-dropdown
+        formControlName="partNumbers"
+        [items]="partNumberItems()"
+        appearance="outline"
+        [bindLabel]="'label'"
+        [bindValue]="'value'"
+        [label]="'dashboard.filters.partNumber' | translate"
+        [placeholder]="'dashboard.filters.all' | translate"
+        [multiple]="true"
+        [showActionButtons]="true"
+        [limitItems]="false"
+        [disabled]="partNumberItems().length === 0"
+      />
+    </div>
+  </div>
+
+  <div class="filters-right">
+    <button class="refresh-btn" type="button" (click)="refreshClick.emit()">
+      <mat-icon>refresh</mat-icon>
+      <span class="refresh-label">{{ refreshLabel() }}</span>
+    </button>
+  </div>
+</div>

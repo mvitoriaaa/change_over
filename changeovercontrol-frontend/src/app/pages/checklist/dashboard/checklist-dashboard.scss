@@ -1,0 +1,405 @@
+.dashboard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+
+// ── Header ────────────────────────────────────────────────────────────────
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// ── Filters ───────────────────────────────────────────────────────────────
+.filter-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  padding: 16px 20px 8px;
+}
+
+.filter-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a3a5c;
+  margin-bottom: 10px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+
+  &--options {
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+}
+
+.sort-select {
+  width: 180px;
+
+  @media (orientation: portrait) and (min-width: 1000px) {
+    flex: 1;
+    width: unset;
+    min-width: 140px;
+    max-width: 220px;
+  }
+}
+
+.standard-duration-field {
+  width: 140px;
+
+  input {
+    cursor: pointer;
+  }
+
+  ::ng-deep .mat-mdc-form-field-icon-suffix mat-icon {
+    cursor: pointer;
+    color: #666;
+  }
+}
+
+// ── Loading ───────────────────────────────────────────────────────────────
+.loading-bar {
+  border-radius: 4px;
+}
+
+// ── Summary Cards ─────────────────────────────────────────────────────────
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  padding: 16px 20px;
+  border-left: 4px solid #0077ff;
+
+  &--ontime { border-left-color: #43a047; }
+  &--late   { border-left-color: #e53935; }
+}
+
+.card-label {
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.card-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0077ff;
+  line-height: 1;
+
+  .card--ontime & { color: #43a047; }
+  .card--late &   { color: #e53935; }
+}
+
+.card-sub {
+  font-size: 14px;
+  color: #888;
+  margin-top: 4px;
+}
+
+// ── Section cards ─────────────────────────────────────────────────────────
+.section-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  padding: 16px 20px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #1a3a5c;
+  padding-bottom: 6px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a3a5c;
+  border-bottom: 2px solid #1a3a5c;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.section-header .section-title {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+// ── Chart mode toggle ─────────────────────────────────────────────────────
+.chart-mode-toggle {
+  display: flex;
+  gap: 0;
+  border: 1px solid #1a3a5c;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mode-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: #1a3a5c;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  &--active {
+    background: #1a3a5c;
+    color: #fff;
+  }
+
+  &:not(.mode-btn--active):hover {
+    background: #eef2fa;
+  }
+}
+
+// ── Chart ─────────────────────────────────────────────────────────────────
+.chart-container {
+  height: 240px;
+  width: 100%;
+}
+
+// ── Tables ────────────────────────────────────────────────────────────────
+.table-scroll-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  border-collapse: collapse;
+  width: 100%;
+
+  thead tr {
+    background: #293b78;
+    height: 56px;
+  }
+
+  th {
+    color: #fff;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    height: 52px;
+  }
+
+  td {
+    padding: 0 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+  }
+
+  tr:nth-child(even) td {
+    background: #f7f9ff;
+  }
+
+  tr:hover td {
+    background: #edf1fb;
+  }
+}
+
+.num-col { width: 120px; }
+
+.bar-col { width: 200px; }
+
+// Center all columns
+.data-table--all-center {
+  th, td { text-align: center; }
+}
+
+// Center all columns except the first (group key)
+.data-table--center-non-group {
+  th:not(:first-child), td:not(:first-child) { text-align: center; }
+}
+
+// ── Bar chart cells ───────────────────────────────────────────────────────
+.bar-bg {
+  background: #eee;
+  border-radius: 4px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 10px;
+  border-radius: 4px;
+  background: #0077ff;
+  transition: width 0.3s ease;
+
+  &--late { background: #e53935; }
+}
+
+// ── Compliance / delay cells ──────────────────────────────────────────────
+.compliance-high { color: #43a047; font-weight: 600; }
+.compliance-low  { color: #e53935; font-weight: 600; }
+.delay-cell      { color: #e53935; font-weight: 600; }
+
+// ── Empty state ───────────────────────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 32px;
+  color: #999;
+  font-size: 13px;
+}
+
+// ── Button sizing (matches "Informar BOM" / "Cadastrar WO" pattern) ──────
+::ng-deep .button-dashboard .custom-button {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  gap: 10px;
+  margin-top: -23px;
+}
+
+// Empurra o botão "Gerar PDF" para a extremidade direita da linha de opções
+.pdf-button-right {
+  margin-left: auto;
+}
+
+// ── Paginator ─────────────────────────────────────────────────────────────
+.custom-paginator {
+  border-top: 1px solid #C1C1C1;
+  border-radius: 0 0 8px 8px;
+  background: white;
+  box-shadow: 0 4px 6px #B7BEC3;
+
+  ::ng-deep .mat-mdc-paginator-page-size-label,
+  ::ng-deep .mat-mdc-paginator-range-label {
+    font-family: 'General-Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.025em;
+    color: #0000008A;
+  }
+
+  ::ng-deep .mat-mdc-select-value {
+    font-family: 'General-Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    color: #000;
+    padding-left: 5px;
+  }
+
+  ::ng-deep .mat-mdc-paginator-icon {
+    fill: #6A6A6A;
+  }
+}
+
+// ── Filters sidenav ──────────────────────────────────────────────────────
+@keyframes dashboardFilterSlideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.filter-sidenav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .32);
+  z-index: 1000;
+}
+
+.filter-sidenav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 400px;
+  max-width: 100%;
+  height: 100vh;
+  background: #fff;
+  box-shadow: 0 4px 15px 0 rgba(0, 0, 0, .25);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: dashboardFilterSlideIn .3s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.filter-sidenav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 25px;
+  padding-inline: 20px;
+  flex-shrink: 0;
+}
+
+.filter-sidenav-header .close-button {
+  cursor: pointer;
+  color: #666;
+  transition: color .2s ease;
+
+  &:hover { color: #333; }
+}
+
+.filter-sidenav-content {
+  flex: 1;
+  width: 90%;
+  margin-left: 5%;
+  display: flex;
+  flex-direction: column;
+
+  .w-full {
+    width: 100%;
+  }
+}
+
+.filter-sidenav-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 5% 20px;
+
+  button {
+    height: 48px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    transition: background-color .2s ease;
+  }
+
+  .apply-button {
+    background-color: #0077FF;
+    color: #fff;
+
+    &:hover { background-color: #0066E6; }
+  }
+
+  .clear-button {
+    background: #fff;
+    border: 1px solid #E0E0E0;
+    color: #000;
+
+    &:hover { background-color: #F5F5F5; }
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-sidenav { width: 100%; }
+}

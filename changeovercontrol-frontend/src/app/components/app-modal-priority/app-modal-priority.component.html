@@ -1,0 +1,58 @@
+@if (isVisible()) {
+  <div
+    class="popup-overlay"
+    (click)="onBackdropClick()"
+    [class.visible]="overlayVisible()"
+  >
+    <div
+      class="popup-container"
+      (click)="onContentClick($event)"
+      [class.visible]="containerVisible()"
+    >
+      <div class="popup-header">
+        <button
+          mat-icon-button
+          class="close-button"
+          (click)="onClose(null)"
+          aria-label="Fechar"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="popup-content">
+        <h1 class="popup-title">
+          {{'modals.priority.title' | translate:{priority: priority()} }}
+        </h1>
+
+        <p class="popup-subtitle">
+          {{ 'modals.priority.message' | translate}}
+        </p>
+
+        <div class="popup-actions">
+          <button
+            mat-flat-button
+            class="button-primary"
+            (click)="onClose('reorder')"
+          >
+            {{ 'modals.priority.buttons.reorder' | translate }}
+          </button>
+          <button
+            mat-stroked-button
+            class="button-secondary"
+            (click)="onClose('replace')"
+          >
+            {{'modals.priority.buttons.replace' | translate}}
+          </button>
+          <button
+            mat-stroked-button
+            class="button-cancel"
+            (click)="onClose(null)"
+          >
+            {{ 'modals.priority.buttons.cancel' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

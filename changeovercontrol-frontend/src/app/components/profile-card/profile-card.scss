@@ -1,0 +1,128 @@
+.user-menu-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 13px;
+  min-width: 280px;
+  max-width: 280px;
+  width: 280px;
+  z-index: 100000;
+  border: 1px solid #e0e0e0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    right: 16px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid white;
+    z-index: 100000;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -9px;
+    right: 16px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #e0e0e0;
+    z-index: 100000;
+  }
+}
+
+.icon-profile {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.profile-header {
+  padding: 3.2px 0;
+  display: grid !important;
+  grid-template-columns: 36px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.profile-info {
+  gap: 6px;
+  padding: 5px 0;
+}
+
+.profile-logout {
+  padding-top: 6.4px;
+  gap: 6.4px;
+}
+
+.user-info-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.profile-header span {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal !important;
+  word-break: break-all !important;
+  overflow-wrap: anywhere !important;
+}
+
+.profile-section {
+  width: 100%;
+}
+
+.role-names {
+  white-space: pre-line;
+}
+
+mat-divider {
+  margin: 4px 0;
+}
+
+.menu-button {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  color: #0077FF;
+}
+
+.profile-button {
+  background-color: #ffffff;
+  border: 1px solid #0077FF;
+
+  mat-icon {
+    margin-right: 5px;
+  }
+
+  &:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-1px);
+  }
+}

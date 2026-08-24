@@ -1,0 +1,42 @@
+.legend {
+  display: flex;
+  gap: 28px;
+  margin-top: 10px;
+  justify-content: flex-start;
+}
+
+:host-context(.legend-bottom) .legend {
+  width: 100%;
+  justify-content: space-between;
+  gap: 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.legend-item .box {
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+
+/* 🔵 Verde */
+.legend-item.deadline .box {
+  background-color: #43a047;
+}
+
+/* 🟡 Amarelo */
+.legend-item.delay .box {
+  background-color: #fbc02d;
+}
+
+/* 🔴 Vermelho */
+.legend-item.critical .box {
+  background-color: #e53935;
+}
+

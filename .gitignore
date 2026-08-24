@@ -1,0 +1,26 @@
+# ── Root-level ignores (subprojects keep their own .gitignore) ──
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets / env
+.env
+.env.*
+!.env-example
+!.env.example
+
+# Backend build
+**/target/
+
+# Frontend build / deps
+**/node_modules/
+**/dist/
+**/.angular/cache/
+**/coverage/
+
+# Local tooling
+.claude/
+.serena/

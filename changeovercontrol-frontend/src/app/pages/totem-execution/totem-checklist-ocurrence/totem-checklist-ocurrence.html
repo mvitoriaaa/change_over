@@ -1,0 +1,85 @@
+<div id="occurrence-modal-header" class="dialog-header">
+  <h2 id="occurrence-modal-title" class="title">{{ 'checklistExecution.occurrence.title' | translate: { index: data.index } }}</h2>
+
+  <button id="btn-occurrence-close" mat-icon-button class="close-btn" (click)="closeModal()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content id="occurrence-modal-content" class="content-container">
+  <form id="occurrence-form" [formGroup]="form">
+
+    <div id="occurrence-type-field" class="type-field">
+      <label class="type-label">{{ 'checklistExecution.occurrence.typeLabel' | translate }}*</label>
+      <div class="type-toggle" role="group">
+        <button
+          type="button"
+          id="btn-occurrence-type-technique"
+          class="type-option"
+          [class.type-option--selected]="form.get('technique')?.value === true"
+          (click)="selectTechnique(true)">
+          <mat-icon>build</mat-icon>
+          {{ 'checklistExecution.occurrence.technique' | translate }}
+        </button>
+        <button
+          type="button"
+          id="btn-occurrence-type-non-technique"
+          class="type-option"
+          [class.type-option--selected]="form.get('technique')?.value === false"
+          (click)="selectTechnique(false)">
+          <mat-icon>assignment</mat-icon>
+          {{ 'checklistExecution.occurrence.nonTechnique' | translate }}
+        </button>
+      </div>
+      <div class="type-hint">{{ 'checklistExecution.occurrence.selectType' | translate }}</div>
+    </div>
+
+    <mat-form-field id="occurrence-problem-field" class="descricao-field">
+      <mat-label>{{ 'checklistExecution.occurrence.problemLabel' | translate }}</mat-label>
+      <textarea
+        id="textarea-occurrence-problem"
+        matInput
+        formControlName="problem"
+        maxlength="100"
+        [attr.disabled]="form.get('technique')?.value === null ? '' : null"
+      ></textarea>
+      <mat-hint align="end">{{ form.get('problem')?.value?.length || 0 }}/100</mat-hint>
+      @if (form.get('problem')?.hasError('minlength') && form.get('problem')?.touched) {
+        <mat-error id="occurrence-problem-error">{{ 'checklistExecution.occurrence.minLength' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field id="occurrence-solution-field" class="descricao-field">
+      <mat-label>{{ 'checklistExecution.occurrence.solutionLabel' | translate }}</mat-label>
+      <textarea
+        id="textarea-occurrence-solution"
+        matInput
+        formControlName="solution"
+        maxlength="100"
+      ></textarea>
+      <mat-hint align="end">{{ form.get('solution')?.value?.length || 0 }}/100</mat-hint>
+      @if (form.get('solution')?.hasError('minlength') && form.get('solution')?.touched) {
+        <mat-error id="occurrence-solution-error">{{ 'checklistExecution.occurrence.minLength' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions id="occurrence-modal-actions" class="action-buttons">
+  <app-button
+    id="btn-occurrence-cancel"
+    class="button-cancel"
+    [text]="'checklistExecution.occurrence.buttons.cancel' | translate"
+    [variant]="'outline'"
+    (clicked)="closeModal()"
+  ></app-button>
+
+  <app-button
+    id="btn-occurrence-save"
+    [text]="'checklistExecution.occurrence.buttons.save' | translate"
+    [variant]="'primary'"
+    [disabled]="form.invalid"
+    (clicked)="save()"
+  ></app-button>
+</mat-dialog-actions>

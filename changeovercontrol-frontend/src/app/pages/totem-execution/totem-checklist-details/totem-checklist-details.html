@@ -1,0 +1,87 @@
+<div id="checklist-details-card" class="checklist-details shadow-1">
+
+  <div id="checklist-details-info" class="first-data">
+    <div class="first-data-col">
+      <span class="text-bold mr-1">{{ 'checklistExecution.details.partNumber' | translate }}</span>
+      <span id="detail-part-number">{{ checklistExecution().workOrder.partNumber }}</span><br>
+
+      <span class="text-bold mr-1">{{ 'checklistExecution.details.partNumberDescription' | translate }}</span>
+      <span id="detail-part-number-description">{{ checklistExecution().workOrder.partNumberDescription }}</span><br>
+    </div>
+
+    <div class="first-data-col first-data-col--middle">
+      <span class="text-bold mr-1">{{ 'checklistExecution.details.smtLine' | translate }}</span>
+      <span id="detail-smt-line">{{ checklistExecution().workOrder.smtLine }}</span><br>
+
+      <span class="text-bold mr-1">{{ 'checklistExecution.details.type' | translate }}</span>
+      <span id="detail-type">{{checklistExecution().type}}</span>
+    </div>
+
+    <div class="first-data-col first-data-col--right">
+      <div>
+        <span class="text-bold mr-1">W.O SAP:</span>
+        <span id="detail-wo-sap-number">{{ checklistExecution().workOrder.woSapNumber }}</span>
+      </div>
+      <div>
+        <span class="text-bold mr-1">{{ 'checklistExecution.details.priority' | translate }}</span>
+        <span id="detail-priority">{{ checklistExecution().workOrder.priority }}</span>
+      </div>
+    </div>
+  </div>
+
+  <hr id="checklist-details-divider" class="opacity-10 my-3">
+
+  <div id="checklist-details-stats" class="stats pt-1">
+    <div id="checklist-details-dates" class="stats-start">
+      <div class="flex gap-3 lg:gap-4 xl:gap-6">
+        <div id="detail-start-wrapper">
+          <span class="stat-title">{{ 'checklistExecution.details.start' | translate }}</span><br>
+          <span id="detail-start-date" class="opacity-70">{{ (checklistExecution().startTime | date: "dd/MM/yyyy")??"--/--/----" }}</span><br>
+          <span id="detail-start-time">{{ (checklistExecution().startTime | date: "HH:mm")??"--:--" }}</span>
+        </div>
+
+        <div id="detail-end-wrapper">
+          <span class="stat-title">{{ 'checklistExecution.details.end' | translate }}</span><br>
+          <span id="detail-end-date" class="opacity-70">{{ (checklistExecution().endTime | date: "dd/MM/yyyy")??"--/--/----" }}</span><br>
+          <span id="detail-end-time">{{ (checklistExecution().endTime | date: "HH:mm")??"--:--" }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="checklist-details-progress" class="stats-center">
+      <span class="stat-title">{{ 'checklistExecution.details.checklist' | translate }}</span><br>
+
+      <div class="flex justify-content-between gap-2 align-content-end">
+        <span id="detail-progress-percent" class="opacity-70">{{ progressValue() }}% {{ 'checklistExecution.details.percentFilled' | translate }}</span>
+        <span id="detail-items-remaining" class="items-to-end">{{itemsToGo()}} {{ 'checklistExecution.details.itemsRemaining' | translate }}</span>
+      </div>
+
+      <app-custom-progress-bar
+        id="detail-progress-bar"
+        [value]="progressValue()"
+        valueColor="#388E3C"
+        class="mt-2 w-full"
+      />
+    </div>
+
+    <div id="checklist-details-occurrences" class="stats-end">
+      <span class="stat-title">{{ 'checklistExecution.details.generalOccurrences' | translate }}</span>
+      <div class="flex gap-2 lg:gap-3 xl:gap-5">
+        <div id="detail-occurrences-total">
+          <span class="opacity-70">{{ 'checklistExecution.details.total' | translate }}</span><br>
+          <span>{{ totalReports() + totalOccurrences() }}</span>
+        </div>
+
+        <div id="detail-occurrences-pending">
+          <span class="opacity-70">{{ 'checklistExecution.details.pending' | translate }}</span><br>
+          <span>{{ totalReportsUnsolved() }}</span>
+        </div>
+
+        <div id="detail-occurrences-resolved">
+          <span class="opacity-70">{{ 'checklistExecution.details.resolved' | translate }}</span><br>
+          <span>{{ totalReportsSolved() }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

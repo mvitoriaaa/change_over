@@ -1,0 +1,17 @@
+<div class="toggle-container">
+  <button
+    class="toggle-button"
+    (click)="toggleView()"
+    [attr.aria-label]="selectedView === 'gauge'
+      ? ('checklistExecution.graph.title' | translate)
+      : ('checklistExecution.graph.medidor' | translate)"
+    [matTooltip]="selectedView === 'gauge'
+      ? ('checklistExecution.graph.title' | translate)
+      : ('checklistExecution.graph.medidor' | translate)">
+
+    <span class="material-icons">
+      {{ selectedView === 'graph' ? 'speed' : 'query_stats' }}
+    </span>
+
+  </button>
+</div>

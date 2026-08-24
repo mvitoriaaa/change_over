@@ -1,0 +1,79 @@
+<!--
+  ===================================================
+  VERSÃO ANTERIOR (comentada)
+  ===================================================
+
+  <div class="grid justify-content-center align-items-center h-full w-full login-background p-0 m-0">
+    <main class="col-11 sm:col-9 md:col-7 lg:col-5 xl:col-4 flex flex-column align-items-center bg-white border-round-xl shadow-2 fadein">
+
+      <img
+        class="logo-top mt-6"
+        width="4"
+        height="1"
+        ngSrc="assets/changeOver.png"
+        alt="logo-changeOver"
+        priority>
+
+      <section class="form-group w-10 mt-4 mb-2 text-center">
+        <mat-icon class="invalid-icon mt-2">link_off</mat-icon>
+        <h1 class="page-title mt-3 mb-2">{{ title }}</h1>
+        <p class="page-message mt-2">{{ message }}</p>
+        <a routerLink="/login" class="back-link block mt-4 mb-3">Voltar para o login</a>
+      </section>
+
+      <img
+        class="logo logo-bottom mt-5 mb-4"
+        width="160"
+        height="37"
+        ngSrc="assets/logoFoxconn.png"
+        [alt]="'login.altLogoFoxconn' | translate"
+        priority>
+
+    </main>
+  </div>
+
+  ===================================================
+  FIM DA VERSÃO ANTERIOR
+  ===================================================
+-->
+
+<div class="grid justify-content-center align-items-center h-full w-full login-background p-0 m-0">
+  <main
+    class="col-11 sm:col-9 md:col-7 lg:col-5 xl:col-4 flex flex-column align-items-center bg-white border-round-xl shadow-2 fadein">
+
+    <div class="flex justify-content-end w-full px-4 pt-4">
+      <app-language-button></app-language-button>
+    </div>
+
+    <section class="form-group w-9 mt-4 mb-2 text-center">
+      <mat-icon class="invalid-icon">link_off</mat-icon>
+      <h1 class="page-title mt-3 mb-4">{{ titleKey | translate }}</h1>
+
+      <button
+        mat-primary-button
+        matButton="filled"
+        class="login-button mt-2"
+        routerLink="/login">
+        {{ 'invalidLink.backToLogin' | translate }}
+      </button>
+    </section>
+
+    <div class="w-9 flex flex-row justify-content-between gap-6 align-items-center w-full pt-6 pb-5">
+      <img
+        class="logo-changeover"
+        width="150"
+        height="34"
+        ngSrc="assets/changeover_logo.png"
+        [alt]="'login.altLogoChangeOver' | translate"
+      >
+      <img
+        class="logo-foxconn"
+        width="160"
+        height="37"
+        ngSrc="assets/logoFoxconn.png"
+        [alt]="'login.altLogoFoxconn' | translate"
+      >
+    </div>
+
+  </main>
+</div>

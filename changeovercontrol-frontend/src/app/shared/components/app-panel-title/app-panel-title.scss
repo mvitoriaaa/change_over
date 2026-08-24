@@ -1,0 +1,28 @@
+::ng-deep .divider-line {
+  flex-grow: 1;
+  height: 2px;
+  background-color: #081234;
+  border-radius: 1px;
+}
+
+::ng-deep .title-container {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+}
+
+::ng-deep .custom-badge {
+  white-space: nowrap;
+}
+
+.custom-badge {
+  background-color: #081234;
+  color: #fff;
+  font-weight: 450;
+  font-size: 14px;
+  padding: 6px 20px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}

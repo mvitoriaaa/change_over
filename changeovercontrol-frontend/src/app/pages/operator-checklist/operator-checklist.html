@@ -1,0 +1,87 @@
+<app-page-header
+  id="operator-checklist-page-header"
+  [breadcrumbs]="breadcrumbs()"
+  [title]="'checklist.controle.breadcrumbSubtitle' | translate"
+  [searchPlaceholder]="'search.placeholder' | translate"
+  [searchDisabled]="activeTab()==='current'"
+  (searchChange)="onSearchChange($event)">
+  <app-button
+    id="btn-open-filters"
+    [text]="'buttons.filters' | translate"
+    [icon]="'filter_alt'"
+    [variant]="'filter'"
+    [isEngaged]="hasActiveFilters()"
+    (clicked)="openFilterModal()"
+    [disabled]="activeTab()==='current'">
+  </app-button>
+</app-page-header>
+
+<div id="operator-checklist-wrapper" class="tabs-and-table-wrapper">
+
+  <div class="tabs-container">
+    <div id="operator-checklist-tabs-header" class="tabs-header">
+
+      <button
+        id="tab-current"
+        class="tab-button"
+        [class.active]="activeTab() === 'current'"
+        (click)="selectTab('current')"
+      >
+        {{ 'tabs.progress' | translate }}
+      </button>
+
+      <button
+        id="tab-next"
+        class="tab-button"
+        [class.active]="activeTab() === 'next'"
+        (click)="selectTab('next')"
+      >
+        {{ 'tabs.next' | translate }}
+      </button>
+
+      <button
+        id="tab-history"
+        class="tab-button"
+        [class.active]="activeTab() === 'history'"
+        (click)="selectTab('history')"
+      >
+        {{ 'tabs.history' | translate }}
+      </button>
+
+
+    </div>
+
+
+
+    @if (activeTab() === 'current') {
+      <div class="legend-right">
+        <app-checklist-legend></app-checklist-legend>
+      </div>
+    }
+  </div>
+
+
+
+  <div id="operator-checklist-tab-content" class="table-content">
+    @if (activeTab() === 'current') {
+      <app-current-tab id="panel-current-tab"/>
+
+    } @else if (activeTab() === 'next') {
+      <app-next-tab
+        id="panel-next-tab"
+        [searchInput]="dadosParaFilho()"
+        [activeFilters]="activeFilters()"
+        (dataLoaded)="onChildDataLoaded($event)"
+      />
+    } @else if (activeTab() === 'history') {
+      <app-history-tab
+        id="panel-history-tab"
+        [searchInput]="dadosParaFilho()"
+        [activeFilters]="activeFilters()"
+        (dataLoaded)="onChildDataLoaded($event)"
+      />
+    }
+  </div>
+
+
+</div>

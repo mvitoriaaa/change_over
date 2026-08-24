@@ -1,0 +1,22 @@
+<button
+  [type]="type()"
+  [disabled]="disabled()"
+  (click)="handleClick()"
+  [class]="class()"
+  [attr.value]="value() !== null ? value() : undefined"
+  [ngClass]="{
+    'custom-button': true,
+    'primary-button': variant() === 'primary',
+    'outline-button': variant() === 'outline',
+    'filter-button': variant() === 'filter',
+    'cancel-button': variant() === 'cancel',
+    'active': isActive(),
+    'engaged': isEngaged()
+  }"
+
+>
+  @if (icon()) {
+    <mat-icon class="button-icon" fontSet="material-symbols-outlined">{{ icon() }}</mat-icon>
+  }
+  <span class="button-text">{{ text() }}</span>
+</button>

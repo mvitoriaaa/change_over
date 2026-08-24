@@ -1,0 +1,15 @@
+<div class="header w-full flex flex-column justify-content-center align-items-center">
+  <h2 class="m-0">Deseja informar que a WF foi gerada?</h2>
+</div>
+<div class="actions w-full flex flex-column align-items-center m-0">
+  <app-button
+    [text]="'Confirmar'"
+    (click)="confirm()"
+  />
+  <app-button
+    [variant]="'cancel'"
+    [text]="'Cancelar'"
+    mat-dialog-close
+  />
+</div>
+

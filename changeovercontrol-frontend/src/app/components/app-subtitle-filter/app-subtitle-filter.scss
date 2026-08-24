@@ -1,0 +1,25 @@
+@use  '../../../typography' as *;
+
+.subtitle-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  width: 100%;
+
+  &::after {
+    content: '';
+    height: 1px;
+    margin-left: 2%;
+    flex-grow: 1;
+    background: #0077FF;
+  }
+}
+.subtitle {
+  @include body-b2-medium;
+  color: #0077FF;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+  line-height: 1;
+}

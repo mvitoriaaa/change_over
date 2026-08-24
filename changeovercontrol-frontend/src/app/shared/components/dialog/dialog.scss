@@ -1,0 +1,31 @@
+
+  .mat-mdc-dialog-content {
+    height: 205px;
+    width: 420px;
+    border-radius: 16px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+
+    p {
+      font-size: 18px;
+      color: #424242;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+  }
+  .button-cancel{
+    width: 120px;
+    border: 1px solid #0000001F;
+    margin: 10px;
+  }
+  .button-confirm{
+    width: 120px;
+    color: white;
+    margin: 10px;
+    background-color: #0077FF;
+  }
+
+

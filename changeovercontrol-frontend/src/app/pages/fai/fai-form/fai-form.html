@@ -1,0 +1,138 @@
+<form
+  id="faiFormContainer"
+  [formGroup]="faiForm()"
+  (submit)="onFormSubmit($event)"
+  class="card-container scrollable-container"
+>
+  <app-panel-title title="Dados do Formulário"/>
+
+  <div class="py-3 secondary-font">
+    <div class="flex gap-6">
+      <div>
+        <span><span class="text-bold">Grupo de Negócios:</span> PCEBG Manaus (451N) </span><br>
+        <span><span class="text-bold">Departamento:</span> Qualidade </span><br>
+        <span><span class="text-bold">Formulário:</span> FAI - First Article Inspection - Product Change Over </span><br>
+        <span><span class="text-bold">Revisão:</span> N12345 </span><br>
+      </div>
+
+      <div>
+        <span><span class="text-bold">Rev.:</span> 00 </span><br>
+        <span><span class="text-bold">ID#:</span> 428520 </span><br>
+        <span><span class="text-bold">Status:</span> Em Processo de criação </span><br>
+      </div>
+    </div>
+  </div>
+
+
+  <app-panel-title title="FAI - First Article Inspection - (Inspeção de Primeira Peça)"/>
+
+  <div class="py-3">
+    <div class="flex gap-3" >
+      <mat-form-field class="custom-mat-form-field">
+        <mat-label>Linha</mat-label>
+        <mat-select formControlName="lineSmt">
+          @for (line of lineSmtList(); track line) {
+            <mat-option [value]="line.name">
+              {{ line.name }}
+            </mat-option>
+          } @empty {
+            <mat-option [disabled]="true">Sem linhas disponíveis</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="custom-mat-form-field">
+        <mat-label>Turno</mat-label>
+        <mat-select formControlName="workShift">
+          @for (workShift of workShiftList(); track workShift) {
+            <mat-option [value]="workShift.name">
+              {{ workShift.name }}
+            </mat-option>
+          } @empty {
+            <mat-option [disabled]="true">Sem turnos disponíveis</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="custom-mat-form-field">
+        <mat-label>Product_PN</mat-label>
+        <mat-select formControlName="productPN">
+          @for (partNumber of partNumberList(); track partNumber) {
+            <mat-option [value]="partNumber.partNumber">
+              {{ partNumber.partNumber }}
+            </mat-option>
+          } @empty {
+            <mat-option [disabled]="true">Sem Product_PN disponíveis</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="custom-mat-form-field">
+        <mat-label>PartNumber / Rev. PCB</mat-label>
+        <input matInput formControlName="revPCB" >
+      </mat-form-field>
+    </div>
+  </div>
+
+  <app-panel-title title="Seções"/>
+
+  <app-fai-dynamic-sections
+    [(sections)]="faiSections"
+  />
+
+  <app-panel-title title="Fluxo de Aprovação"/>
+
+  <div class="py-3">
+    <div class="flex gap-3">
+      <mat-form-field class="custom-mat-form-field">
+        <mat-label>Criado por</mat-label>
+        <input matInput formControlName="createdBy" >
+      </mat-form-field>
+
+      <mat-form-field class="custom-mat-form-field flux-select">
+        <mat-label>Fluxo de aprovação</mat-label>
+        <mat-select formControlName="productPN">
+          @for (flux of acceptFlux(); track flux) {
+            <mat-option [value]="flux.partNumber">
+              {{ flux.partNumber }}
+            </mat-option>
+          } @empty {
+            <mat-option [disabled]="true">Sem fluxos disponíveis</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field class="observacao-field">
+      <mat-label>Observações</mat-label>
+      <textarea
+        style="height: 18px" matInput formControlName="observations"
+        maxlength="150"
+      ></textarea>
+      <mat-hint>Máx. 150 caracters</mat-hint>
+    </mat-form-field>
+  </div>
+
+  <div class="pt-3">
+    <!--  TODO use variable to get the date  -->
+    <span><span class="text-bold">Salvo em:</span> 25/06/2025 às 13:45</span>
+  </div>
+
+  <footer class="flex gap-3 justify-content-end default-btns">
+    <app-button
+      text="Cancelar"
+      variant="filter"
+    />
+
+    <app-button
+      (click)="onSubmit()"
+      text="Salvar Rascunho"
+      variant="primary"
+    />
+
+    <app-button
+      text="Salvar e Enviar"
+      variant="outline"
+    />
+  </footer>
+</form>

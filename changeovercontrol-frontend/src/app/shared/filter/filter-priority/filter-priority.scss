@@ -1,0 +1,46 @@
+@use  '../../../../_typography' as *;
+@use '../../../../_variables' as *;
+
+.priority-toggle-group-container{
+  margin-top: 10px;
+  .no-priority-toggle{
+    margin-top: 5px;
+    height: 35px;
+    border-radius: 8px;
+    align-items: center;
+    color: #000000;
+    @include body-b3-medium;
+    &:hover {
+      background-color: $select-color;
+      transition: all 0.3s ease;
+    }
+    &.mat-button-toggle-checked {
+      background-color: $primary-light;
+      border-color: $primary-color;
+      color: #000000;
+    }
+  }
+  ::ng-deep .mat-button-toggle-group {
+    width: 100%;
+    margin-bottom: 5px;
+    height: 35px;
+    border: 1px solid #BEBEBE;
+    border-radius: 8px;
+    .mat-button-toggle {
+      align-items: center;
+      display: flex;
+      @include body-b2-medium;
+      color: #000000;
+      flex: 1;
+      &:hover {
+        background-color: $select-color;
+        transition: all 0.3s ease;
+      }
+      &.mat-button-toggle-checked {
+        background-color: $primary-light;
+        border: 1px solid $primary-color;
+        color: #000000;
+      }
+    }
+  }
+}

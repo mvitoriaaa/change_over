@@ -1,0 +1,49 @@
+<h2 mat-dialog-title class="title"> Como você deseja começar o novo Checklist?</h2>
+
+<mat-dialog-actions class="p-d-flex p-flex-column p-gap-2">
+
+  @if (isNewChecklist) {
+
+
+        <app-button
+          class="button-modal p-w-full p-h-3rem"
+          [text]="'Começar do zero'"
+          [variant]="'primary'"
+          (clicked)="navigateToCadastro()">
+        >
+        </app-button>
+
+        <app-button
+          class="button-modal p-w-full p-h-3rem"
+          [text]="'Duplicar um checklist existente'"
+          [variant]="'outline'"
+          (clicked)="openChecklistModal(false)">
+        </app-button>
+
+    } @else {
+
+      <mat-form-field
+        class="select-field"
+      >
+        <mat-label>Part Number*</mat-label>
+        <mat-select>
+          <mat-option *ngFor="let partNumber of partNumbers" [value]="partNumber.partNumber">
+            {{ partNumber.partNumber }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <app-button
+        class="button-modal p-w-full p-h-3rem"
+        [text]="'Confirma duplicação'"
+        [variant]="'primary'">
+      </app-button>
+    }
+
+    <app-button
+      class="button-modal p-w-full p-h-3rem"
+      [text]="'Cancelar'"
+      [variant]="'filter'"
+      (clicked)="closeModal()">
+    </app-button>
+</mat-dialog-actions>

@@ -1,0 +1,291 @@
+@use '../../../typography' as *;
+
+.card-responsive {
+  background-color: #ffffff !important;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 2px 0 2px rgba(37, 37, 37, 0.06);
+  border-radius: 12px;
+  display: block;
+  flex-direction: column;
+  margin: 0;
+}
+
+
+.title-responsive {
+  @include body-b1-semibold;
+  //line-height: 120% !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+
+  .value {
+    color: #0077FF !important;
+  }
+
+  .line-container {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+
+    .separator {
+      margin-right: 8px;
+    }
+  }
+}
+
+.chart-container {
+  margin-top:10px;
+  position: relative;
+  min-height: 220px;
+}
+
+.toggle-position {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  //flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.occurrences-button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  cursor: pointer;
+  color: #F57C00;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #edf4ff;
+  }
+
+  .material-icons {
+    font-size: 22px;
+  }
+}
+
+.gauge-wrapper,
+.department-wrapper {
+  height: 220px;
+}
+
+
+.department-wrapper {
+  height: 220px;
+
+  display: flex;
+  align-items: flex-start;
+
+  padding-top: 60px;
+}
+
+.vertical-divider {
+  width: 1px;
+  background: #e5e5e5;
+  margin: 15px 16px;
+  align-self: stretch;
+}
+
+
+.gauge-wrapper {
+  flex: 0 0 55%;
+  min-width: 0;
+  min-height: 220px;
+
+}
+
+.echarts-gauge {
+  width: 100%;
+  height: 220px;
+}
+
+
+
+.comparison-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 220px;
+}
+
+.comparison-gauge {
+  flex: 0 0 55%;
+}
+
+.comparison-graph {
+  flex: 1;
+  min-width: 0;
+}
+
+.vertical-divider {
+  width: 1px;
+  background: #e5e5e5;
+  margin: 0 16px;
+  align-self: stretch;
+}
+
+.subtitle {
+  font-size: 18px;
+  font-weight: 350;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.action-button {
+  flex: 1;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+.action-button .material-icons-outlined {
+  font-size: 16px;
+}
+
+.occurrence {
+  color: #d28a2c;
+  border: 1px solid #d28a2c;
+}
+
+.checklist {
+  color: #4f8cff;
+  border: 1px solid #4f8cff;
+}
+
+
+
+.card-responsive {
+  position: relative;
+}
+
+.card-header {
+  position: relative;
+  padding-right: 90px;
+  min-height: 32px;
+}
+
+.header-container {
+  position: relative;
+  padding-right: 80px;
+}
+
+.toggle-position {
+  position: absolute;
+  top: 15px;
+  right: 10px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-top .title-responsive {
+  font-size: 17px !important;
+}
+
+.header-bottom .title-responsive,
+.header-bottom .subtitle {
+  font-size: 16px !important;
+}
+
+// Custom properties atravessam o encapsulamento do Angular (herdam pelo DOM real,
+// diferente de seletores CSS comuns), então chegam até o .outline-button:disabled
+// dentro do app-button sem precisar vencer nenhuma disputa de especificidade.
+.btn-history {
+  --outline-disabled-color: #9e9e9e;
+  --outline-disabled-opacity: 1;
+}
+
+// Use ::ng-deep se for escopo limitado do Angular
+// :not(:disabled) garante que o laranja não brigue com o cinza do estado
+// desabilitado definido em app-button.component.scss (.outline-button:disabled).
+::ng-deep .btn-history button:not(:disabled),
+::ng-deep .btn-history .mat-mdc-button:not(:disabled),
+::ng-deep .btn-history .mat-button:not(:disabled) {
+  border-color: #F57C00 !important;
+  color: #F57C00 !important;
+}
+
+::ng-deep .btn-history button:not(:disabled) .mat-icon,
+::ng-deep .btn-history button:not(:disabled) .material-icons,
+::ng-deep .btn-history button:not(:disabled) .icon {
+  color: #F57C00 !important;
+}
+
+
+::ng-deep .btn-history button,
+::ng-deep .btn-history .mat-mdc-button,
+::ng-deep app-button.w-full button,
+::ng-deep app-button.w-full .mat-mdc-button {
+  height: 46px !important; // Ajuste conforme o desejado
+  font-size: 16px;
+}
+
+
+::ng-deep app-button button, /* cobre botão real */
+::ng-deep .mat-mdc-button,   /* cobre botão material */
+::ng-deep .mat-button {
+  display: inline-flex;
+  align-items: center;
+}
+
+::ng-deep app-button button mat-icon,
+::ng-deep app-button button .mat-icon,
+::ng-deep app-button button .material-icons,
+::ng-deep app-button button i.material-icons {
+  margin-right: 8px; /* ajuste conforme o necessário */
+}
+
+/* Se o texto pode aparecer antes do ícone em alguns casos, também adicione: */
+::ng-deep app-button button span + .mat-icon,
+::ng-deep app-button button span + i.material-icons {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+.header-bottom {
+  gap: 2rem;
+}
+
+.header-top{
+  margin-bottom: 0.5rem;
+
+}
+
+
+.header-bottom.tablet-landscape {
+  gap: 0.2rem; // 8px
+}
+
+@media (max-width: 1600px) {
+  .header-top,
+  .header-bottom {
+    padding-right: 60px;
+  }
+}
+

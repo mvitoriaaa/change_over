@@ -1,0 +1,17 @@
+<div class="confirm-dialog">
+  <p class="confirm-title">{{ title | translate }}</p>
+
+  <div class="confirm-actions">
+    <app-button
+      [text]="cancelText | translate"
+      [variant]="'outline'"
+      (clicked)="cancel()">
+    </app-button>
+
+    <app-button
+      [text]="confirmText | translate"
+      [variant]="'primary'"
+      (clicked)="confirm()">
+    </app-button>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="totem-brand-header">
+  <img src="assets/logoFoxconn.png" alt="Foxconn" class="totem-brand-foxconn" />
+  <div class="totem-brand-divider"></div>
+  <img src="assets/changeover_logo.png" alt="Change Over Control" class="totem-brand-logo" />
+  <div class="totem-brand-actions flex align-items-center gap-2 ml-auto">
+    <app-language-button />
+    <app-button
+      [text]="'login.title' | translate"
+      icon="person"
+      variant="primary"
+      (clicked)="onLoginClick()"
+    />
+  </div>
+</div>
+
+<app-page-header
+  id="totem-checklist-listing-page-header"
+  [breadcrumbs]="[]"
+  [title]="'checklist.controle.breadcrumbSubtitle' | translate"
+  [showSearch]="false">
+  <div class="legend-header-slot">
+    <app-checklist-legend></app-checklist-legend>
+  </div>
+</app-page-header>
+
+<div id="totem-checklist-listing-wrapper" class="tabs-and-table-wrapper">
+  <div id="totem-checklist-listing-tab-content" class="table-content">
+    <app-totem-current-tab
+      id="panel-current-tab"
+      [searchInput]="searchTerm()"
+      [activeFilters]="activeFilters()"
+      [smtLinesAll]="smtLines()"
+    />
+  </div>
+</div>

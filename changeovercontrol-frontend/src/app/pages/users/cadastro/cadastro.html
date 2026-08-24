@@ -1,0 +1,216 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"/>
+<app-title [title]="pageTitle()"/>
+
+<div class="card-container">
+
+  <div class="scrollable-container pb-3">
+
+    <!-- ── Dados do Usuário ── -->
+    <app-panel-title [title]="'users.cadastro.panels.userData' | translate"/>
+
+    <form class="py-3 user-form" [formGroup]="form" (submit)="$event.preventDefault();">
+      <div class="grid">
+        <div class="col-12 md:col-6">
+          <mat-form-field class="custom-mat-form-field w-full">
+            <mat-label>{{ 'users.cadastro.fullNameLabel' | translate }}</mat-label>
+            <input matInput formControlName="fullName" [placeholder]="'users.cadastro.fullNameLabel' | translate" maxlength="30">
+            <mat-hint class="text-xs opacity-70">{{ 'users.cadastro.fullNameHint' | translate }}</mat-hint>
+            @if (form.get('fullName')?.hasError('minlength') && form.get('fullName')?.touched) {
+              <mat-error>{{ 'users.cadastro.fullNameError' | translate }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <mat-form-field class="custom-mat-form-field w-full">
+            <mat-label>{{ 'users.cadastro.registrationLabel' | translate }}</mat-label>
+            <input matInput formControlName="registrationNumber" [placeholder]="'users.cadastro.registrationPlaceholder' | translate">
+            <mat-hint class="text-xs opacity-70">{{ 'users.cadastro.registrationHint' | translate }}</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <mat-form-field class="custom-mat-form-field w-full">
+            <mat-label>{{ 'users.cadastro.phoneLabel' | translate }}</mat-label>
+            <input matInput formControlName="corporatePhoneNumber" placeholder="(XX) XXXXX-XXXX" (input)="onPhoneInput($event)">
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <mat-form-field class="custom-mat-form-field w-full">
+            <mat-label>{{ 'users.cadastro.emailLabel' | translate }}</mat-label>
+            <input matInput type="email" formControlName="corporateEmail" (blur)="onEmailBlur()">
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 md:col-6">
+          <app-generic-dropdown
+            [items]="departments()"
+            bindLabel="description"
+            bindValue="id"
+            [limitItems]="false"
+            [placeholder]="'users.cadastro.departmentPlaceholder' | translate"
+            [multiple]="true"
+            formControlName="departmentIdList"
+          />
+        </div>
+
+        <div class="col-12 md:col-6">
+          <div class="flex flex-column gap-1">
+            <span class="perfil-label">{{ 'users.cadastro.profileLabel' | translate }}</span>
+            <mat-checkbox
+              [checked]="isAdmin()"
+              [disabled]="isViewMode()"
+              (change)="onAdminChange($event.checked)"
+            >
+              {{ 'users.cadastro.adminCheckbox' | translate }}
+            </mat-checkbox>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- ── Controle de Acesso ── -->
+    <app-panel-title [title]="'users.cadastro.panels.accessControl' | translate"/>
+
+    <div class="pb-3">
+      @if (isAdmin()) {
+        <p class="admin-notice">{{ 'users.cadastro.adminNotice' | translate }}</p>
+      } @else {
+        <div class="access-table">
+
+          <!-- Group header -->
+          <div class="access-group-header">
+            <div class="module-col"></div>
+            <div class="group-access-control" [style.flex]="roles().length">
+              {{ 'users.cadastro.table.groupAccessControl' | translate }}
+            </div>
+            <div class="group-preferences">
+              {{ 'users.cadastro.table.groupPreferences' | translate }}
+            </div>
+          </div>
+
+          <!-- Column header -->
+          <div class="access-header">
+            <div class="module-col"></div>
+            @for (role of roles(); track role.roleId) {
+              <div class="role-col">{{ 'roles.' + role.internalValue | translate }}</div>
+            }
+            <div class="notification-col">{{ 'users.cadastro.table.notificationsCol' | translate }}</div>
+          </div>
+
+          <!-- Rows -->
+          @for (perm of modulePermissions(); track perm.module.id; let i = $index) {
+            <div class="access-row" [class.access-row-alt]="i % 2 !== 0">
+              <div class="module-col">{{ 'modules.' + perm.module.internalValue | translate }}</div>
+              @for (role of roles(); track role.roleId) {
+                <div class="role-col">
+                  @if (perm.module.roleBlacklist.includes(role.internalValue)) {
+                    <span class="notification-na">—</span>
+                  } @else {
+                      <mat-checkbox
+                        [checked]="getRoleForModule(perm.module.id) === role.roleId"
+                        [disabled]="isAdmin() || isViewMode()"
+                        (change)="setModuleRole(perm.module.id, $event.checked ? role.roleId : null)"
+                      />
+                  }
+                </div>
+              }
+              <div class="notification-col">
+                @if (perm.module.hasNotification) {
+                  <mat-checkbox
+                    [checked]="perm.notificationEnabled"
+                    [disabled]="isAdmin() || isViewMode()"
+                    (change)="toggleNotification(perm.module.id, $event.checked)"
+                  />
+                } @else {
+                  <span class="notification-na">—</span>
+                }
+              </div>
+            </div>
+          }
+
+        </div>
+      }
+    </div>
+
+    <!-- ── Papéis ── -->
+    <app-panel-title [title]="'users.cadastro.panels.roles' | translate"/>
+
+    <div class="roles-description py-3 px-4 border-round-lg mt-3 shadow-1">
+
+      <div class="role-entry">
+        <span class="role-name">{{ 'users.cadastro.rolesDescription.operatorName' | translate }}</span>
+        <ul>
+<!--          <li>{{ 'users.cadastro.rolesDescription.operatorItem1' | translate }}</li>-->
+<!--          <li>{{ 'users.cadastro.rolesDescription.operatorItem2' | translate }}</li>-->
+          <li>{{ 'users.cadastro.rolesDescription.operatorItem3' | translate }}</li>
+<!--          <li>{{ 'users.cadastro.rolesDescription.operatorItem4' | translate }}</li>-->
+          <li>{{ 'users.cadastro.rolesDescription.operatorItem5' | translate }}</li>
+          <li>{{ 'users.cadastro.rolesDescription.operatorItem6' | translate }}</li>
+          <li>{{ 'users.cadastro.rolesDescription.operatorItem7' | translate }}</li>
+          <li>{{ 'users.cadastro.rolesDescription.operatorItem8' | translate }}</li>
+          <li>{{ 'users.cadastro.rolesDescription.operatorItem9' | translate }}</li>
+
+        </ul>
+      </div>
+
+      <div class="role-entry">
+        <span class="role-name">{{ 'users.cadastro.rolesDescription.technicianName' | translate }}</span>
+        <ul>
+          <li>{{ 'users.cadastro.rolesDescription.technicianItem1' | translate }}</li>
+<!--          <li>{{ 'users.cadastro.rolesDescription.technicianItem2' | translate }}</li>-->
+          <li>{{ 'users.cadastro.rolesDescription.technicianItem3' | translate }}</li>
+          <li>{{ 'users.cadastro.rolesDescription.technicianItem4' | translate }}</li>
+<!--          <li>{{ 'users.cadastro.rolesDescription.technicianItem5' | translate }}</li>-->
+<!--          <li>{{ 'users.cadastro.rolesDescription.technicianItem6' | translate }}</li>-->
+<!--          <li>{{ 'users.cadastro.rolesDescription.technicianItem7' | translate }}</li>-->
+        </ul>
+      </div>
+
+      <div class="role-entry">
+        <span class="role-name">{{ 'users.cadastro.rolesDescription.coordinatorName' | translate }}</span>
+        <ul>
+          <li>{{ 'users.cadastro.rolesDescription.coordinatorItem1' | translate }}</li>
+          <li>{{ 'users.cadastro.rolesDescription.coordinatorItem2' | translate }}</li>
+          <li>{{ 'users.cadastro.rolesDescription.coordinatorItem3' | translate }}</li>
+<!--          <li>{{ 'users.cadastro.rolesDescription.coordinatorItem4' | translate }}</li>-->
+          <li>{{ 'users.cadastro.rolesDescription.coordinatorItem5' | translate }}</li>
+<!--          <li>{{ 'users.cadastro.rolesDescription.coordinatorItem6' | translate }}</li>-->
+        </ul>
+      </div>
+
+      <div class="role-entry">
+        <span class="role-name">{{ 'users.cadastro.rolesDescription.managerName' | translate }}</span>
+        <ul>
+          <li>{{ 'users.cadastro.rolesDescription.managerItem1' | translate }}</li>
+        </ul>
+      </div>
+
+      <div class="role-entry">
+        <span class="role-name">{{ 'users.cadastro.rolesDescription.adminName' | translate }}</span>
+        <ul>
+          <li>{{ 'users.cadastro.rolesDescription.adminItem1' | translate }}</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer dentro do card, fora da área rolável -->
+  <footer class="footer-actions">
+    @if (isViewMode()) {
+      <app-button [text]="'users.cadastro.buttons.back' | translate" variant="filter" (clicked)="onCancel()"/>
+    } @else {
+      <app-button [text]="'users.cadastro.buttons.cancel' | translate" variant="filter" (clicked)="onCancel()"/>
+      <app-button
+        [text]="'users.cadastro.buttons.save' | translate"
+        variant="primary"
+        [disabled]="!canSave() || isLoading()"
+        (clicked)="onSave()"
+      />
+    }
+  </footer>
+
+</div>

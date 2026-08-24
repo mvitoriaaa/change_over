@@ -1,0 +1,65 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+::ng-deep .mat-column-actions .action-buttons {
+  align-items: center;
+}
+
+.info-icon-wrapper {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 22px;
+}
+
+.button-modal-wrapper {
+  margin-bottom: 22px;
+}
+
+.info-icon {
+  color: #0288D1;
+  font-size: 28px;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.profile-overflow {
+  font-size: 0.7em;
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+::ng-deep .button-modal .custom-button {
+  height: 44px;
+  width: 260px;
+  padding: 0 24px;
+  font-size: 15px;
+  gap: 10px;
+
+  @media (max-width: 1366px) {
+    width: 220px;
+  }
+}
+
+::ng-deep.action-buttons .custom-user-button button {
+  padding: 6px 0 0 0;
+  height: 40px;
+  width: 40px;
+
+  &:hover {
+    background: #0077FF !important;
+    border-radius: 8px !important;
+
+    .mat-icon {
+      color: #ffffff !important;
+    }
+  }
+}
+

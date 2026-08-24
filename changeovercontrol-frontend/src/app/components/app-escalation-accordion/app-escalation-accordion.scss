@@ -1,0 +1,140 @@
+@use '../../../typography' as *;
+@use '../../../variables' as *;
+
+.escalation-accordion {
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+
+.escalation-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border: none;
+  background: #f8f9fa;
+  cursor: pointer;
+}
+
+.escalation-title {
+  @include body-b3-semibold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-name {
+  @include body-b4-semibold;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background-color: #E8F2FF;
+  color: $primary-color;
+}
+
+.escalation-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.escalation-count {
+  @include body-b4-medium;
+  color: #6b7280;
+}
+
+.escalation-content-wrapper {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 225ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 225ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.escalation-content-wrapper.expanded {
+  max-height: 600px;
+  opacity: 1;
+}
+
+.escalation-content {
+  padding: 16px 18px;
+  border-top: 1px solid #ececec;
+}
+
+.escalation-description {
+  @include body-b4-medium;
+  color: #6b7280;
+  margin: 0 0 16px;
+}
+
+.participants-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.participant-row {
+  display: flex;
+  gap: 14px;
+}
+
+.step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: $primary-color;
+  color: white;
+  @include body-b4-semibold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-line {
+  width: 2px;
+  flex: 1;
+  min-height: 20px;
+  background: #dcdcdc;
+  margin: 4px 0 -1.1rem;
+}
+
+
+.participant-role {
+  @include body-b4-semibold;
+  color: $primary-color;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.participant-name {
+  @include body-b3-semibold;
+  color: #1a1a1a;
+  margin: 2px 0;
+}
+
+.participant-delay {
+  @include body-b4-medium;
+  font-weight: $font-weight-medium;
+  color: #6b7280;
+}
+
+.expand-icon {
+  transition: transform 225ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.expand-icon.expanded {
+  transform: rotate(180deg);
+}

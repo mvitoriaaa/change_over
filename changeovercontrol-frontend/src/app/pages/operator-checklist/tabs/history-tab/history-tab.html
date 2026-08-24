@@ -1,0 +1,44 @@
+<app-table
+  id="history-tab-table"
+  [showPagination]="true"
+  [textNotFound]="notFoundtxt()"
+  [showMessage]="isLoading()"
+  [columns]="historyColumns()"
+  [data]="tableData()"
+  [length]="totalItemsFromServer()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[5, 10, 25, 50]"
+  [pageIndex]="pageIndex()"
+  [activeSort]=""
+  (pageChange)="onPageChange($event)"
+  (sortChange)="onSortChanged($event)">
+  <ng-template actionButtons columnKey="actions" let-row>
+    <button
+      [attr.id]="'btn-view-' + row.id"
+      type="button"
+      [matTooltip]="'table.actions.view' | translate"
+      matTooltipPosition="above"
+      class="icon-button material-symbols-outlined"
+      (click)="onViewClick(row)">
+      visibility
+    </button>
+
+    @if (isDesktop()) {
+      <button
+        [attr.id]="'btn-report-' + row.id"
+        type="button"
+        [matTooltip]="'buttons.report' | translate"
+        matTooltipPosition="above"
+        matTooltipClass="multiline-tooltip"
+        class="icon-button material-symbols-outlined"
+        [disabled]="loadingReportRows().has(row.id)"
+        (click)="onClick(row)">
+        @if (loadingReportRows().has(row.id)) {
+          <mat-spinner id="spinner-report" diameter="18"></mat-spinner>
+        } @else {
+          draft
+        }
+      </button>
+    }
+  </ng-template>
+</app-table>

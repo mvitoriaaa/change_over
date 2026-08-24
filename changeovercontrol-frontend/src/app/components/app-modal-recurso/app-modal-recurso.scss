@@ -1,0 +1,56 @@
+.title {
+  color: #0064d6;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  flex: 1;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 24px 24px 0;
+}
+
+.close-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  color: #757575;
+}
+
+.hint-style {
+  color: #757575;
+  font-size: 12px;
+}
+
+.content-container {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 45px !important;
+  max-height: unset !important;
+
+  .full-width {
+    width: 100%;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 24px 40px !important;
+
+  ::ng-deep button {
+    height: 48px;
+    width: 180px;
+  }
+}
+
+.button-cancel {
+  ::ng-deep .outline-button {
+    color: #000000 !important;
+    border: 1px solid #c6c7c8 !important;
+  }
+}

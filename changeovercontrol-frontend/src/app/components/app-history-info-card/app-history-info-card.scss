@@ -1,0 +1,23 @@
+@use "../../../typography" as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.info-label {
+  @include body-b2-semibold;
+  color: #000000;
+}
+
+.info-value {
+  @include body-b2-regular;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.info-item {
+  flex: 1;
+  padding: 0 16px;
+}

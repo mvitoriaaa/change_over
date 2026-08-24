@@ -1,0 +1,159 @@
+@use '@angular/material' as mat;
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.title {
+  margin-top: 40px;
+  color: #0064D6;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  flex: 1;
+  margin-bottom: 10px;
+}
+
+.close-btn {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  color: #757575;
+  background: #FFFFFF;
+  border: 0;
+}
+
+.not-found {
+  color: #757575;
+  font-size: 16px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+::ng-deep .mat-mdc-dialog-inner-container {
+  height: 590px;
+  width: 720px;
+  border-radius: 16px;
+  overflow: hidden;
+  .flex.flex-column.gap-3.w-full{
+    height: 460px;
+    overflow-y: hidden;
+  }
+}
+
+.form-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.button-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 10;
+  margin-left: 10px;
+  ::ng-deep button {
+    height: 48px !important;
+    width: 48px !important;
+  }
+}
+
+.input-field {
+  display: flex;
+  width: 540px !important;
+  height: 78px;
+}
+
+.list-container {
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 8px;
+  width: 90%;
+  margin-left: 40px;
+
+  &::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #002B5C;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #002B5C;
+  }
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  padding: 12px 0;
+  font-weight: 450;
+  color: #003E85;
+  border-bottom: 1px solid #003E85;
+  width: 90%;
+  margin-left: 40px;
+
+  .cell {
+    text-align: center;
+    color: #003E85;
+  }
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+
+  .index {
+    width: 80px;
+    text-align: center;
+    color: #0064D6;
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  .text {
+    flex: 1;
+    padding: 0 8px;
+    color: #000000;
+    font-weight: 500;
+  }
+
+  .actions {
+    display: flex;
+    gap: 4px;
+    color: #000000;
+  }
+}
+
+.list-container.view-only {
+  max-height: 420px;
+}
+
+.list-container.view-only .list-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+
+  .index {
+    width: auto;
+    text-align: center;
+  }
+
+  .text {
+    text-align: center;
+  }
+}

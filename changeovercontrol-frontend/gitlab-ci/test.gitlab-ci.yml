@@ -1,0 +1,21 @@
+build:test:
+  extends: .build_template
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /^release.*/
+      when: always
+    - when: never
+
+deploy:test:
+  extends: .deploy_template
+  stage: deploy_test
+  tags:
+    - test-changeover
+  resource_group: test
+  environment:
+    name: test
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /^release.*/
+      when: manual
+    - when: never
+  needs:
+    - job: build:test

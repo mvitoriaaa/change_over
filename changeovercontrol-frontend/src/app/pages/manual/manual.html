@@ -1,0 +1,31 @@
+<div class="cover-wrapper flex flex-column h-full w-full">
+  <img src="assets/background.png" class="cover-bg" aria-hidden="true" alt="">
+  <img src="assets/Curvas.svg" class="deco-curves" aria-hidden="true" alt="">
+  <img src="assets/icons/simbolo-changeover.svg" class="deco-symbol" aria-hidden="true" alt="">
+
+  <div class="flex justify-content-between align-items-center cover-header">
+    <img src="assets/icons/Layer_1.png" class="foxconn-logo" alt="Foxconn Hon Hai Technology Group">
+    <span class="version">{{ version }}</span>
+  </div>
+
+  <div class="flex flex-1 align-items-center cover-body">
+    <div class="flex flex-column cover-text">
+      <span class="system-name">Change Over Control</span>
+      <h1 class="manual-title">{{ 'manual.cover.subtitle' | translate }}</h1>
+      <p class="system-desc">{{ 'manual.cover.description' | translate }}</p>
+      <div class="flex flex-wrap gap-4 mt-4">
+        @for (role of roles; track role.label) {
+          <p-tag [value]="role.label | translate" [rounded]="true" [pt]="tagPt(role.color)" />
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-1 justify-content-end align-items-center">
+      <img src="assets/screenshots/Pc.png" class="pc-image" alt="Sistema">
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <span class="copyright-text">{{ 'manual.cover.copyright' | translate }}</span>
+  </div>
+</div>

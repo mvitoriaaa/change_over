@@ -1,0 +1,69 @@
+<div class="flex flex-row mb-0 w-full align-items-center mt-2">
+  <div class="flex-1"></div>
+  <h2 mat-dialog-title class="text-center m-0 mb-2" style="margin: 0;">
+    {{ 'wahaMonitor.dialog.title' | translate }}
+  </h2>
+  <div class="flex-1 text-right pr-3">
+    <mat-icon mat-dialog-close class="cursor-pointer icon-close">close</mat-icon>
+  </div>
+</div>
+
+<mat-dialog-content class="w-full pt-0 mb-6">
+
+  <!-- Fields grid — left col -->
+  <div class="grid pl-4 flex flex-row">
+    <div class="col-6 flex flex-column">
+      <div class="row mb-2 label-details">
+        <label>{{ 'wahaMonitor.table.headers.partNumber' | translate }}: </label>
+        <span>{{ log.partNumber || '-' }}</span>
+      </div>
+      <div class="row mb-2 label-details">
+        <label>{{ 'wahaMonitor.table.headers.smtLine' | translate }}: </label>
+        <span>{{ log.smtLineName || '-' }}</span>
+      </div>
+      <div class="row mb-2 label-details">
+        <label>{{ 'wahaMonitor.table.headers.template' | translate }}: </label>
+        <span>{{ log.templateNumber != null ? 'V' + log.templateNumber : '-' }}</span>
+      </div>
+      <div class="row mb-2 label-details">
+        <label>{{ 'wahaMonitor.table.headers.datetime' | translate }}: </label>
+        <span>{{ log.sentAt | date:"dd/MM/yyyy 'às' HH:mm:ss" }}</span>
+      </div>
+    </div>
+
+    <!-- Fields grid — right col -->
+    <div class="col-6 flex flex-column">
+      <div class="row mb-2 label-details">
+        <label>{{ 'wahaMonitor.table.headers.status' | translate }}: </label>
+        <span>{{ statusLabel }}</span>
+      </div>
+      <div class="row mb-2 label-details">
+        <label>{{ 'wahaMonitor.table.headers.generalDelay' | translate }}: </label>
+        <span>{{ log.overallDelayMinutes != null ? log.overallDelayMinutes + ' min' : '-' }}</span>
+      </div>
+      <div class="row mb-2 label-details">
+        <label>{{ 'wahaMonitor.table.headers.delayedItems' | translate }}: </label>
+        <span>{{ log.delayedItemNumbers || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <mat-divider class="ml-4 mb-3"></mat-divider>
+
+  <!-- Message section -->
+  @if (log.message) {
+    <div class="pl-4 mb-3">
+      <span class="section-label">{{ messageSectionLabel }}</span>
+      <div class="section-body" [innerHTML]="log.message | whatsappFormat"></div>
+    </div>
+  }
+
+  <!-- Error / reason section -->
+  @if (log.errorMessage) {
+    <div class="pl-4">
+      <span class="section-label">{{ errorSectionLabel }}</span>
+      <div class="section-body">{{ log.errorMessage }}</div>
+    </div>
+  }
+
+</mat-dialog-content>

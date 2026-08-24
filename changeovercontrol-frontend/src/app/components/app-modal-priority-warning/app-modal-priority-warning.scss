@@ -1,0 +1,131 @@
+@use '@angular/material' as mat;
+
+:host {
+  z-index: 9999;
+  display: block;
+}
+
+// Overlay com desfoque suave
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+
+  &.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+// Container seguindo as proporções do Figma
+.popup-container {
+  background: white;
+  border-radius: 28px; // Cantos mais arredondados
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  width: 520px;       // Largura levemente maior para o texto respirar
+  min-height: 420px;  // Altura proporcional
+  padding: 48px 40px; // Mais espaço interno
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &.visible {
+    transform: scale(1);
+  }
+}
+
+// Botão de fechar absoluto para não interferir na centralização
+.close-btn-absolute {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: #999;
+  z-index: 10;
+}
+
+.popup-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; // Distribui os itens verticalmente
+  height: 100%;
+  text-align: center;
+  flex: 1;
+
+  .status-icon-container {
+    margin-bottom: 24px;
+
+    .status-icon {
+      font-size: 96px; // Ícone grande como no protótipo
+      height: 96px;
+      width: 96px;
+      color: #007bff; // Azul vibrante do Figma
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .popup-title {
+    font-size: 24px;   // Fonte maior
+    font-weight: 700;  // Mais negrito (Bold)
+    color: #1a1a1a;
+    line-height: 1.35;
+    margin: 0 0 40px 0;
+    max-width: 90%;    // Evita que o texto bata nas laterais
+  }
+}
+
+.popup-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  width: 100%;
+  margin-top: auto;
+
+  button {
+    flex: 1;
+    height: 54px !important; // Botões mais robustos
+    border-radius: 12px !important; // Bordas dos botões acompanhando o modal
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: none; // Evita caixa alta automática
+  }
+
+  .button-cancel {
+    color: #555;
+    border: 2px solid #e0e0e0 !important;
+
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+
+  .button-confirm {
+    background-color: #007bff !important; // Azul do Figma
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.25);
+  }
+}
+
+// Override para remover estilos padrão do Material que podem sobrar
+:host ::ng-deep {
+  .mat-mdc-button-persistent-ripple {
+    display: none;
+  }
+}

@@ -1,0 +1,252 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"/>
+<app-title [title]="'wahaMonitor.pageTitle' | translate"/>
+
+@if (stats()) {
+  <!-- ── CARDS + CHART ────────────────────────────────── -->
+  <div class="cards-chart-section mt-2">
+
+    <!-- LEFT COLUMN: 2×2 grid -->
+    <div class="left-column">
+
+      <!-- Card: Status de envio -->
+      <div class="stat-card p-4 line-height-3" [class.stat-card--paused]="!sendingStatusActive()">
+        <div class="card-top-row">
+          <div class="card-icon-title">
+            @if (sendingStatusActive()) {
+              <mat-icon fontSet="material-icons-outlined" class="card-icon card-icon--active">check_circle</mat-icon>
+            } @else {
+              <mat-icon fontSet="material-icons-outlined" class="card-icon card-icon--paused">pause_circle</mat-icon>
+            }
+            <span class="card-label">{{ 'wahaMonitor.cards.sendingStatus' | translate }}</span>
+          </div>
+          <button mat-icon-button class="info-btn"
+                  [matTooltip]="cbInfoTooltip()"
+                  matTooltipPosition="below"
+                  matTooltipClass="waha-info-tooltip">
+            <mat-icon>info</mat-icon>
+          </button>
+        </div>
+
+        <div class="card-status-row">
+          @if (sendingStatusActive()) {
+            <span class="card-status card-status--active">{{ 'wahaMonitor.cards.active' | translate }}</span>
+          } @else {
+            <span class="card-status card-status--paused">{{ 'wahaMonitor.cards.paused' | translate }}</span>
+            @if (cbRemainingLabel()) {
+              <span class="card-countdown">{{ cbRemainingLabel() }}</span>
+            }
+          }
+        </div>
+
+        <p class="card-description">
+          @if (sendingStatusActive()) {
+            {{ 'wahaMonitor.cards.sendingActiveDesc' | translate }}
+          } @else {
+            {{ 'wahaMonitor.cards.sendingPausedDesc' | translate }}
+          }
+        </p>
+      </div>
+
+      <!-- Card: Envio diário -->
+      <div class="stat-card  p-4 line-height-3">
+        <div class="card-top-row">
+          <div class="card-icon-title">
+            <mat-icon class="card-icon card-icon--send">send</mat-icon>
+            <span class="card-label">{{ 'wahaMonitor.cards.dailySentTitle' | translate }}</span>
+          </div>
+        </div>
+        <div class="card-count-row">
+          <span class="card-count">{{ stats()!.dailySentCount }}/{{ stats()!.suspensionThreshold }}</span>
+          <span class="card-count-percent">({{ dailyPercent() }}%)</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" [ngClass]="dailyBarClass()" [style.width.%]="dailyPercent()"></div>
+        </div>
+      </div>
+
+      <!-- Card: Status WAHA — spans both columns -->
+      <div class="stat-card waha-status-card  p-4 line-height-3" [class.waha-status-card--unavailable]="!wahaStatusUnknown() && !wahaAvailable()">
+        <div class="card-top-row">
+          <div class="card-icon-title">
+            @if (wahaStatusUnknown()) {
+              <mat-icon fontSet="material-icons-outlined" class="card-icon card-icon--paused">help_outline</mat-icon>
+            } @else if (wahaAvailable()) {
+              <mat-icon fontSet="material-icons-outlined" class="card-icon card-icon--active">check_circle</mat-icon>
+            } @else {
+              <mat-icon fontSet="material-icons-outlined" class="card-icon card-icon--error">cancel</mat-icon>
+            }
+            <span class="card-label">{{ 'wahaMonitor.cards.wahaStatus' | translate }}</span>
+          </div>
+        </div>
+        <div class="card-status-row">
+          @if (wahaStatusUnknown()) {
+            <span class="card-status card-status--paused">{{ 'wahaMonitor.cards.unknown' | translate }}</span>
+          } @else if (wahaAvailable()) {
+            <span class="card-status card-status--active">{{ 'wahaMonitor.cards.available' | translate }}</span>
+          } @else {
+            <span class="card-status card-status--error">{{ 'wahaMonitor.cards.unavailable' | translate }}</span>
+          }
+        </div>
+        <p class="card-description">
+          @if (wahaStatusUnknown()) {
+            {{ 'wahaMonitor.cards.wahaUnknownDesc' | translate }}
+          } @else if (wahaAvailable()) {
+            {{ 'wahaMonitor.cards.wahaAvailableDesc' | translate }}
+          } @else {
+            {{ 'wahaMonitor.cards.wahaUnavailableDesc' | translate }}
+            @if (wahaUnavailableSince()) {
+              {{ 'wahaMonitor.cards.unavailableSince' | translate: { date: wahaUnavailableSince() } }}
+            }
+          }
+        </p>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Chart -->
+    <div class="chart-card pb-4 pr-4">
+      <div class="chart-header">
+        <span class="chart-title">{{ 'wahaMonitor.chart.chartTitle' | translate }}</span>
+        <button mat-icon-button [disabled]="isLoading()" (click)="refresh()" [matTooltip]="'wahaMonitor.refresh' | translate">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </div>
+      <div echarts [options]="chartOption()" [autoResize]="true" class="hourly-chart"></div>
+      <div class="chart-bottom-row pt-1">
+        <span class="x-axis-title">{{ 'wahaMonitor.chart.axisX' | translate }}</span>
+        <div class="chart-legend">
+          <span class="legend-item">
+            <span class="legend-swatch legend-swatch--blue"></span>
+            {{ 'wahaMonitor.chart.seriesSent' | translate }}
+          </span>
+          @if (stats()?.maxPerHour != null) {
+            <span class="legend-item pr-3">
+              <span class="legend-swatch legend-swatch--red"></span>
+              {{ 'wahaMonitor.chart.seriesLimit' | translate }}
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+
+  </div>
+}
+
+<!-- ── TABS + TABLE ─────────────────────────────────── -->
+<div class="tabs-and-table-wrapper mt-4">
+  <div class="tabs-header">
+    <button class="tab-button" [class.active]="activeTab() === 'historico'" (click)="activeTab.set('historico')">
+      {{ 'wahaMonitor.tabs.history' | translate }}
+    </button>
+    <button class="tab-button" [class.active]="activeTab() === 'pendentes'" (click)="activeTab.set('pendentes')">
+      {{ 'wahaMonitor.tabs.pending' | translate }}
+    </button>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- HISTÓRICO -->
+    @if (activeTab() === 'historico') {
+      <div class="table-scroll-wrapper">
+        <table class="monitor-table">
+          <thead>
+            <tr>
+              <th>{{ 'wahaMonitor.table.headers.partNumber' | translate }}</th>
+              <th>{{ 'wahaMonitor.table.headers.smtLine' | translate }}</th>
+              <th>{{ 'wahaMonitor.table.headers.template' | translate }}</th>
+              <th>{{ 'wahaMonitor.table.headers.datetime' | translate }}</th>
+              <th>{{ 'wahaMonitor.table.headers.delayedItems' | translate }}</th>
+              <th>{{ 'wahaMonitor.table.headers.generalDelay' | translate }}</th>
+              <th>{{ 'wahaMonitor.table.headers.status' | translate }}</th>
+              <th class="th-actions"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (logs().length === 0) {
+              <tr class="empty-row">
+                <td colspan="8" class="empty-state-cell">
+                  <div class="table-empty-state">
+                    <img src="/assets/nao-encontrado.png" alt="empty">
+                    <p class="not-found">{{ 'wahaMonitor.table.empty.noLogs' | translate }}</p>
+                  </div>
+                </td>
+              </tr>
+            } @else {
+              @for (l of logs(); track l.id) {
+                <tr class="line-hover" (click)="openDetail(l)">
+                  <td>{{ l.partNumber || '-' }}</td>
+                  <td>{{ l.smtLineName || '-' }}</td>
+                  <td>{{ l.templateNumber != null ? 'V' + l.templateNumber : '-' }}</td>
+                  <td>{{ l.sentAt | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+                  <td>{{ l.delayedItemNumbers || '-' }}</td>
+                  <td>{{ l.overallDelayMinutes != null ? l.overallDelayMinutes + ' min' : '-' }}</td>
+                  <td>
+                    <span class="status-chip"
+                          [class.status-chip--sent]="l.status === 'SENT'"
+                          [class.status-chip--failed]="l.status === 'FAILED'"
+                          [class.status-chip--skipped]="l.status === 'SKIPPED'">
+                      {{ logStatusLabel(l.status) }}
+                    </span>
+                  </td>
+                  <td class="action-cell">
+                    <button mat-icon-button class="flex flex-column align-items-center justify-content-center"
+                            [matTooltip]="'wahaMonitor.table.actions.viewDetails' | translate"
+                            matTooltipPosition="above"
+                            (click)="$event.stopPropagation(); openDetail(l)">
+                      <mat-icon fontSet="material-icons-outlined">visibility</mat-icon>
+                    </button>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+      <mat-paginator
+        [length]="totalElements()"
+        [pageSize]="pageSize"
+        [pageIndex]="currentPage()"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+        class="custom-paginator">
+      </mat-paginator>
+    }
+
+    <!-- PENDENTES -->
+    @if (activeTab() === 'pendentes') {
+      <div class="table-scroll-wrapper">
+        <table class="monitor-table">
+          <thead>
+            <tr>
+              <th>{{ 'wahaMonitor.table.headers.operationId' | translate }}</th>
+              <th>{{ 'wahaMonitor.table.headers.scheduledFor' | translate }}</th>
+              <th>{{ 'wahaMonitor.table.headers.createdAt' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (queue().length === 0) {
+              <tr class="empty-row">
+                <td colspan="3" class="empty-state-cell">
+                  <div class="table-empty-state">
+                    <img src="/assets/nao-encontrado.png" alt="empty">
+                    <p class="not-found">{{ 'wahaMonitor.table.empty.noPending' | translate }}</p>
+                  </div>
+                </td>
+              </tr>
+            } @else {
+              @for (q of queue(); track q.id) {
+                <tr>
+                  <td>{{ q.checklistOperationId }}</td>
+                  <td>{{ q.scheduledSendAt | date:"dd/MM/yyyy 'às' HH:mm:ss" }}</td>
+                  <td>{{ q.createdAt | date:'dd/MM/yyyy' }}</td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </div>
+</div>

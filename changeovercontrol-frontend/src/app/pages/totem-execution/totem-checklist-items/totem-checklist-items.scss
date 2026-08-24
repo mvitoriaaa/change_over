@@ -1,0 +1,110 @@
+::ng-deep .checklist-container {
+  .mat-expansion-panel {
+    .value-bar {
+      transition: all 1s !important;
+    }
+
+    .mat-mdc-form-field-hint-wrapper {
+      padding: 0;
+    }
+
+    border-radius: 8px !important;
+
+    .mat-expansion-panel-header {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding: 0 25px 0 0;
+      height: 58px !important;
+      border-radius: 8px 8px 0 0 !important;
+
+      .mat-content {
+        height: 100% !important;
+      }
+    }
+
+    .mat-expansion-panel-header-title {
+      color: #fff !important;
+    }
+
+    .mat-expansion-indicator svg{
+      fill: #fff !important;
+
+      &::after {
+        fill: #fff !important;
+      }
+    }
+
+    .mat-expansion-indicator::after {
+      margin-top: -3px;
+      color: #fff !important;
+    }
+  }
+
+  .mat-expansion-panel.todo {
+    box-shadow: inset 0 0 0 1.5px var(--co-primary-dark) !important;
+
+    .mat-expansion-panel-header {
+      background: var(--co-primary-dark) !important;
+    }
+
+    .mat-mdc-radio-button .mdc-radio__native-control:disabled+.mdc-radio__background>.mdc-radio__outer-circle {
+      border-color: var(--co-bg-default-disabled) !important;
+    }
+  }
+
+  .mat-expansion-panel.doing {
+    box-shadow: inset 0 0 0 1.5px #0288D1 !important;
+
+    .mat-expansion-panel-header {
+      background: #0288D1 !important;
+    }
+
+    .item-number {
+      color: #0288D1 !important;
+    }
+  }
+
+  .mat-expansion-panel.pending {
+    box-shadow: inset 0 0 0 1.5px #F57C00 !important;
+
+    .mat-expansion-panel-header {
+      background: #F57C00 !important;
+    }
+
+    .item-number {
+      color: #F57C00 !important;
+    }
+  }
+
+  .mat-expansion-panel.disabled {
+    box-shadow: inset 0 0 0 1.5px var(--co-bg-default-disabled) !important;
+
+    .mat-expansion-panel-header, .bg-bar {
+      background: var(--co-bg-default-disabled) !important;
+    }
+
+    .item-number {
+      color: var(--co-bg-default-disabled) !important;
+    }
+
+    .mat-expansion-panel-body * {
+      color: var(--co-bg-default-disabled) !important;
+    }
+
+    .mat-mdc-radio-button .mdc-radio__native-control:disabled+.mdc-radio__background>.mdc-radio__outer-circle {
+      border-color: var(--co-bg-default-disabled) !important;
+    }
+  }
+
+  .mat-expansion-panel.done {
+    box-shadow: inset 0 0 0 1.5px #388E3C !important;
+
+    .mat-expansion-panel-header {
+      background: #388E3C !important;
+    }
+
+    .item-number {
+      color: #388E3C !important;
+    }
+  }
+}

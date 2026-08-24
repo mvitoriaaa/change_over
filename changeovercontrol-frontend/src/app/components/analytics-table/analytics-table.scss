@@ -1,0 +1,123 @@
+.analytics-table {
+  padding: 1rem;
+
+  background: #fff;
+  border: 1px solid #dce1ea;
+  border-radius: 8px;
+}
+
+.header {
+  margin-bottom: 1rem;
+
+  h3 {
+    margin: 0;
+    color: #132a63;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: .5rem 0 0;
+    color: #7c8aa5;
+    font-size: .75rem;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: .75rem;
+  border: 1px solid #dce1ea;
+  text-align: center;
+}
+
+th {
+  background: #f8fafc;
+  color: #667085;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.pattern {
+  text-align: left;
+  font-weight: 500;
+  color: #132a63;
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background: #fafbfd;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+
+  margin-top: 1rem;
+
+  font-size: .75rem;
+  color: #7c8aa5;
+}
+
+.intensity {
+  display: flex;
+  gap: .25rem;
+}
+
+.intensity-color {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+
+  &--1 {
+    background: #d1fae5;
+  }
+
+  &--2 {
+    background: #86efac;
+  }
+
+  &--3 {
+    background: #4ade80;
+  }
+
+  &--4 {
+    background: #22c55e;
+  }
+
+  &--5 {
+    background: #15803d;
+  }
+}
+
+.value-cell {
+  font-weight: 600;
+  transition: background-color .2s ease;
+}
+
+.intensity-1 {
+  background: #e8f5ea;
+}
+
+.intensity-2 {
+  background: #b7e4c7;
+}
+
+.intensity-3 {
+  background: #74d99b;
+}
+
+.intensity-4 {
+  background: #40c96d;
+  color: #fff;
+}
+
+.intensity-5 {
+  background: #188038;
+  color: #fff;
+}

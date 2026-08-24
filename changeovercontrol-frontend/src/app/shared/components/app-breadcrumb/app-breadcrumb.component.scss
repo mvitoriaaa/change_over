@@ -1,0 +1,35 @@
+@use '../../../../typography' as *;
+
+.breadcrumb-nav {
+ @include body-b4-medium;
+  margin-bottom: 12px;
+  line-height: 100%;
+  letter-spacing: 0;
+
+  .breadcrumb-list {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+    color: black;
+    font-size: $font-size-sm;
+
+    .breadcrumb-item {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      font-size: 12px;
+
+      .breadcrumb-separator {
+        margin: 0 8px;
+        color: #142936;
+      }
+
+      .breadcrumb-current {
+        @include body-b4-semibold;
+        color: #002B5C;
+      }
+    }
+  }
+}

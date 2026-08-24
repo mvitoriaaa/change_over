@@ -1,0 +1,23 @@
+<div id="current-tab-grid" class="grid w-full scroll-container align-content-start">
+  @if (filteredIds().length > 0) {
+    @for (id of filteredIds(); track id) {
+      @if (getItemSignal(id); as itemSignal) {
+        <app-totem-checklist-card
+          [attr.id]="'totem-checklist-card-' + id"
+          [checklist]="itemSignal()"
+          [executionDetailsInput]="getExecutionSignal(id)?.() ?? null"
+          class="col-12 xl:col-6"
+        />
+      }
+    }
+  } @else if (!isLoading()) {
+    <div
+      id="current-tab-empty-state"
+      class="w-full flex flex-column justify-content-center align-items-center bg-white mb-2 border-round-bottom-xl">
+      <img id="current-tab-empty-img" src="/assets/nao-encontrado.png" alt="empty table" class="w-3">
+      <p id="current-tab-empty-text" class="text-not-found">
+        {{ 'table.notFound.noChecklistInProgress' | translate }}
+      </p>
+    </div>
+  }
+</div>

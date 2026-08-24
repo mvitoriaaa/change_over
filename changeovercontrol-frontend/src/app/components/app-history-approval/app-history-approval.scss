@@ -1,0 +1,25 @@
+@use '../../../typography' as *;
+.card-history{
+  background: #F9FAFB;
+}
+.title-card{
+  @include body-b3-semibold;
+  color: #757575;
+}
+.status-icon {
+  font-weight: bold;
+
+  &--pending {
+    color: #F57C00;
+  }
+
+  &--approved {
+    color: #388E3C;
+  }
+
+  &--rejected {
+    color: #C83901;
+  }
+}
+
+

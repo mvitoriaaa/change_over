@@ -1,0 +1,178 @@
+@use '../../../typography' as *;
+@use '../../../variables' as *;
+
+:host {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.button-modal-wrapper {
+  margin-bottom: 2px;
+}
+
+::ng-deep .button-modal .custom-button {
+  height: 48px;
+  width: 260px;
+  padding: 0 24px;
+  font-size: 15px;
+  gap: 10px;
+
+  @media (max-width: 1366px) {
+    width: 220px;
+  }
+}
+
+
+.container-period {
+  position: relative;
+  display: block;
+  width: 100%;
+
+
+
+  // Elementos específicos do Material Angular com cursor pointer
+  ::ng-deep {
+    .mat-mdc-input-element,
+    .mat-mdc-form-field-flex,
+    {
+      cursor: pointer !important;
+    }
+  }
+
+
+  &.has-period-data {
+    .mat-mdc-input-element {
+      color: $primary-color;
+    }
+
+
+    .mat-icon[matSuffix],
+    [matSuffix] .mat-icon {
+      color: $primary-color;
+    }
+
+    .clear-icon,
+    .drop-icon {
+      color: $primary-color;
+    }
+
+
+    ::ng-deep .mat-datepicker-toggle {
+      .mat-datepicker-toggle-default-icon {
+        color: $primary-color;
+      }
+    }
+  }
+}
+
+.actions-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: -30px;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+
+.left-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+  flex: 1;
+}
+
+.tabs-and-table-wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+.container-period {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 5px 5px -3px rgba(0, 0, 0, 0.2),
+  0px 8px 10px 1px rgba(0, 0, 0, 0.14),
+  0px 3px 14px 2px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  overflow: visible;
+  animation: mat-select-fade-in 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes mat-select-fade-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+// Ícone rotacionado
+.rotated {
+  transform: rotate(180deg);
+  transition: transform 150ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+// Hover effect
+.custom-select-container:hover .mat-mdc-form-field-outline {
+  color: rgba(0, 0, 0, 0.87);
+}
+
+// Focus state
+.custom-select-container.focused .mat-mdc-form-field-outline {
+  color: var(--mat-form-field-focus-select-arrow-color);
+}
+
+@media (max-width: 480px) {
+  .actions-container {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .left-actions {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .filters-group {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .actions-container {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .left-actions {
+    flex: 1;
+    min-width: 0;
+  }
+
+}
+

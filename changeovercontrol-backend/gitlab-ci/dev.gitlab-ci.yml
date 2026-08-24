@@ -1,0 +1,85 @@
+build_backend_develop:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  environment:
+    name: development
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+    IMAGE_TAG: ${BACKEND_APP_VERSION}.${CI_PIPELINE_ID}
+  needs:
+    - job: build_base_backend
+      optional: true
+    - job: build_base_prometheus
+      optional: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+      when: always
+    - when: never
+
+  script:
+    - |
+      echo "IMAGE_TAG=${IMAGE_TAG}" > .env
+      echo "BACK_END_IMAGE_NAME=${BACK_END_IMAGE_NAME}" >> .env
+
+    - docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
+
+    - docker compose build --pull
+    - docker compose push
+
+  artifacts:
+    paths:
+      - .env
+    expire_in: 30 days
+
+  allow_failure: false
+
+
+deploy_backend_develop:
+  stage: deploy
+  image: docker:27
+  tags:
+    - development-changeover
+  resource_group: development
+  environment:
+    name: development
+  variables:
+    DOCKER_HOST: unix:///var/run/docker.sock
+    DOCKER_TLS_CERTDIR: ""
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+      when: always
+    - when: never
+
+  script:
+    - source .env
+
+    - docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
+
+    - CURRENT_TAG=$(docker ps --filter "name=${BACKEND_CONTAINER_NAME}" --format "{{.Image}}" | cut -d':' -f2 || echo "none")
+
+    - echo "PREVIOUS_ENVIRONMENT_TAG=${CURRENT_TAG}" >> .env
+
+    - docker compose down  --remove-orphans
+
+    - |
+      if docker compose pull; then
+        echo "✅ Imagem encontrada no GitLab. Prosseguindo..."
+      else 
+          echo "=== ❌ ERRO: Imagem não encontrada no GitLab! Iniciando Rollback... ==="
+          docker compose logs --no-color --tail=300
+          export IMAGE_TAG=${CURRENT_TAG}
+          docker compose up -d --wait
+          echo "🔄 Rollback concluído. Versão anterior restaurada com sucesso. Versão ${IMAGE_TAG} carregada."
+          exit 1
+      fi 
+
+    - docker compose up -d --wait
+
+  artifacts:
+    paths:
+      - .env
+    expire_in: 30 days
+
+  allow_failure: false

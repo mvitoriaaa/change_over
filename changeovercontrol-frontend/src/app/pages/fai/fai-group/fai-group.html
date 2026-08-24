@@ -1,0 +1,128 @@
+<div class="group-container">
+  <mat-accordion>
+    <mat-expansion-panel
+      [(expanded)]="panelOpenState"
+      (opened)="panelOpenState.set(true)"
+      (closed)="panelOpenState.set(false)"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title
+          (click)="onPanelEvent($event)"
+        >
+          <div
+            class="pl-3 flex align-items-center h-full"
+            (click)="stopEvent($event)"
+          >
+            <button class="btn-group-title cursor-pointer">
+              @if (showInput()) {
+                <input
+                  id="inputItemTitle_{{index()}}"
+                  type="text"
+                  (click)="stopEvent($event)"
+                  [formControl]="inputControl"
+                  class="group-title-input px-3"
+                  maxlength="50"
+                  (blur)="onInputBlur()"
+                  (input)="onInputChange()"
+                  autocomplete="off"
+                  (keydown.enter)="onPanelEvent($event)"
+                  (keyup.enter)="onInputBlur()"
+                  (keydown.space)="$event.stopPropagation()"
+                >
+              } @else {
+                <span (click)="toggleInput($event)" class="text-bold w-full px-3">
+                  {{ group().name }}
+                </span>
+              }
+            </button>
+          </div>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <form id="section_{{sectionIndex()}}_group_{{index()}}_form" [formGroup]="itemForm()" class="flex gap-3">
+        <mat-form-field class="description-field">
+          <mat-label>Descrição da atividade</mat-label>
+          <textarea
+            style="height: 18px; resize: none" matInput formControlName="description"
+            maxlength="200"
+          ></textarea>
+          <mat-hint>Máx. 200 caracters</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="answer-mat-form-field">
+          <mat-label>Resposta 1</mat-label>
+          <mat-select formControlName="answer1">
+            @for (itemType of itemTypeOptions; track itemType) {
+              <mat-option [value]="itemType">
+                {{ itemType }}
+              </mat-option>
+            } @empty {
+              <mat-option [disabled]="true">Sem opções disponíveis</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        @for (answerNum of [2,3,4]; track answerNum) {
+          <mat-form-field class="answer-mat-form-field">
+            <mat-label>Resposta {{ answerNum }}</mat-label>
+            <mat-select formControlName="answer{{answerNum}}">
+              @if (itemForm().controls['answer' + answerNum].value) {
+                <mat-option [value]="null">
+                  Desmarcar
+                </mat-option>
+              }
+              @for (itemType of itemTypeOptions; track itemType) {
+                <mat-option [value]="itemType">
+                  {{ itemType }}
+                </mat-option>
+              } @empty {
+                <mat-option [disabled]="true">Sem opções disponíveis</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        }
+
+        <div class="add-item-btn">
+          <app-button
+            text=""
+            variant="primary"
+            icon="check"
+            (click)="addItem()"
+          />
+        </div>
+      </form>
+
+      <div class="pt-2 pb-2">
+        <div class="group-items-header p-text text-center">
+          <div class="flex-1">
+            <span>Item</span>
+          </div>
+          @for (position of [1,2,3,4] ; track position) {
+            <div class="p-header">
+              <span>Resposta {{ position }}</span>
+            </div>
+          }
+          <div class="p-header-actions"></div>
+        </div>
+        @for (item of group().items; track item) {
+          <div [class.in-edit]="editIndex() === $index">
+            <app-fai-item
+              [item]="item"
+              (onDelete)="removeItem($index)"
+              (onEdit)="onEdit($index)"
+            />
+            <div class="w-full opacity-30" [class.border-bottom-1]="!$last"></div>
+          </div>
+        } @empty {
+          <div class="pt-3">
+            <span>Adicione um novo item preenchendo os campos acima e clicando no botão ao lado.</span>
+          </div>
+        }
+      </div>
+
+      <div class="mt-3">
+        <a (click)="onDelete.emit()" class="delete-text">Excluir grupo</a>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>

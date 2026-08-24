@@ -1,0 +1,28 @@
+<app-dashboard-filters
+  [smtLineOptions]="smtLineFilterOptions()"
+  [partNumberOptions]="partNumberFilterOptions()"
+  [lastUpdated]="lastUpdated()"
+  (filtersChange)="onFiltersChange($event)"
+  (refreshClick)="manualRefresh()"
+/>
+
+<app-panel-title [title]="'dashboard.generalData' | translate"/>
+
+<app-dashboard-changeover-cards
+  [summary]="data()?.summary ?? null"
+  [isLoading]="isLoading()"
+/>
+
+<app-dashboard-changeover-charts
+  [avgBySmtLine]="data()?.avgBySmtLine ?? []"
+  [bottlenecks]="data()?.bottlenecks ?? []"
+  [compliance]="data()?.compliance ?? null"
+  [monthlyTrend]="data()?.monthlyTrend ?? []"
+  [avgByPartNumber]="data()?.avgByPartNumber ?? []"
+  [isLoading]="isLoading()"
+/>
+
+<app-dashboard-changeover-history
+  [entries]="data()?.recentHistory ?? []"
+  [isLoading]="isLoading()"
+/>

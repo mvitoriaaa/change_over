@@ -1,0 +1,1 @@
+var ROUTES_INDEX = {"name":"<root>","kind":"module","className":"TemplatePlaygroundModule","children":[{"name":"LoginComponent","kind":"component","path":"login","filename":"src/app/app.routes.ts"},{"name":"Main","kind":"component","path":"change-over-control","filename":"src/app/app.routes.ts"}]}

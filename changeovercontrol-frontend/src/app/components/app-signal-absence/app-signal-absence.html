@@ -1,0 +1,90 @@
+<div class="filter-modal">
+  <div class="modal-header">
+    <app-title [title]="'titles.sinalAbsence' | translate"></app-title>
+    <mat-icon class="close-button" (click)="closeModal()">close</mat-icon>
+  </div>
+
+  <mat-dialog-content>
+
+    <p class="w-full description-text"> {{ 'details.descriptions.signalAbsenceDescription' | translate }} </p>
+
+    <!-- Formulário -->
+    <div [formGroup]="form()" (ngSubmit)="onSave()">
+
+      <!-- Seção Funcionário Atual -->
+      <div class="subtitle-section-current">
+        <app-subtitle-filter [subtitle]="'filters.sections.currentEmployee' | translate"/>
+      </div>
+      <mat-form-field class="w-full">
+        <mat-label>{{ 'details.labels.signalAbsenceCurrentEmployeeLabel' | translate }}</mat-label>
+        <input
+          matInput
+          formControlName="currentEmployeeFullName"
+          [placeholder]="'details.placeholders.signalAbsenceCurrentEmployeePlaceholder' | translate"
+        >
+      </mat-form-field>
+
+      <div class="time-section">
+        <app-filter-period
+          xIconColor="#666"
+          [label]="'details.labels.signalAbsencePeriodAbsenceLabel' | translate"
+          [minDate]="minDate()"
+          [hasTimesPicker]="false"
+          [showClearButton]="showClearButton()"
+          [disabledDateRange]="disabledDateRange()"
+          [selectedPeriodData]="selectedPeriodData()"
+          (periodDataOutput)="onPeriodDataChange($event)"
+        />
+      </div>
+
+      <!-- Seção Funcionário Substituto -->
+      <div class="subtitle-section-substitute">
+        <app-subtitle-filter [subtitle]="'filters.sections.substituteEmployee' | translate"/>
+      </div>
+      <!-- FormGroup aninhado para dados do substituto -->
+      <div formGroupName="formAux">
+        <!-- Funcionário -->
+        <app-generic-dropdown
+          class="w-full"
+          [label]="'details.labels.signalAbsenceSubstituteEmployeeDropdownLabel' | translate"
+          [placeholder]="'details.placeholders.signalAbsenceSubstituteEmployeeDropdownPlaceholder' | translate"
+          [searchPlaceholder]="'details.placeholders.signalAbsenceSubstituteEmployeeSearchPlaceholder' | translate"
+          formControlName="substituteEmployeeRegistrationNumber"
+          [items]="substituteUsers()"
+          [isLoadingItems]="isLoadingSubstitutes()"
+          [bindLabel]="substituteBindLabel"
+          bindValue="registrationNumber"
+          [numericOnly]="true"
+          (searchChange)="onSubstituteSearchChange($event)"
+        ></app-generic-dropdown>
+
+        <!-- Celular -->
+        <mat-form-field class="w-full">
+          <mat-label>{{ 'details.labels.signalAbsenceSubstituteEmployeeCorporateCellPhoneLabel' | translate }}</mat-label>
+          <input
+            matInput
+            formControlName="substituteEmployeeCorporateCellPhone"
+            [placeholder]="'details.placeholders.signalAbsenceSubstituteEmployeeCorporateCellPhonePlaceholder' | translate"
+          >
+        </mat-form-field>
+
+      </div>
+
+    </div>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="action-buttons">
+    <app-button
+      [text]="'buttons.save' | translate"
+      [variant]="'primary'"
+      [disabled]="isSaveDisabled()"
+      (clicked)="onSave()"
+    ></app-button>
+    <app-button
+      [text]="'buttons.cancel' | translate"
+      [variant]="'outline'"
+      (clicked)="closeModal()"
+    ></app-button>
+  </mat-dialog-actions>
+</div>

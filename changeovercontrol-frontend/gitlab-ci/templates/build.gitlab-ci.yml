@@ -1,0 +1,30 @@
+# Template compartilhado pelos jobs de build (development e test).
+# Cada ambiente real só declara environment:/rules: — o resto vive aqui.
+.build_template:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+    IMAGE_TAG: ${FRONTEND_APP_VERSION}.${CI_PIPELINE_ID}
+  needs:
+    - job: base
+      optional: true
+
+  script:
+    - |
+      echo "IMAGE_TAG=${IMAGE_TAG}" > .env
+      echo "FRONT_END_IMAGE_NAME=${FRONT_END_IMAGE_NAME}" >> .env
+
+    - docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
+
+    - docker compose build
+    - docker compose push
+
+  artifacts:
+    paths:
+      - .env
+    expire_in: 30 days
+
+  allow_failure: false

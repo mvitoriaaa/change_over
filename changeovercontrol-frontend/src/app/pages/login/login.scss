@@ -1,0 +1,56 @@
+@use '../../../typography' as *;
+@use '../../../variables' as *;
+
+.logo-bottom {
+  max-width: 190px;
+  aspect-ratio: 4/1;
+}
+
+.login-title {
+  font-family: 'General-Sans', sans-serif;
+  font-weight: 500;
+  font-size: 36px;
+  color: $primary-color;
+}
+
+.login-sub-title {
+  @include body-b1-regular;
+  width: 80%;
+  color: black;
+  span {
+    @include body-b1-semibold;
+    color: #000D26;
+  }
+}
+
+.alert-password {
+  @include body-b4-medium;
+  color: #292929;
+}
+
+.back-to-totem-link {
+  font-family: 'General-Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0077FF;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.manual-link-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.manual-link {
+  @include body-b4-medium;
+  color: #888;
+  text-decoration: none;
+
+  &:hover {
+    color: $primary-color;
+    text-decoration: underline;
+  }
+}

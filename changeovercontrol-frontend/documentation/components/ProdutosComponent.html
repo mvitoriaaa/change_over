@@ -1,0 +1,2560 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>change-over-control documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">change-over-control documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ProdutosComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/pages/produtos/produtos.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+                <code>OnDestroy</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">providers</td>
+                <td class="col-md-9">
+                            <code>DatePipe</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-produtos</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>CommonModule</code>
+                                <code><a href="../components/AppTitleComponent.html" target="_self" >AppTitleComponent</a></code>
+                                <code><a href="../components/AppSearchbarComponent.html" target="_self" >AppSearchbarComponent</a></code>
+                                <code><a href="../components/ContainerComponent.html" target="_self" >ContainerComponent</a></code>
+                                <code><a href="../components/AppButtonComponent.html" target="_self" >AppButtonComponent</a></code>
+                                <code><a href="../components/AppTableComponent.html" target="_self" >AppTableComponent</a></code>
+                            <code>MatDividerModule</code>
+                                <code><a href="../components/AppBreadcrumbComponent.html" target="_self" >AppBreadcrumbComponent</a></code>
+                            <code>MatProgressSpinnerModule</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./produtos.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./produtos.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#activeFilters" >activeFilters</a>
+                            </li>
+                            <li>
+                                <a href="#activeSortForTable" >activeSortForTable</a>
+                            </li>
+                            <li>
+                                <a href="#activeTab" >activeTab</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#allBomData" >allBomData</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                <a href="#bomData" >bomData</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#bomService" >bomService</a>
+                            </li>
+                            <li>
+                                <a href="#breadcrumbs" >breadcrumbs</a>
+                            </li>
+                            <li>
+                                <a href="#currentAppliedFilters" >currentAppliedFilters</a>
+                            </li>
+                            <li>
+                                <a href="#currentTableColumns" >currentTableColumns</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#dialog" >dialog</a>
+                            </li>
+                            <li>
+                                <a href="#filteredData" >filteredData</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#filterModal" >filterModal</a>
+                            </li>
+                            <li>
+                                <a href="#hasActiveFilters" >hasActiveFilters</a>
+                            </li>
+                            <li>
+                                <a href="#historyLoading" >historyLoading</a>
+                            </li>
+                            <li>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <a href="#pageIndex" >pageIndex</a>
+                            </li>
+                            <li>
+                                <a href="#pageSize" >pageSize</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#params" >params</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#rawBomHistory" >rawBomHistory</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#refreshTrigger" >refreshTrigger</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#searchInput" >searchInput</a>
+                            </li>
+                            <li>
+                                <a href="#searchTerm" >searchTerm</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#snackBar" >snackBar</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#sortPropertyMap" >sortPropertyMap</a>
+                            </li>
+                            <li>
+                                <a href="#sortState" >sortState</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#subscriptions" >subscriptions</a>
+                            </li>
+                            <li>
+                                <a href="#tableColumnsAtuais" >tableColumnsAtuais</a>
+                            </li>
+                            <li>
+                                <a href="#tableColumnsHistorico" >tableColumnsHistorico</a>
+                            </li>
+                            <li>
+                                <a href="#tableData" >tableData</a>
+                            </li>
+                            <li>
+                                <a href="#totalItemsFromServer" >totalItemsFromServer</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#websocketService" >websocketService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#ngOnDestroy" >ngOnDestroy</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onPageChange" >onPageChange</a>
+                            </li>
+                            <li>
+                                <a href="#onSearchChange" >onSearchChange</a>
+                            </li>
+                            <li>
+                                <a href="#onSortChanged" >onSortChanged</a>
+                            </li>
+                            <li>
+                                <a href="#onTableAction" >onTableAction</a>
+                            </li>
+                            <li>
+                                <a href="#openFilterModal" >openFilterModal</a>
+                            </li>
+                            <li>
+                                <a href="#openViewDetails" >openViewDetails</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#refreshTableData" >refreshTableData</a>
+                            </li>
+                            <li>
+                                <a href="#selectTab" >selectTab</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#showErrorToast" >showErrorToast</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#showSuccessToast" >showSuccessToast</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="171" class="link-to-prism">src/app/pages/produtos/produtos.ts:171</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnDestroy"></a>
+                    <span class="name">
+                        <span ><b>ngOnDestroy</b></span>
+                        <a href="#ngOnDestroy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnDestroy()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="190"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:190</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="184"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:184</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onPageChange"></a>
+                    <span class="name">
+                        <span ><b>onPageChange</b></span>
+                        <a href="#onPageChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onPageChange(event: PageEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="234"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:234</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>PageEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSearchChange"></a>
+                    <span class="name">
+                        <span ><b>onSearchChange</b></span>
+                        <a href="#onSearchChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSearchChange(searchValue: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="229"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:229</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>searchValue</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSortChanged"></a>
+                    <span class="name">
+                        <span ><b>onSortChanged</b></span>
+                        <a href="#onSortChanged"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSortChanged(sortEvent: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="195"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:195</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>sortEvent</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onTableAction"></a>
+                    <span class="name">
+                        <span ><b>onTableAction</b></span>
+                        <a href="#onTableAction"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onTableAction(event: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="258"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:258</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openFilterModal"></a>
+                    <span class="name">
+                        <span ><b>openFilterModal</b></span>
+                        <a href="#openFilterModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openFilterModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="294"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:294</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openViewDetails"></a>
+                    <span class="name">
+                        <span ><b>openViewDetails</b></span>
+                        <a href="#openViewDetails"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openViewDetails()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="334"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:334</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refreshTableData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>refreshTableData</b></span>
+                        <a href="#refreshTableData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>refreshTableData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="221"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:221</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectTab"></a>
+                    <span class="name">
+                        <span ><b>selectTab</b></span>
+                        <a href="#selectTab"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectTab(tab: "atuais" | "historico")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="125"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>tab</td>
+                                            <td>
+                                                        <code>&quot;atuais&quot; | &quot;historico&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showErrorToast"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>showErrorToast</b></span>
+                        <a href="#showErrorToast"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>showErrorToast(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="350"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:350</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showSuccessToast"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>showSuccessToast</b></span>
+                        <a href="#showSuccessToast"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>showSuccessToast(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="241"
+                                    class="link-to-prism">src/app/pages/produtos/produtos.ts:241</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeFilters"></a>
+                    <span class="name">
+                        <span ><b>activeFilters</b></span>
+                        <a href="#activeFilters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;BomFilters&gt;({})</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/pages/produtos/produtos.ts:65</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeSortForTable"></a>
+                    <span class="name">
+                        <span ><b>activeSortForTable</b></span>
+                        <a href="#activeSortForTable"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const state &#x3D; this.sortState();
+    const activeSort: { [key: string]: string | null } &#x3D; {};
+
+    state.forEach(sort &#x3D;&gt; {
+      const frontEndKey &#x3D; Object.keys(this.sortPropertyMap).find(
+        key &#x3D;&gt; this.sortPropertyMap[key] &#x3D;&#x3D;&#x3D; sort.property
+      );
+      if (frontEndKey) {
+        activeSort[frontEndKey] &#x3D; sort.direction;
+      }
+    });
+    return activeSort;
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">src/app/pages/produtos/produtos.ts:86</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeTab"></a>
+                    <span class="name">
+                        <span ><b>activeTab</b></span>
+                        <a href="#activeTab"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;&#x27;atuais&#x27; | &#x27;historico&#x27;&gt;(&#x27;atuais&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/pages/produtos/produtos.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="allBomData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>allBomData</b></span>
+                        <a href="#allBomData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;TableData[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="136" class="link-to-prism">src/app/pages/produtos/produtos.ts:136</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/pages/produtos/produtos.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bomData"></a>
+                    <span class="name">
+                        <span ><b>bomData</b></span>
+                        <a href="#bomData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;TableData | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="255" class="link-to-prism">src/app/pages/produtos/produtos.ts:255</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bomService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>bomService</b></span>
+                        <a href="#bomService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(BomService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/pages/produtos/produtos.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="breadcrumbs"></a>
+                    <span class="name">
+                        <span ><b>breadcrumbs</b></span>
+                        <a href="#breadcrumbs"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;BreadcrumbItem[]&gt;([
+    {label: &#x27;Produtos&#x27;},
+    {label: &#x27;Bill of Materials&#x27;},
+  ])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="250" class="link-to-prism">src/app/pages/produtos/produtos.ts:250</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentAppliedFilters"></a>
+                    <span class="name">
+                        <span ><b>currentAppliedFilters</b></span>
+                        <a href="#currentAppliedFilters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;FilterPayload | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="239" class="link-to-prism">src/app/pages/produtos/produtos.ts:239</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentTableColumns"></a>
+                    <span class="name">
+                        <span ><b>currentTableColumns</b></span>
+                        <a href="#currentTableColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt;
+    this.activeTab() &#x3D;&#x3D;&#x3D; &#x27;atuais&#x27;
+      ? this.tableColumnsAtuais()
+      : this.tableColumnsHistorico()
+  )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="119" class="link-to-prism">src/app/pages/produtos/produtos.ts:119</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dialog"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>dialog</b></span>
+                        <a href="#dialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(MatDialog)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/pages/produtos/produtos.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filteredData"></a>
+                    <span class="name">
+                        <span ><b>filteredData</b></span>
+                        <a href="#filteredData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const data &#x3D; this.allBomData();
+    const term &#x3D; this.searchTerm()?.toLowerCase().trim();
+    return !term ? data : data.filter((item) &#x3D;&gt;
+      Object.keys(item).some((key) &#x3D;&gt; {
+        const value &#x3D; item[key as keyof TableData];
+        if (value &#x3D;&#x3D;&#x3D; null || value &#x3D;&#x3D;&#x3D; undefined) return false;
+        if (key &#x3D;&#x3D;&#x3D; &#x27;dataCarregamento&#x27;) {
+          try {
+            const dateObj &#x3D; new Date(value);
+            if (isNaN(dateObj.getTime())) return false;
+            const formattedDate &#x3D; new DatePipe(&#x27;en-US&#x27;).transform(dateObj, &#x27;dd/MM/yyyy HH:mm&#x27;);
+            return formattedDate?.includes(term) ?? false;
+          } catch (e) {
+            return false;
+          }
+        }
+        return String(value).toLowerCase().includes(term);
+      })
+    );
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="138" class="link-to-prism">src/app/pages/produtos/produtos.ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterModal"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>filterModal</b></span>
+                        <a href="#filterModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../components/AppFilterModalComponent.html" target="_self" >AppFilterModalComponent</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(AppFilterModalComponent)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/pages/produtos/produtos.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasActiveFilters"></a>
+                    <span class="name">
+                        <span ><b>hasActiveFilters</b></span>
+                        <a href="#hasActiveFilters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const filters &#x3D; this.activeFilters();
+    return Object.values(filters).some(value &#x3D;&gt; {
+      if (Array.isArray(value)) return value.length &gt; 0;
+      if (typeof value &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; value !&#x3D;&#x3D; null) return Object.values(value).some(v &#x3D;&gt; v !&#x3D;&#x3D; null);
+      return false;
+    });
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/pages/produtos/produtos.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="historyLoading"></a>
+                    <span class="name">
+                        <span ><b>historyLoading</b></span>
+                        <a href="#historyLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/pages/produtos/produtos.ts:62</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.bomService.loading</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="182" class="link-to-prism">src/app/pages/produtos/produtos.ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pageIndex"></a>
+                    <span class="name">
+                        <span ><b>pageIndex</b></span>
+                        <a href="#pageIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(0)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/pages/produtos/produtos.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pageSize"></a>
+                    <span class="name">
+                        <span ><b>pageSize</b></span>
+                        <a href="#pageSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(10)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/pages/produtos/produtos.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="params"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>params</b></span>
+                        <a href="#params"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; ({
+    filters: this.activeFilters(),
+    sort: this.sortState(),
+  }))</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="168" class="link-to-prism">src/app/pages/produtos/produtos.ts:168</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rawBomHistory"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>rawBomHistory</b></span>
+                        <a href="#rawBomHistory"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;BomHistoryItem[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="256" class="link-to-prism">src/app/pages/produtos/produtos.ts:256</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refreshTrigger"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>refreshTrigger</b></span>
+                        <a href="#refreshTrigger"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(0)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/pages/produtos/produtos.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchInput"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>searchInput</b></span>
+                        <a href="#searchInput"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="130" class="link-to-prism">src/app/pages/produtos/produtos.ts:130</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchTerm"></a>
+                    <span class="name">
+                        <span ><b>searchTerm</b></span>
+                        <a href="#searchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>toSignal(
+    toObservable(this.searchInput).pipe(debounceTime(300), distinctUntilChanged()),
+    {initialValue: &#x27;&#x27;}
+  )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="131" class="link-to-prism">src/app/pages/produtos/produtos.ts:131</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="snackBar"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>snackBar</b></span>
+                        <a href="#snackBar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(MatSnackBar)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/pages/produtos/produtos.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sortPropertyMap"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>sortPropertyMap</b></span>
+                        <a href="#sortPropertyMap"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>literal type</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    partNumber: &#x27;partNumber&#x27;,
+    grupo: &#x27;group&#x27;,
+    dataCarregamento: &#x27;createdAt&#x27;,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/pages/produtos/produtos.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sortState"></a>
+                    <span class="name">
+                        <span ><b>sortState</b></span>
+                        <a href="#sortState"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;BomSortCriteria[]&gt;([
+    {property: this.sortPropertyMap[&#x27;dataCarregamento&#x27;], direction: &#x27;desc&#x27;},
+  ])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="82" class="link-to-prism">src/app/pages/produtos/produtos.ts:82</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="subscriptions"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>subscriptions</b></span>
+                        <a href="#subscriptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Subscription()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/pages/produtos/produtos.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tableColumnsAtuais"></a>
+                    <span class="name">
+                        <span ><b>tableColumnsAtuais</b></span>
+                        <a href="#tableColumnsAtuais"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;TableColumn[]&gt;([
+    {key: &#x27;partNumber&#x27;, label: &#x27;Part Number&#x27;, type: &#x27;text&#x27;, sortable: true},
+    {key: &#x27;grupo&#x27;, label: &#x27;Grupo&#x27;, type: &#x27;text&#x27;, sortable: true},
+    {key: &#x27;dataCarregamento&#x27;, label: &#x27;Data e hora do carregamento&#x27;, type: &#x27;date&#x27;, sortable: true},
+    {key: &#x27;actions&#x27;, label: &#x27;Ações&#x27;, type: &#x27;action&#x27;},
+  ])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="102" class="link-to-prism">src/app/pages/produtos/produtos.ts:102</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tableColumnsHistorico"></a>
+                    <span class="name">
+                        <span ><b>tableColumnsHistorico</b></span>
+                        <a href="#tableColumnsHistorico"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;TableColumn[]&gt;([
+    {key: &#x27;partNumber&#x27;, label: &#x27;Part Number&#x27;, type: &#x27;text&#x27;, sortable: true},
+    {key: &#x27;grupo&#x27;, label: &#x27;Grupo&#x27;, type: &#x27;text&#x27;, sortable: true},
+    {key: &#x27;dataCarregamento&#x27;, label: &#x27;Data e hora do carregamento&#x27;, type: &#x27;date&#x27;, sortable: true},
+    {key: &#x27;versao&#x27;, label: &#x27;Versão&#x27;, type: &#x27;text&#x27;},
+    {key: &#x27;status&#x27;, label: &#x27;Status&#x27;, type: &#x27;status&#x27;},
+    {key: &#x27;actions&#x27;, label: &#x27;Ações&#x27;, type: &#x27;action&#x27;},
+  ])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="110" class="link-to-prism">src/app/pages/produtos/produtos.ts:110</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tableData"></a>
+                    <span class="name">
+                        <span ><b>tableData</b></span>
+                        <a href="#tableData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const data &#x3D; this.filteredData();
+    const startIndex &#x3D; this.pageIndex() * this.pageSize();
+    return data.slice(startIndex, startIndex + this.pageSize());
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="162" class="link-to-prism">src/app/pages/produtos/produtos.ts:162</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalItemsFromServer"></a>
+                    <span class="name">
+                        <span ><b>totalItemsFromServer</b></span>
+                        <a href="#totalItemsFromServer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; this.filteredData().length)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="160" class="link-to-prism">src/app/pages/produtos/produtos.ts:160</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="websocketService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>websocketService</b></span>
+                        <a href="#websocketService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(WebsocketService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/pages/produtos/produtos.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  Component,
+  ViewChild,
+  signal,
+  inject,
+  computed,
+  effect,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy
+} from &#x27;@angular/core&#x27;;
+import {CommonModule, DatePipe} from &#x27;@angular/common&#x27;;
+import {toSignal, toObservable} from &#x27;@angular/core/rxjs-interop&#x27;;
+import {Subscription} from &#x27;rxjs&#x27;;
+import {debounceTime, distinctUntilChanged} from &#x27;rxjs/operators&#x27;;
+import {PageEvent} from &#x27;@angular/material/paginator&#x27;;
+import {MatProgressSpinnerModule} from &#x27;@angular/material/progress-spinner&#x27;;
+import {MatSnackBar} from &#x27;@angular/material/snack-bar&#x27;;
+import {MatDialog} from &#x27;@angular/material/dialog&#x27;;
+
+import {AppSearchbarComponent} from &#x27;../../components/app-searchbar/app-searchbar.component&#x27;;
+import {AppTitleComponent} from &#x27;../../components/app-tittle/app-title.component&#x27;;
+import {ContainerComponent} from &#x27;../../components/app-container/app-container.component&#x27;;
+import {AppButtonComponent} from &#x27;../../components/app-button/app-button.component&#x27;;
+import {AppFilterModalComponent, FilterPayload} from &#x27;../../components/app-filter-modal/app-filter-modal.component&#x27;;
+import {AppTableComponent, TableColumn, TableData} from &#x27;../../components/app-table/app-table.component&#x27;;
+import {AppBreadcrumbComponent, BreadcrumbItem} from &#x27;../../components/app-breadcrumb/app-breadcrumb.component&#x27;;
+import {MatDividerModule} from &#x27;@angular/material/divider&#x27;;
+import {AppViewDetails} from &#x27;../../components/app-view-details/app-view-details&#x27;;
+
+import {BomService, BomFilters, BomSortCriteria, BomHistoryItem} from &#x27;../../services/bom-service&#x27;;
+import {WebsocketService} from &#x27;../../services/websocket.service&#x27;;
+import {AuthService} from &#x27;../../services/auth.service&#x27;;
+
+@Component({
+  selector: &#x27;app-produtos&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule, AppTitleComponent, AppSearchbarComponent, ContainerComponent, AppButtonComponent,
+    AppTableComponent, MatDividerModule, AppBreadcrumbComponent, MatProgressSpinnerModule
+  ],
+  templateUrl: &#x27;./produtos.html&#x27;,
+  styleUrl: &#x27;./produtos.scss&#x27;,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [DatePipe]
+})
+export class ProdutosComponent implements OnInit, OnDestroy {
+
+  readonly dialog &#x3D; inject(MatDialog);
+
+  @ViewChild(AppFilterModalComponent) filterModal!: AppFilterModalComponent;
+
+  public bomService &#x3D; inject(BomService);
+  private snackBar &#x3D; inject(MatSnackBar);
+  private websocketService &#x3D; inject(WebsocketService);
+  private authService &#x3D; inject(AuthService);
+
+  private subscriptions &#x3D; new Subscription();
+  private refreshTrigger &#x3D; signal(0);
+
+  activeTab &#x3D; signal&lt;&#x27;atuais&#x27; | &#x27;historico&#x27;&gt;(&#x27;atuais&#x27;);
+  historyLoading &#x3D; signal(false);
+  pageSize &#x3D; signal(10);
+  pageIndex &#x3D; signal(0);
+  activeFilters &#x3D; signal&lt;BomFilters&gt;({});
+
+  hasActiveFilters &#x3D; computed(() &#x3D;&gt; {
+    const filters &#x3D; this.activeFilters();
+    return Object.values(filters).some(value &#x3D;&gt; {
+      if (Array.isArray(value)) return value.length &gt; 0;
+      if (typeof value &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; value !&#x3D;&#x3D; null) return Object.values(value).some(v &#x3D;&gt; v !&#x3D;&#x3D; null);
+      return false;
+    });
+  });
+
+  private readonly sortPropertyMap: { [key: string]: string } &#x3D; {
+    partNumber: &#x27;partNumber&#x27;,
+    grupo: &#x27;group&#x27;,
+    dataCarregamento: &#x27;createdAt&#x27;,
+  };
+
+  sortState &#x3D; signal&lt;BomSortCriteria[]&gt;([
+    {property: this.sortPropertyMap[&#x27;dataCarregamento&#x27;], direction: &#x27;desc&#x27;},
+  ]);
+
+  activeSortForTable &#x3D; computed(() &#x3D;&gt; {
+    const state &#x3D; this.sortState();
+    const activeSort: { [key: string]: string | null } &#x3D; {};
+
+    state.forEach(sort &#x3D;&gt; {
+      const frontEndKey &#x3D; Object.keys(this.sortPropertyMap).find(
+        key &#x3D;&gt; this.sortPropertyMap[key] &#x3D;&#x3D;&#x3D; sort.property
+      );
+      if (frontEndKey) {
+        activeSort[frontEndKey] &#x3D; sort.direction;
+      }
+    });
+    return activeSort;
+  });
+
+
+  tableColumnsAtuais &#x3D; signal&lt;TableColumn[]&gt;([
+    {key: &#x27;partNumber&#x27;, label: &#x27;Part Number&#x27;, type: &#x27;text&#x27;, sortable: true},
+    {key: &#x27;grupo&#x27;, label: &#x27;Grupo&#x27;, type: &#x27;text&#x27;, sortable: true},
+    {key: &#x27;dataCarregamento&#x27;, label: &#x27;Data e hora do carregamento&#x27;, type: &#x27;date&#x27;, sortable: true},
+    {key: &#x27;actions&#x27;, label: &#x27;Ações&#x27;, type: &#x27;action&#x27;},
+  ]);
+
+
+  tableColumnsHistorico &#x3D; signal&lt;TableColumn[]&gt;([
+    {key: &#x27;partNumber&#x27;, label: &#x27;Part Number&#x27;, type: &#x27;text&#x27;, sortable: true},
+    {key: &#x27;grupo&#x27;, label: &#x27;Grupo&#x27;, type: &#x27;text&#x27;, sortable: true},
+    {key: &#x27;dataCarregamento&#x27;, label: &#x27;Data e hora do carregamento&#x27;, type: &#x27;date&#x27;, sortable: true},
+    {key: &#x27;versao&#x27;, label: &#x27;Versão&#x27;, type: &#x27;text&#x27;},
+    {key: &#x27;status&#x27;, label: &#x27;Status&#x27;, type: &#x27;status&#x27;},
+    {key: &#x27;actions&#x27;, label: &#x27;Ações&#x27;, type: &#x27;action&#x27;},
+  ]);
+
+  currentTableColumns &#x3D; computed(() &#x3D;&gt;
+    this.activeTab() &#x3D;&#x3D;&#x3D; &#x27;atuais&#x27;
+      ? this.tableColumnsAtuais()
+      : this.tableColumnsHistorico()
+  );
+
+  selectTab(tab: &#x27;atuais&#x27; | &#x27;historico&#x27;): void {
+    this.activeTab.set(tab);
+    this.pageIndex.set(0);
+  }
+
+  private searchInput &#x3D; signal(&#x27;&#x27;);
+  searchTerm &#x3D; toSignal(
+    toObservable(this.searchInput).pipe(debounceTime(300), distinctUntilChanged()),
+    {initialValue: &#x27;&#x27;}
+  );
+
+  private allBomData &#x3D; signal&lt;TableData[]&gt;([]);
+
+  filteredData &#x3D; computed(() &#x3D;&gt; {
+    const data &#x3D; this.allBomData();
+    const term &#x3D; this.searchTerm()?.toLowerCase().trim();
+    return !term ? data : data.filter((item) &#x3D;&gt;
+      Object.keys(item).some((key) &#x3D;&gt; {
+        const value &#x3D; item[key as keyof TableData];
+        if (value &#x3D;&#x3D;&#x3D; null || value &#x3D;&#x3D;&#x3D; undefined) return false;
+        if (key &#x3D;&#x3D;&#x3D; &#x27;dataCarregamento&#x27;) {
+          try {
+            const dateObj &#x3D; new Date(value);
+            if (isNaN(dateObj.getTime())) return false;
+            const formattedDate &#x3D; new DatePipe(&#x27;en-US&#x27;).transform(dateObj, &#x27;dd/MM/yyyy HH:mm&#x27;);
+            return formattedDate?.includes(term) ?? false;
+          } catch (e) {
+            return false;
+          }
+        }
+        return String(value).toLowerCase().includes(term);
+      })
+    );
+  });
+
+  totalItemsFromServer &#x3D; computed(() &#x3D;&gt; this.filteredData().length);
+
+  tableData &#x3D; computed(() &#x3D;&gt; {
+    const data &#x3D; this.filteredData();
+    const startIndex &#x3D; this.pageIndex() * this.pageSize();
+    return data.slice(startIndex, startIndex + this.pageSize());
+  });
+
+  private params &#x3D; computed(() &#x3D;&gt; ({
+    filters: this.activeFilters(),
+    sort: this.sortState(),
+  }));
+
+  constructor() {
+    effect(() &#x3D;&gt; {
+      this.activeTab();
+      this.params();
+      this.refreshTrigger();
+      this.refreshTableData();
+    });
+  }
+
+  isLoading &#x3D; this.bomService.loading;
+
+  ngOnInit(): void {
+    if (this.authService.isAuthenticated()) {
+      this.websocketService.connect();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.websocketService.disconnect();
+    this.subscriptions.unsubscribe();
+  }
+
+  onSortChanged(sortEvent: { key: string; direction: string }): void {
+    const property &#x3D; this.sortPropertyMap[sortEvent.key];
+    if (!property) return;
+
+    this.sortState.update(currentSorts &#x3D;&gt; {
+      let newSorts &#x3D; [...currentSorts];
+
+      if (sortEvent.direction &#x3D;&#x3D;&#x3D; &#x27;clear&#x27;) {
+        newSorts &#x3D; newSorts.filter(s &#x3D;&gt; s.property !&#x3D;&#x3D; property);
+        if (newSorts.length &#x3D;&#x3D;&#x3D; 0) {
+          return [{property: this.sortPropertyMap[&#x27;dataCarregamento&#x27;], direction: &#x27;desc&#x27;}];
+        }
+        return newSorts;
+      }
+
+      const existingIndex &#x3D; newSorts.findIndex(s &#x3D;&gt; s.property &#x3D;&#x3D;&#x3D; property);
+      if (existingIndex &gt; -1) {
+        newSorts[existingIndex].direction &#x3D; sortEvent.direction;
+      } else {
+        newSorts.push({property, direction: sortEvent.direction});
+      }
+
+      return newSorts;
+    });
+  }
+
+  private refreshTableData(): void {
+    const currentParams &#x3D; this.params();
+    const currentTab &#x3D; this.activeTab();
+    this.bomService
+      .getBoms(0, 2000, currentParams.filters, currentTab, currentParams.sort)
+      .subscribe((result) &#x3D;&gt; this.allBomData.set(result.tableData));
+  }
+
+  onSearchChange(searchValue: string): void {
+    this.searchInput.set(searchValue);
+    this.pageIndex.set(0);
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+  }
+
+  currentAppliedFilters &#x3D; signal&lt;FilterPayload | null&gt;(null);
+
+  private showSuccessToast(message: string): void {
+    this.snackBar.open(message, &#x27;Fechar&#x27;, {
+      duration: 5000,
+      verticalPosition: &#x27;top&#x27;,
+      horizontalPosition: &#x27;right&#x27;,
+      panelClass: [&#x27;success-snackbar-panel&#x27;],
+    });
+  }
+
+  breadcrumbs &#x3D; signal&lt;BreadcrumbItem[]&gt;([
+    {label: &#x27;Produtos&#x27;},
+    {label: &#x27;Bill of Materials&#x27;},
+  ]);
+
+  bomData &#x3D; signal&lt;TableData | null&gt;(null);
+  private rawBomHistory &#x3D; signal&lt;BomHistoryItem[]&gt;([]);
+
+  onTableAction(event: { action: string; row: TableData }): void {
+    if (event.action &#x3D;&#x3D;&#x3D; &#x27;view&#x27;) {
+      this.bomData.set(event.row);
+      this.rawBomHistory.set([]);
+      this.historyLoading.set(true);
+
+      this.bomService.getBomHistory(event.row[&#x27;id&#x27;]).subscribe({
+        next: (history) &#x3D;&gt; {
+          console.log(&#x27;Histórico do BOM:&#x27;, history);
+          this.rawBomHistory.set(history);
+          this.historyLoading.set(false);
+          this.openViewDetails();
+        },
+        error: (err) &#x3D;&gt; {
+          console.error(&#x27;Erro ao buscar histórico do BOM:&#x27;, err);
+          this.historyLoading.set(false);
+        },
+      });
+    } else if (event.action &#x3D;&#x3D;&#x3D; &#x27;download&#x27;) {
+      this.bomService.downloadBomFile(event.row[&#x27;id&#x27;]).subscribe({
+        next: (blob) &#x3D;&gt; {
+          const url &#x3D; window.URL.createObjectURL(blob);
+          const link &#x3D; document.createElement(&#x27;a&#x27;);
+          link.href &#x3D; url;
+          link.download &#x3D; &#x60;${event.row[&#x27;fileName&#x27;]}&#x60;;
+          link.click();
+          window.URL.revokeObjectURL(url);
+        },
+        error: (err) &#x3D;&gt; {
+          console.error(&#x27;Erro ao baixar arquivo BOM:&#x27;, err);
+          this.showErrorToast(&#x27;Erro ao baixar arquivo BOM&#x27;);
+        },
+      });
+    }
+  }
+
+  openFilterModal(): void {
+    const dialogRef &#x3D; this.dialog.open(AppFilterModalComponent, {
+      panelClass: &#x27;filter-modal-container&#x27;,
+      hasBackdrop: true,
+      disableClose: true,
+      data: {
+        currentFilters: this.currentAppliedFilters(),
+        filterType: &#x27;bom&#x27;
+      }
+    });
+
+    dialogRef.afterOpened().subscribe(() &#x3D;&gt; {
+      const componentInstance &#x3D; dialogRef.componentInstance;
+
+      dialogRef.backdropClick().subscribe(() &#x3D;&gt; {
+        if (componentInstance &amp;&amp; !componentInstance.isClosing) {
+          componentInstance.close();
+        }
+      });
+    });
+
+    dialogRef.afterClosed().subscribe(result &#x3D;&gt; {
+      if (result?.bomfilters) {
+        this.currentAppliedFilters.set(result.bomfilters);
+
+        this.activeFilters.set({
+          partNumbers: result.bomfilters.partNumbers || [],
+          groups: result.bomfilters.groups || [],
+          startDate: result.bomfilters.startDate,
+          endDate: result.bomfilters.endDate,
+        });
+        this.pageIndex.set(0);
+      } else if (result &#x3D;&#x3D;&#x3D; null) {
+        this.currentAppliedFilters.set(null);
+        this.activeFilters.set({});
+        this.pageIndex.set(0);
+      }
+    });
+  }
+
+  openViewDetails(): void {
+    const dialogRef &#x3D; this.dialog.open(AppViewDetails, {
+      panelClass: &#x27;view-modal-container&#x27;,
+      data: {
+        title: &#x27;Visualização de B.O.M&#x27;,
+        items: this.bomData(),
+        history: this.rawBomHistory(),
+        loading: this.historyLoading(),
+        type: &#x27;bom&#x27;
+      },
+    });
+
+    dialogRef.afterClosed().subscribe(result &#x3D;&gt; {
+    });
+  }
+
+  private showErrorToast(message: string): void {
+    this.snackBar.open(message, &#x27;Fechar&#x27;, {
+      duration: 5000,
+      verticalPosition: &#x27;top&#x27;,
+      horizontalPosition: &#x27;right&#x27;,
+      panelClass: [&#x27;error-snackbar-panel&#x27;],
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;app-breadcrumb [breadcrumbs]&#x3D;&quot;breadcrumbs()&quot;&gt;&lt;/app-breadcrumb&gt;
+
+&lt;app-title [title]&#x3D;&quot;&#x27;Bill of Materials&#x27;&quot;&gt;&lt;/app-title&gt;
+
+&lt;div class&#x3D;&quot;actions-container&quot;&gt;
+  &lt;div class&#x3D;&quot;left-actions&quot;&gt;
+    &lt;div class&#x3D;&quot;filters-group&quot;&gt;
+      &lt;app-searchbar
+        [placeholder]&#x3D;&quot;&#x27;Part Number&#x27;&quot;
+        (searchChange)&#x3D;&quot;onSearchChange($event)&quot;&gt;
+      &lt;/app-searchbar&gt;
+      &lt;app-button
+        [text]&#x3D;&quot;&#x27;Filtros&#x27;&quot;
+        [icon]&#x3D;&quot;&#x27;filter_alt&#x27;&quot;
+        [variant]&#x3D;&quot;&#x27;filter&#x27;&quot;
+        [isEngaged]&#x3D;&quot;hasActiveFilters()&quot;
+        (clicked)&#x3D;&quot;openFilterModal()&quot;&gt;
+      &lt;/app-button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;tabs-and-table-wrapper&quot;&gt;
+  &lt;div class&#x3D;&quot;tabs-header&quot;&gt;
+    &lt;button class&#x3D;&quot;tab-button&quot; [class.active]&#x3D;&quot;activeTab() &#x3D;&#x3D;&#x3D; &#x27;atuais&#x27;&quot; (click)&#x3D;&quot;selectTab(&#x27;atuais&#x27;)&quot;&gt;Atuais&lt;/button&gt;
+    &lt;button class&#x3D;&quot;tab-button&quot; [class.active]&#x3D;&quot;activeTab() &#x3D;&#x3D;&#x3D; &#x27;historico&#x27;&quot; (click)&#x3D;&quot;selectTab(&#x27;historico&#x27;)&quot;&gt;Histórico&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;table-content&quot;&gt;
+    @if (isLoading()) {
+      &lt;div class&#x3D;&quot;loading-overlay&quot;&gt;
+        &lt;mat-spinner diameter&#x3D;&quot;50&quot;&gt;&lt;/mat-spinner&gt;
+      &lt;/div&gt;
+    }
+    @if (totalItemsFromServer() &gt; 0) {
+      &lt;app-table
+        [columns]&#x3D;&quot;currentTableColumns()&quot;
+        [data]&#x3D;&quot;tableData()&quot;
+        [showPagination]&#x3D;&quot;true&quot;
+        [length]&#x3D;&quot;totalItemsFromServer()&quot;
+        [pageSize]&#x3D;&quot;pageSize()&quot;
+        [pageSizeOptions]&#x3D;&quot;[5, 10, 25, 50]&quot;
+        [pageIndex]&#x3D;&quot;pageIndex()&quot;
+        [activeSort]&#x3D;&quot;activeSortForTable()&quot;
+        (actionClick)&#x3D;&quot;onTableAction($event)&quot;
+        (pageChange)&#x3D;&quot;onPageChange($event)&quot;
+        (sortChange)&#x3D;&quot;onSortChanged($event)&quot;&gt;
+      &lt;/app-table&gt;
+    } @else if (!isLoading() &amp;&amp; totalItemsFromServer() &#x3D;&#x3D;&#x3D; 0) {
+      &lt;app-container
+        imageSrc&#x3D;&quot;assets/nao-encontrado.png&quot;
+        imageAlt&#x3D;&quot;Não encontrado&quot;
+        [showEmptyMessage]&#x3D;&quot;true&quot;
+        emptyTitle&#x3D;&quot;Sem resultados encontrados&quot;
+        emptySubtitle&#x3D;&quot;&quot;&gt;
+      &lt;/app-container&gt;
+    } @else {
+      &lt;div class&#x3D;&quot;loading-placeholder&quot;&gt;&lt;/div&gt;
+    }
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><app-breadcrumb [breadcrumbs]="breadcrumbs()"></app-breadcrumb><app-title [title]="\'Bill of Materials\'"></app-title><div class="actions-container">  <div class="left-actions">    <div class="filters-group">      <app-searchbar        [placeholder]="\'Part Number\'"        (searchChange)="onSearchChange($event)">      </app-searchbar>      <app-button        [text]="\'Filtros\'"        [icon]="\'filter_alt\'"        [variant]="\'filter\'"        [isEngaged]="hasActiveFilters()"        (clicked)="openFilterModal()">      </app-button>    </div>  </div></div><div class="tabs-and-table-wrapper">  <div class="tabs-header">    <button class="tab-button" [class.active]="activeTab() === \'atuais\'" (click)="selectTab(\'atuais\')">Atuais</button>    <button class="tab-button" [class.active]="activeTab() === \'historico\'" (click)="selectTab(\'historico\')">Histórico</button>  </div>  <div class="table-content">    @if (isLoading()) {      <div class="loading-overlay">        <mat-spinner diameter="50"></mat-spinner>      </div>    }    @if (totalItemsFromServer() > 0) {      <app-table        [columns]="currentTableColumns()"        [data]="tableData()"        [showPagination]="true"        [length]="totalItemsFromServer()"        [pageSize]="pageSize()"        [pageSizeOptions]="[5, 10, 25, 50]"        [pageIndex]="pageIndex()"        [activeSort]="activeSortForTable()"        (actionClick)="onTableAction($event)"        (pageChange)="onPageChange($event)"        (sortChange)="onSortChanged($event)">      </app-table>    } @else if (!isLoading() && totalItemsFromServer() === 0) {      <app-container        imageSrc="assets/nao-encontrado.png"        imageAlt="Não encontrado"        [showEmptyMessage]="true"        emptyTitle="Sem resultados encontrados"        emptySubtitle="">      </app-container>    } @else {      <div class="loading-placeholder"></div>    }  </div></div></div>'
+    var COMPONENTS = [{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'App', 'selector': 'app-root'},{'name': 'AppBreadcrumbComponent', 'selector': 'app-breadcrumb'},{'name': 'AppButtonComponent', 'selector': 'app-button'},{'name': 'AppCustomSidenavComponent', 'selector': 'app-custom-sidenav'},{'name': 'AppFilterComponent', 'selector': 'app-filter'},{'name': 'AppFilterModalComponent', 'selector': 'app-filter-modal'},{'name': 'AppModalPriorityComponent', 'selector': 'app-modal-priority'},{'name': 'AppModalReorderConfirmComponent', 'selector': 'app-modal-reorder-confirm'},{'name': 'AppModalReplaceConfirmComponent', 'selector': 'app-modal-replace-confirm'},{'name': 'AppSearchbarComponent', 'selector': 'app-searchbar'},{'name': 'AppStatusToastComponent', 'selector': 'app-status-toast'},{'name': 'AppSubtitleFilter', 'selector': 'app-subtitle-filter'},{'name': 'AppTableComponent', 'selector': 'app-table'},{'name': 'AppTitleComponent', 'selector': 'app-title'},{'name': 'AppToastComponent', 'selector': 'app-toast'},{'name': 'AppToastSucessoPrioridadeComponent', 'selector': 'app-toast-sucesso-prioridade'},{'name': 'AppViewDetails', 'selector': 'app-app-view-details'},{'name': 'ChangeOverStatusComponent', 'selector': 'app-change-over-status'},{'name': 'CommentsComponent', 'selector': 'app-comments'},{'name': 'ComunicacaoEscaladaComponent', 'selector': 'app-comunicacao-escalada'},{'name': 'ContainerComponent', 'selector': 'app-container'},{'name': 'ContentComponent', 'selector': 'app-content'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DepartamentoComponent', 'selector': 'app-departamento'},{'name': 'DeteccaoGargalosComponent', 'selector': 'app-deteccao-gargalos'},{'name': 'Dialog', 'selector': 'dialog-overview-example-dialog'},{'name': 'EficienciaSetupComponent', 'selector': 'app-eficiencia-setup'},{'name': 'FilterPartNumberComponent', 'selector': 'app-filter-part-number'},{'name': 'FilterPeriod', 'selector': 'app-filter-period'},{'name': 'FilterPriority', 'selector': 'app-filter-priority'},{'name': 'FormLogin', 'selector': 'app-form-login'},{'name': 'GestaoRecursosComponent', 'selector': 'app-gestao-recursos'},{'name': 'KittingComponent', 'selector': 'app-kitting'},{'name': 'LiberacaoLinhaComponent', 'selector': 'app-liberacao-linha'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'Main', 'selector': 'app-main'},{'name': 'MonitoramentoKpisComponent', 'selector': 'app-monitoramento-kpis'},{'name': 'PerfisComponent', 'selector': 'app-perfis'},{'name': 'PlanejamentoPriorizacaoComponent', 'selector': 'app-planejamento-priorizacao'},{'name': 'PriorizacaoTarefasComponent', 'selector': 'app-priorizacao-tarefas'},{'name': 'ProdutosComponent', 'selector': 'app-produtos'},{'name': 'ProfileCard', 'selector': 'app-profile-card'},{'name': 'RastreabilidadeComponent', 'selector': 'app-rastreabilidade'},{'name': 'SequenciamentoProducaoComponent', 'selector': 'app-sequenciamento-producao'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'},{'name': 'TrocaProdutoComponent', 'selector': 'app-troca-produto'},{'name': 'UsuariosComponent', 'selector': 'app-usuarios'},{'name': 'ValidacaoInicialComponent', 'selector': 'app-validacao-inicial'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ProdutosComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ProdutosComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

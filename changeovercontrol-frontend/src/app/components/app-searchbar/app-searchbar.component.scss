@@ -1,0 +1,57 @@
+@use '../../../_typography.scss' as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-icon[matPrefix] {
+  margin-right: 8px;
+  font-size: 25px;
+}
+
+mat-label {
+  @include body-b3-medium;
+}
+
+button[mat-icon-button] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  right: 8px;
+}
+
+button[matPrefix] {
+  background: transparent;
+}
+
+button[matSuffix] {
+  border: none;
+  background: transparent;
+}
+
+mat-icon {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.close {
+    color: #00000099;
+    cursor: pointer;
+  }
+
+  &.search {
+    padding-right: 0.3rem;
+    margin-right: 0;
+  }
+}

@@ -1,0 +1,22 @@
+@use '../../../../../typography' as *;
+
+:host {
+  --knob-color-late: #F57C00;
+  --knob-color-progress: #0288D1;
+  --knob-color-completed: #388E3C;
+  --knob-color-default: #E6EBF8;
+}
+.scroll-container {
+  background: #F8F8F8;
+  padding-bottom: 0;
+  margin-top: 0 !important;
+}
+.text-not-found{
+  @include head-h6-semibold;
+  color: #0077FF;
+}
+
+:host ::ng-deep app-totem-checklist-card mat-card {
+  margin: 8px !important;
+}
+

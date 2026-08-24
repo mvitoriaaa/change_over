@@ -1,0 +1,19 @@
+<h2 mat-dialog-title class="title">Deseja cancelar cadastro de checklist?</h2>
+
+<a class="subtitle">Os dados preenchidos não serão salvos.</a>
+
+<mat-dialog-actions class="actions-container">
+  <app-button
+    class="button-modal"
+    [text]="'Não'"
+    [variant]="'outline'"
+    (click)="cancel()">
+  </app-button>
+
+  <app-button
+    class="button-modal"
+    [text]="'Sim'"
+    [variant]="'primary'"
+    (click)="confirm()">
+  </app-button>
+</mat-dialog-actions>

@@ -1,0 +1,8 @@
+<div class="flex align-items-center gap-7 py-3 pl-2 mb-5 mt-4 shadow-1 border-round-lg surface-50">
+  @for (item of items(); track item.labelKey) {
+    <div class="flex align-items-center gap-1 info-item">
+      <span class="info-label white-space-nowrap">{{ item.labelKey | translate }}:</span>
+      <span class="info-value">{{ item.value }}</span>
+    </div>
+  }
+</div>

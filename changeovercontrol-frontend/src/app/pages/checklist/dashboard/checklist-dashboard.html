@@ -1,0 +1,332 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"/>
+
+<div class="dashboard-root">
+
+  <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+  <div class="dashboard-header">
+    <app-title [title]="pageTitle()"/>
+  </div>
+
+  <!-- ═══════════════════════════════ DISPLAY OPTIONS ══════════════════════ -->
+  <div class="filter-card">
+    <div class="filter-title">{{ 'checklistDashboard.options.title' | translate }}</div>
+
+    <div class="filter-row filter-row--options">
+      <app-generic-dropdown
+        class="sort-select"
+        appearance="outline"
+        [label]="'checklistDashboard.sort.label' | translate"
+        [items]="sortOptionItems()"
+        bindLabel="label"
+        bindValue="value"
+        [showSearch]="false"
+        [showClearIcon]="false"
+        [formControl]="sortByControl"
+      />
+
+      <app-generic-dropdown
+        class="sort-select"
+        appearance="outline"
+        [label]="'checklistDashboard.rankBy.label' | translate"
+        [items]="rankByOptionItems()"
+        bindLabel="label"
+        bindValue="value"
+        [multiple]="true"
+        [showSearch]="false"
+        [showClearIcon]="false"
+        [formControl]="rankByControl"
+      />
+
+      <app-generic-dropdown
+        class="sort-select"
+        appearance="outline"
+        [label]="'checklistDashboard.groupBy.label' | translate"
+        [items]="groupByOptionItems()"
+        bindLabel="label"
+        bindValue="value"
+        [showSearch]="false"
+        [showClearIcon]="false"
+        [formControl]="groupByControl"
+      />
+
+      <mat-form-field appearance="outline" class="sort-select standard-duration-field">
+        <mat-label>{{ 'checklistDashboard.standardDuration.label' | translate }}</mat-label>
+        <input
+          matInput
+          name="standard_duration"
+          [formControl]="standardDurationControl"
+          [format]="24"
+          [ngxMatTimepicker]="standardDurationPicker"
+          readonly/>
+        <mat-icon
+          matSuffix
+          fontSet="material-icons-outlined"
+          (click)="standardDurationPicker.open()">
+          schedule
+        </mat-icon>
+      </mat-form-field>
+      <ngx-mat-timepicker color="primary" #standardDurationPicker></ngx-mat-timepicker>
+
+      <app-button
+        id="btn-open-filters"
+        class="button-dashboard"
+        [text]="'buttons.filters' | translate"
+        [icon]="'filter_alt'"
+        [variant]="'filter'"
+        [isEngaged]="hasActiveFilters()"
+        (clicked)="openFilters()">
+      </app-button>
+
+
+      @if(isDesktop()){
+        <app-button
+          class="button-dashboard pdf-button-right"
+          [text]="isGeneratingPdf() ? ('checklistDashboard.pdf.generating' | translate) : ('checklistDashboard.pdf.generate' | translate)"
+          [icon]="'picture_as_pdf'"
+          [disabled]="isGeneratingPdf()"
+          (clicked)="generatePdf()">
+        </app-button>
+      }
+
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <mat-progress-bar mode="indeterminate" class="loading-bar"/>
+  }
+
+  <!-- ═══════════════════════════════ SUMMARY CARDS ═════════════════════════ -->
+  @if (summary(); as s) {
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-label">{{ 'checklistDashboard.summary.totalOperations' | translate }}</div>
+        <div class="card-value">{{ s.totalOperations }}</div>
+        <div class="card-sub">{{ 'checklistDashboard.summary.completedExecutions' | translate }}</div>
+      </div>
+      <div class="card">
+        <div class="card-label">{{ 'checklistDashboard.summary.avgTime' | translate }}</div>
+        <div class="card-value">{{ formatMinutes(s.avgExecutionMinutes) }}</div>
+        <div class="card-sub">{{ 'checklistDashboard.summary.perOperation' | translate }}</div>
+      </div>
+      <div class="card card--ontime">
+        <div class="card-label">{{ 'checklistDashboard.summary.onTime' | translate }}</div>
+        <div class="card-value">{{ s.onTimeCount }}</div>
+        <div class="card-sub">{{ s.onTimePct | number:'1.0-1' }}%</div>
+      </div>
+      <div class="card card--late">
+        <div class="card-label">{{ 'checklistDashboard.summary.late' | translate }}</div>
+        <div class="card-value">{{ s.lateCount }}</div>
+        <div class="card-sub">{{ s.latePct | number:'1.0-1' }}%</div>
+      </div>
+    </div>
+  }
+
+  <!-- ═══════════════════════════════ CHART ════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">
+        {{ chartMode() === 'time'
+          ? ('checklistDashboard.timeSeries.modeTime' | translate)
+          : ('checklistDashboard.timeSeries.title' | translate) }}
+      </div>
+      <div class="chart-mode-toggle">
+        <button
+          class="mode-btn"
+          [class.mode-btn--active]="chartMode() === 'time'"
+          (click)="chartMode.set('time')">
+          {{ 'checklistDashboard.timeSeries.modeTime' | translate }}
+        </button>
+        <button
+          class="mode-btn"
+          [class.mode-btn--active]="chartMode() === 'count'"
+          (click)="chartMode.set('count')">
+          {{ 'checklistDashboard.timeSeries.modeCount' | translate }}
+        </button>
+      </div>
+    </div>
+    @if (timeSeries().length > 0) {
+      <div echarts [options]="chartOption()" class="chart-container"></div>
+    } @else {
+      <div class="empty-state">{{ 'checklistDashboard.timeSeries.noData' | translate }}</div>
+    }
+  </div>
+
+  <!-- ═══════════════════════════════ RANKING (uma seção por agrupamento) ══ -->
+  @for (section of rankingSections(); track $index) {
+    <div class="section-card">
+      <div class="section-title">
+        {{ section.groupType === 'SMT_LINE'
+            ? ('checklistDashboard.rankBy.SMT_LINE' | translate)
+            : section.groupType === 'PART_NUMBER'
+              ? ('checklistDashboard.rankBy.PART_NUMBER' | translate)
+              : ('checklistDashboard.rankBy.DEPARTMENT' | translate) }}
+        — {{ 'checklistDashboard.ranking.title' | translate }}
+      </div>
+      @if ((section.entries?.length ?? 0) > 0) {
+        <div class="table-scroll-wrapper">
+          <table class="data-table data-table--center-non-group">
+            <thead>
+              <tr>
+                <th>{{ 'checklistDashboard.ranking.group' | translate }}</th>
+                <th class="num-col">{{ 'checklistDashboard.ranking.operations' | translate }}</th>
+                <th class="num-col">{{ 'checklistDashboard.ranking.avgDelay' | translate }}</th>
+                <th class="num-col">{{ 'checklistDashboard.ranking.compliance' | translate }}</th>
+                <th class="bar-col">{{ 'checklistDashboard.summary.late' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of (section.entries ?? []); track r.groupKey) {
+                <tr>
+                  <td>{{ r.groupKey }}</td>
+                  <td class="num-col">{{ r.operationCount }}</td>
+                  <td class="num-col">{{ r.avgDelayMinutes }}</td>
+                  <td class="num-col" [class]="complianceClass(r.complianceRate)">
+                    {{ r.complianceRate | number:'1.0-1' }}%
+                  </td>
+                  <td class="bar-col">
+                    <div class="bar-bg">
+                      <div class="bar-fill bar-fill--late"
+                           [style.width.%]="section.maxRankingDelay > 0 ? (r.avgDelayMinutes * 100 / section.maxRankingDelay) : 0">
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">{{ 'checklistDashboard.ranking.noData' | translate }}</div>
+      }
+    </div>
+  }
+
+  <!-- ═══════════════════════════════ OPERATIONS ═══════════════════════════ -->
+  <div class="section-card">
+    <div class="section-title">{{ 'checklistDashboard.operations.title' | translate }}</div>
+    @if (operations().length > 0) {
+      <div class="table-scroll-wrapper">
+        <table class="data-table data-table--all-center">
+          <thead>
+            <tr>
+              <th>{{ 'checklistDashboard.operations.partNumber' | translate }}</th>
+              <th>{{ 'checklistDashboard.operations.smtLine' | translate }}</th>
+              <th>{{ 'checklistDashboard.operations.department' | translate }}</th>
+              <th>{{ 'checklistDashboard.operations.operator' | translate }}</th>
+              <th>{{ 'checklistDashboard.operations.start' | translate }}</th>
+              <th>{{ 'checklistDashboard.operations.end' | translate }}</th>
+              <th class="num-col">{{ 'checklistDashboard.operations.totalTime' | translate }}</th>
+              <th class="num-col">{{ 'checklistDashboard.operations.delay' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (op of operations(); track op.operationId) {
+              <tr>
+                <td>{{ op.partNumber || '—' }}</td>
+                <td>{{ op.smtLine || '—' }}</td>
+                <td>{{ op.department || '—' }}</td>
+                <td>{{ op.operatorRegistration || '—' }}</td>
+                <td>{{ op.startTime ? (op.startTime | date:dtFormat()) : '—' }}</td>
+                <td>{{ op.endTime ? (op.endTime | date:dtFormat()) : '—' }}</td>
+                <td class="num-col">{{ op.totalMinutes }}</td>
+                <td class="num-col" [class.delay-cell]="op.delayMinutes > 0">
+                  {{ op.delayMinutes > 0 ? op.delayMinutes : '—' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <mat-paginator
+        [length]="totalElements()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="[10, 20, 50]"
+        showFirstLastButtons
+        (page)="onPageChange($event)"
+        class="custom-paginator">
+      </mat-paginator>
+    } @else if (!isLoading()) {
+      <div class="empty-state">{{ 'checklistDashboard.operations.noData' | translate }}</div>
+    }
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════ FILTERS SIDENAV ═══════════════════════ -->
+@if (filtersOpen()) {
+  <div class="filter-sidenav-backdrop" (click)="closeFilters()"></div>
+  <div class="filter-sidenav" (click)="$event.stopPropagation()">
+    <div class="filter-sidenav-header">
+      <app-title [title]="'filters.title' | translate"/>
+      <mat-icon
+        class="close-button"
+        (click)="closeFilters()"
+        [attr.aria-label]="'filters.close' | translate">
+        close
+      </mat-icon>
+    </div>
+
+    <div class="filter-sidenav-content" [formGroup]="filterForm">
+      <app-subtitle-filter [subtitle]="'filters.sections.period' | translate"/>
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>{{ 'checklistDashboard.filters.startDate' | translate }}</mat-label>
+        <input matInput [matDatepicker]="pickerStart" formControlName="startDate" readonly/>
+        <mat-datepicker-toggle matIconSuffix [for]="pickerStart"/>
+        <mat-datepicker #pickerStart/>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>{{ 'checklistDashboard.filters.endDate' | translate }}</mat-label>
+        <input matInput [matDatepicker]="pickerEnd" formControlName="endDate" readonly/>
+        <mat-datepicker-toggle matIconSuffix [for]="pickerEnd"/>
+        <mat-datepicker #pickerEnd/>
+      </mat-form-field>
+
+      <app-subtitle-filter [subtitle]="'checklistDashboard.filters.department' | translate"/>
+      <app-generic-dropdown
+        class="w-full"
+        appearance="outline"
+        [showLabel]="false"
+        [items]="filterOptions().departments"
+        bindLabel="name"
+        bindValue="id"
+        [multiple]="true"
+        formControlName="departmentIds"
+      />
+
+      <app-subtitle-filter [subtitle]="'checklistDashboard.filters.smtLine' | translate"/>
+      <app-generic-dropdown
+        class="w-full"
+        appearance="outline"
+        [showLabel]="false"
+        [items]="smtLineItems()"
+        bindLabel="value"
+        bindValue="value"
+        [multiple]="true"
+        formControlName="smtLines"
+      />
+
+      <app-subtitle-filter [subtitle]="'checklistDashboard.filters.partNumber' | translate"/>
+      <app-generic-dropdown
+        class="w-full"
+        appearance="outline"
+        [showLabel]="false"
+        [items]="partNumberItems()"
+        bindLabel="value"
+        bindValue="value"
+        [multiple]="true"
+        formControlName="partNumbers"
+      />
+    </div>
+
+    <div class="filter-sidenav-actions">
+      <button class="apply-button" (click)="applyFilters()">
+        {{ 'filters.buttons.apply' | translate }}
+      </button>
+      <button class="clear-button" (click)="clearFilters()">
+        {{ 'filters.buttons.clear' | translate }}
+      </button>
+    </div>
+  </div>
+}

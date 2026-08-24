@@ -1,0 +1,6 @@
+@use '../../../../../typography' as *;
+@use '../../../../../variables' as *;
+
+.gradient-spinner .mat-progress-spinner circle {
+  stroke: url(#gradient);
+}

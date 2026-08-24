@@ -1,0 +1,35 @@
+<div class="group-items-row p-text" [class.only-view]="disabled()">
+  <div class="flex-1">
+    <span>{{ item().description }}</span>
+  </div>
+  @for (position of [0,1,2,3]; track $index) {
+    @if (item().answers[position] !== undefined) {
+      <div class="group-item-column text-center">
+        <span>{{ item().answers[position].type }}</span>
+      </div>
+    } @else {
+      <div class="group-item-column text-center">
+        <span>-</span>
+      </div>
+    }
+  }
+  <div class="p-item-actions flex align-items-center">
+    <button
+      class="flex align-items-center justify-content-center"
+      matTooltip="Editar"
+      matTooltipPosition="above"
+      (click)="onEdit.emit()"
+    >
+      <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
+    </button>
+
+    <button
+      class="flex align-items-center justify-content-center"
+      matTooltip="Deletar"
+      matTooltipPosition="above"
+      (click)="onDelete.emit()"
+    >
+      <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<header id="view-header" class="mb-4">
+  <app-breadcrumb id="view-breadcrumb" [breadcrumbs]="breadcrumbs()"></app-breadcrumb>
+  <app-title id="view-title" [title]="'checklistView.title' | translate"></app-title>
+</header>
+
+<section id="view-main">
+  <div id="view-card-container" class="card-container scrollable-container h-full">
+    @defer (when checklistExecution()) {
+      <section id="view-details-section" class="pt-2">
+        <app-operator-checklist-details
+          [checklistExecution]="checklistExecution()!"
+          [totalReports]="summary().totalReports"
+          [totalReportsSolved]="summary().totalReportsSolved"
+          [totalReportsUnsolved]="summary().totalReportsUnsolved"
+          [itemsToGo]="summary().itemsToGo"
+          [progressValue]="summary().progress"
+          [totalOccurrences]="totalOccurrences()"
+        />
+      </section>
+
+      <section id="view-items-section" class="checklist-view-container">
+        <mat-accordion id="view-items-accordion" multi>
+          <div id="view-items-list" class="flex flex-column gap-4 pt-4">
+            @for (result of results(); track result.id) {
+              <app-operator-checklist-view-item
+                [attr.id]="'view-item-' + result.id"
+                [result]="result"
+                [requirementsOkById]="itemsOkById()"
+              />
+            }
+          </div>
+        </mat-accordion>
+      </section>
+
+      <aside id="view-authors">
+        <div class="mt-4 view-authors shadow-1 line-height-3">
+          <div class="pb-2">
+            <h4 id="view-authors-title" class="m-0 p-0 text-bold opacity-70">{{ 'checklistExecution.executedBy' | translate }}</h4>
+          </div>
+          <ul id="view-authors-list">
+            @for (operator of operators(); track operator.operatorId) {
+              <li [attr.id]="'view-author-' + operator.operatorId" [class.mb-3]="!$last">
+                <span>{{ ('departments.' + operator.dep) | translate }} | {{ operator.operatorId }}</span> <br>
+                <span class="opacity-70">
+                  {{ operator.time | date: dateTimeFormat() }}
+                </span>
+              </li>
+            } @empty {
+              <li id="view-authors-empty">{{ authorsEmptyMessageKey() | translate }}</li>
+            }
+          </ul>
+        </div>
+      </aside>
+    } @placeholder (minimum 1000ms) {
+      <div id="view-loading" class="flex flex-1 flex-column h-full align-items-center justify-content-center">
+        <mat-spinner></mat-spinner>
+        <p id="view-loading-text" class="p-2 text-loading">{{ 'checklistView.loadingChecklist' | translate }}</p>
+      </div>
+    }
+  </div>
+
+  <footer id="view-footer" class="mt-4 flex gap-2 justify-content-end align-items-center">
+    <app-button
+      id="btn-back-view"
+      [text]="'checklistView.buttons.back' | translate"
+      [icon]="'arrow_back'"
+      variant="cancel"
+      routerLink="/change-over-control/checklist/operador"
+    />
+  </footer>
+</section>

@@ -1,0 +1,146 @@
+<mat-form-field
+  appearance="outline"
+  class="date-input w-full mt-2"
+  [class.has-dates]="startDateControl.value || endDateControl.value"
+  [class.disabled-range]="disabledDateRange()"
+  (click)="onDateFieldClick($event)"
+>
+  <mat-date-range-input
+    [rangePicker]="picker"
+    [max]="maxDate()"
+    [min]="minDate()"
+    [disabled]="disabledDateRange()"
+  >
+    <input
+      matStartDate
+      readonly
+      [formControl]="startDateControl"
+      [placeholder]="label()"
+    >
+    <input
+      matEndDate
+      readonly
+      [formControl]="endDateControl"
+    >
+  </mat-date-range-input>
+
+  <mat-datepicker-toggle
+    matIconPrefix
+    [for]="picker"
+    [ngClass]="{'filled': startDateControl.value}"
+  ></mat-datepicker-toggle>
+
+  @if ((startDateControl.value || endDateControl.value) && showClearButton()) {
+    <mat-icon
+      matSuffix
+      (click)="clearDates()"
+      role="button"
+      tabindex="0"
+      aria-label="Limpar datas"
+      [style]="{color: xIconColor()}"
+    >
+      clear
+    </mat-icon>
+  }
+  <mat-date-range-picker #picker></mat-date-range-picker>
+</mat-form-field>
+
+@if (hasTimesPicker()) {
+  <div class="time-section w-full">
+    <mat-form-field
+      class="times-picker"
+      appearance="outline">
+      <mat-label>{{ 'filters.period.startTime' | translate }}</mat-label>
+      <input
+        matInput
+        name="selected_time_A"
+        [formControl]="startTimeControl"
+        [format]=24
+        [ngxMatTimepicker]="pickerA"
+        readonly/>
+      <mat-icon
+        class="times-picker-icon"
+        [ngClass]="{'filled': startTimeControl.value}"
+        fontSet="material-icons-outlined"
+        matPrefix
+        (click)="pickerA.open()">
+        watch_later
+      </mat-icon>
+      @if (startTimeControl.value) {
+        <mat-icon
+          matSuffix
+          (click)="clearStartTime()"
+          role="button"
+          tabindex="0"
+          aria-label="Limpar hora inicial"
+          [style]="{color: xIconColor()}"
+        >
+          clear
+        </mat-icon>
+      }
+
+    </mat-form-field>
+    <ngx-mat-timepicker
+      color="primary"
+      #pickerA>
+    </ngx-mat-timepicker>
+
+    <mat-form-field
+      class="times-picker"
+      appearance="outline">
+      <mat-label>{{ 'filters.period.endTime' | translate }}</mat-label>
+      <input
+        matInput
+        [formControl]="endTimeControl "
+        name="selected_time_B"
+        [format]=24
+        [min]="startTimeControl.value || '00:00'"
+        [ngxMatTimepicker]="pickerB"
+        [placeholder]="'filters.period.endTime' | translate"
+        readonly/>
+      <mat-icon
+        class="times-picker-icon"
+        [ngClass]="{'filled': endTimeControl.value}"
+        fontSet="material-icons-outlined"
+        matPrefix
+        (click)="pickerB.open()">
+        schedule
+      </mat-icon>
+      @if (endTimeControl.value) {
+        <mat-icon
+          matSuffix
+          (click)="clearEndTime()"
+          role="button"
+          tabindex="0"
+          aria-label="Limpar hora final"
+          [style]="{color: xIconColor()}"
+        >
+          clear
+        </mat-icon>
+      }
+    </mat-form-field>
+    <ngx-mat-timepicker
+      color="primary"
+      #pickerB></ngx-mat-timepicker>
+
+  </div>
+}
+<div>
+  @if (isButtonActive()) {
+    <button
+      (click)="onApplyFilters()"
+      [disabled]="!hasAnyValue()"
+      class="apply-button w-full py-3 mx-1"
+    >
+      {{ 'filters.buttons.apply' | translate }}
+    </button>
+    <button
+      [disabled]="!hasAnyFormValue()"
+      [ngClass]="'filter-button'"
+      (click)="clearAll()"
+      class="clear-button w-full py-3 mx-1 mt-2">
+      {{ 'filters.buttons.clear' | translate }}
+    </button>
+  }
+
+</div>

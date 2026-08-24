@@ -1,0 +1,7 @@
+<div
+  [style]="width() > 0 ? {width: pxWidth()} : null"
+  class="relative {{class()}}"
+>
+  <div class="absolute bg-bar"></div>
+  <div class="absolute value-bar" [style]="{width: realValue(), background: valueColor()}"></div>
+</div>

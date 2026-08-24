@@ -1,0 +1,66 @@
+@if (isVisible()) {
+  <div
+    class="popup-overlay"
+    [class.visible]="overlayVisible()"
+    (click)="onBackdropClick()"
+  >
+    <div
+      class="popup-container"
+      (click)="onContentClick($event)"
+      [class.visible]="containerVisible()"
+    >
+      <div class="popup-content">
+        <h1 class="popup-title">
+          Deseja confirmar entrega parcial?
+        </h1>
+
+        <p class="popup-subtitle">
+          É necessário informar a porcentagem que está sendo entregue.
+        </p>
+
+        <form
+          class="flex flex-column w-6"
+          [formGroup]="deliveryForm"
+          (ngSubmit)="onSubmit($event)"
+        >
+          <mat-form-field class="w-full" appearance="fill">
+            <mat-label>Porcentagem de entrega</mat-label>
+            <input
+              class="no-spinners"
+              matInput
+              formControlName="deliveryPercentage"
+              type="number"
+              min="0"
+              max="100"
+            >
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="fill">
+            <mat-label>Justificativa</mat-label>
+            <input
+              matInput
+              formControlName="justification"
+            >
+          </mat-form-field>
+        </form>
+
+        <div class="flex flex-row gap-2 w-8 px-5 h-3rem">
+          <button
+            class="cancel-button w-9"
+            (click)="onClose('text')"
+          >
+            Cancelar
+          </button>
+
+          <button
+            class="apply-button w-9"
+            [disabled]="!deliveryForm.valid"
+            (click)="onSubmit($event)"
+          >
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

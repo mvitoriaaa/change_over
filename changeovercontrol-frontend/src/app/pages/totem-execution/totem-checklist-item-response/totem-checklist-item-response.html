@@ -1,0 +1,32 @@
+<div id="item-response-container" class="item-response">
+  <span id="item-response-label" class="text-bold">{{ 'checklistExecution.response.proceduresPerformed' | translate }}</span>
+
+  <div id="item-response-radio-wrapper" class="my-3">
+    <mat-radio-group
+      id="radio-group-item-response"
+      [disabled]="['todo', 'done'].includes(status()) || disabled()"
+      [(ngModel)]="result().value"
+      (ngModelChange)="onSelectOption()"
+      [attr.aria-label]="'checklistExecution.response.selectAnswer' | translate"
+      class="my-custom-radio"
+    >
+      <mat-radio-button id="radio-yes" value="SIM" class="option-label-weight">{{ 'checklistExecution.response.yes' | translate }}</mat-radio-button>
+      <mat-radio-button id="radio-no" value="NAO" class="option-label-weight ml-6">{{ 'checklistExecution.response.no' | translate }}</mat-radio-button>
+      <mat-radio-button id="radio-na" value="NA" class="option-label-weight ml-6">{{ 'checklistExecution.response.na' | translate }}</mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <div id="item-response-actions" class="pt-3 flex gap-3">
+
+    <app-button
+      id="btn-occurrence-history"
+      class="buttons"
+      [text]="'checklistExecution.response.occurrenceHistory' | translate"
+      [variant]="'outline'"
+      [disabled]="occurrences().length === 0"
+      (clicked)="openModalBar()"
+    >
+    </app-button>
+
+  </div>
+</div>

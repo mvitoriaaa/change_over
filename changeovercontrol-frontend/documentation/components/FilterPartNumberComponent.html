@@ -1,0 +1,1437 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>change-over-control documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">change-over-control documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  FilterPartNumberComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/shared/filter/filter-part-number/filter-part-number.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>The component is a sophisticated multi-select filter component that provides part number
+selection functionality with autocomplete search capabilities. It combines Angular Material&#39;s
+select component with custom search functionality and pagination to handle large datasets efficiently.
+<code>FilterPartNumber</code></p>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-filter-part-number</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>MatIconModule</code>
+                            <code>FormsModule</code>
+                            <code>MatFormFieldModule</code>
+                            <code>MatSelectModule</code>
+                            <code>MatOptionModule</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./filter-part-number.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./filter-part-number.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#allFilteredPns" >allFilteredPns</a>
+                            </li>
+                            <li>
+                                <a href="#Array" >Array</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#currentPage" >currentPage</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#filteredPns" >filteredPns</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#hasMoreItems" >hasMoreItems</a>
+                            </li>
+                            <li>
+                                <a href="#isFilterActive" >isFilterActive</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#pageSize" >pageSize</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#remainingItemsCount" >remainingItemsCount</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#searchFilter" >searchFilter</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#searchInput" >searchInput</a>
+                            </li>
+                            <li>
+                                <a href="#selectedPartNumbersSet" >selectedPartNumbersSet</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#clearAll" >clearAll</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#emitSelectedValues" >emitSelectedValues</a>
+                            </li>
+                            <li>
+                                <a href="#hasSelectedItems" >hasSelectedItems</a>
+                            </li>
+                            <li>
+                                <a href="#onSearchInput" >onSearchInput</a>
+                            </li>
+                            <li>
+                                <a href="#onSelectionChange" >onSelectionChange</a>
+                            </li>
+                            <li>
+                                <a href="#toggleFilter" >toggleFilter</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#allPartNumber" >allPartNumber</a>
+                            </li>
+                            <li>
+                                <a href="#selectedPartNumbers" >selectedPartNumbers</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#selectedPartNumbersOutput" >selectedPartNumbersOutput</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:56</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="allPartNumber"></a>
+                        <b>allPartNumber</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:37</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Complete list of available part numbers for selection</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="selectedPartNumbers"></a>
+                        <b>selectedPartNumbers</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:41</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Previously selected part numbers to restore/persist from previous session or filter state</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="selectedPartNumbersOutput"></a>
+                        <b>selectedPartNumbersOutput</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:45</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Emits the current selection whenever part numbers are selected/deselected</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearAll"></a>
+                    <span class="name">
+                        <span ><b>clearAll</b></span>
+                        <a href="#clearAll"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>clearAll(event?: Event)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="114"
+                                    class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:114</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>Event</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="emitSelectedValues"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>emitSelectedValues</b></span>
+                        <a href="#emitSelectedValues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>emitSelectedValues()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="98"
+                                    class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:98</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasSelectedItems"></a>
+                    <span class="name">
+                        <span ><b>hasSelectedItems</b></span>
+                        <a href="#hasSelectedItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>hasSelectedItems()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="110"
+                                    class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:110</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSearchInput"></a>
+                    <span class="name">
+                        <span ><b>onSearchInput</b></span>
+                        <a href="#onSearchInput"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSearchInput(event: Event)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="103"
+                                    class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:103</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>Event</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSelectionChange"></a>
+                    <span class="name">
+                        <span ><b>onSelectionChange</b></span>
+                        <a href="#onSelectionChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSelectionChange(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="91"
+                                    class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:91</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleFilter"></a>
+                    <span class="name">
+                        <span ><b>toggleFilter</b></span>
+                        <a href="#toggleFilter"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleFilter(event: Event)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="52"
+                                    class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>Event</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="allFilteredPns"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>allFilteredPns</b></span>
+                        <a href="#allFilteredPns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const searchTerm &#x3D; this.searchFilter().toLowerCase();
+    const availablePartNumbers &#x3D; this.allPartNumber();
+
+    return searchTerm
+      ? availablePartNumbers.filter(partNumber &#x3D;&gt;
+        partNumber.toLowerCase().includes(searchTerm)
+      )
+      : availablePartNumbers;
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="Array"></a>
+                    <span class="name">
+                        <span ><b>Array</b></span>
+                        <a href="#Array"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>Array</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentPage"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>currentPage</b></span>
+                        <a href="#currentPage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(0)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filteredPns"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>filteredPns</b></span>
+                        <a href="#filteredPns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const filtered &#x3D; this.allFilteredPns();
+    const endIndex &#x3D; (this.currentPage() + 1) * this.pageSize();
+    return filtered.slice(0, endIndex);
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="78" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:78</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasMoreItems"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>hasMoreItems</b></span>
+                        <a href="#hasMoreItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    return this.allFilteredPns().length &gt; this.filteredPns().length;
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="87" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:87</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isFilterActive"></a>
+                    <span class="name">
+                        <span ><b>isFilterActive</b></span>
+                        <a href="#isFilterActive"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:50</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pageSize"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>pageSize</b></span>
+                        <a href="#pageSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(5)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="remainingItemsCount"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>remainingItemsCount</b></span>
+                        <a href="#remainingItemsCount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    return this.allFilteredPns().length - this.filteredPns().length;
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:83</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchFilter"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>searchFilter</b></span>
+                        <a href="#searchFilter"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchInput"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>searchInput</b></span>
+                        <a href="#searchInput"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ElementRef&lt;HTMLInputElement&gt;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;searchInput&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedPartNumbersSet"></a>
+                    <span class="name">
+                        <span ><b>selectedPartNumbersSet</b></span>
+                        <a href="#selectedPartNumbersSet"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Set&lt;string&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/shared/filter/filter-part-number/filter-part-number.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {Component, computed, input, signal, ViewChild, ElementRef, output, effect} from &#x27;@angular/core&#x27;;
+import {FormsModule} from &#x27;@angular/forms&#x27;;
+import {MatIconModule} from &#x27;@angular/material/icon&#x27;;
+import {MatFormFieldModule} from &#x27;@angular/material/form-field&#x27;;
+import {MatSelectModule} from &#x27;@angular/material/select&#x27;;
+import {MatOptionModule} from &#x27;@angular/material/core&#x27;;
+/**
+ * The component is a sophisticated multi-select filter component that provides part number
+ * selection functionality with autocomplete search capabilities. It combines Angular Material&#x27;s
+ * select component with custom search functionality and pagination to handle large datasets efficiently.
+ * &#x60;FilterPartNumber&#x60;
+ */
+
+@Component({
+  selector: &#x27;app-filter-part-number&#x27;,
+  imports: [
+    MatIconModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatOptionModule,
+  ],
+  standalone: true,
+  templateUrl: &#x27;./filter-part-number.html&#x27;,
+  styleUrl: &#x27;./filter-part-number.scss&#x27;
+})
+
+export class FilterPartNumberComponent {
+  @ViewChild(&#x27;searchInput&#x27;) searchInput!: ElementRef&lt;HTMLInputElement&gt;;
+  Array &#x3D; Array
+
+  private readonly pageSize &#x3D; signal(5);
+  private readonly currentPage &#x3D; signal(0);
+  /**
+   * Complete list of available part numbers for selection
+   */
+  readonly allPartNumber &#x3D; input&lt;string[]&gt;([]);
+  /**
+   * Previously selected part numbers to restore/persist from previous session or filter state
+   */
+  readonly selectedPartNumbers &#x3D; input&lt;string[]&gt;([]);
+  /**
+   * Emits the current selection whenever part numbers are selected/deselected
+   */
+  readonly selectedPartNumbersOutput &#x3D; output&lt;string[]&gt;();
+
+  readonly searchFilter &#x3D; signal(&#x27;&#x27;);
+  selectedPartNumbersSet &#x3D; new Set&lt;string&gt;();
+
+  isFilterActive &#x3D; signal(false);
+
+  toggleFilter(event: Event): void {
+    event.stopPropagation();
+    this.isFilterActive.update(value &#x3D;&gt; !value);
+    alert(this.isFilterActive())
+  }
+
+
+  constructor() {
+    effect(() &#x3D;&gt; {
+      const inputValues &#x3D; this.selectedPartNumbers();
+      this.selectedPartNumbersSet.clear();
+      inputValues.forEach(pn &#x3D;&gt; this.selectedPartNumbersSet.add(pn));
+    });
+  }
+
+  private readonly allFilteredPns &#x3D; computed(() &#x3D;&gt; {
+    const searchTerm &#x3D; this.searchFilter().toLowerCase();
+    const availablePartNumbers &#x3D; this.allPartNumber();
+
+    return searchTerm
+      ? availablePartNumbers.filter(partNumber &#x3D;&gt;
+        partNumber.toLowerCase().includes(searchTerm)
+      )
+      : availablePartNumbers;
+  });
+
+  readonly filteredPns &#x3D; computed(() &#x3D;&gt; {
+    const filtered &#x3D; this.allFilteredPns();
+    const endIndex &#x3D; (this.currentPage() + 1) * this.pageSize();
+    return filtered.slice(0, endIndex);
+  });
+  readonly remainingItemsCount &#x3D; computed(() &#x3D;&gt; {
+    return this.allFilteredPns().length - this.filteredPns().length;
+  });
+
+  readonly hasMoreItems &#x3D; computed(() &#x3D;&gt; {
+    return this.allFilteredPns().length &gt; this.filteredPns().length;
+  });
+
+  onSelectionChange(event: any): void {
+    const selectedValues &#x3D; event.value as string[];
+    this.selectedPartNumbersSet.clear();
+    selectedValues.forEach(pn &#x3D;&gt; this.selectedPartNumbersSet.add(pn));
+    this.emitSelectedValues();
+  }
+
+  private emitSelectedValues(): void {
+    const selected &#x3D; Array.from(this.selectedPartNumbersSet);
+    this.selectedPartNumbersOutput.emit(selected);
+  }
+
+  onSearchInput(event: Event): void {
+    const target &#x3D; event.target as HTMLInputElement;
+    if (!target) return;
+    this.searchFilter.set(target.value);
+    this.currentPage.set(0);
+  }
+
+  hasSelectedItems(): boolean {
+    return this.selectedPartNumbersSet.size &gt; 0;
+  }
+
+  clearAll(event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+
+    this.selectedPartNumbersSet.clear();
+    this.searchFilter.set(&#x27;&#x27;);
+    this.emitSelectedValues();
+  }
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;mat-form-field class&#x3D;&quot;mt-2 w-full&quot; appearance&#x3D;&quot;outline&quot;&gt;
+  &lt;mat-icon
+    matPrefix
+    class&#x3D;&quot;material-symbols-outlined&quot;
+    [class.has-selected-items]&#x3D;&quot;hasSelectedItems()&quot;
+    [class.filter-active]&#x3D;&quot;isFilterActive()&quot;
+    (click)&#x3D;&quot;toggleFilter($event)&quot;&gt;
+    {{ isFilterActive() ? &#x27;filter_alt_off&#x27; : &#x27;filter_alt&#x27; }}
+  &lt;/mat-icon&gt;
+
+  &lt;mat-select
+    class&#x3D;&quot;input-field no-dropdown-arrow&quot;
+    [class.has-selected-items]&#x3D;&quot;hasSelectedItems()&quot;
+    [style.color]&#x3D;&quot;&#x27;#0077FF&#x27;&quot;
+    [value]&#x3D;&quot;Array.from(selectedPartNumbersSet)&quot;
+    (selectionChange)&#x3D;&quot;onSelectionChange($event)&quot;
+    multiple&gt;
+
+    &lt;div class&#x3D;&quot;search-container&quot;&gt;
+      &lt;input
+        class&#x3D;&quot;search-input&quot;
+        #searchInput
+        placeholder&#x3D;&quot;Pesquise ou selecione&quot;
+        [value]&#x3D;&quot;searchFilter()&quot;
+        (input)&#x3D;&quot;onSearchInput($event)&quot;
+        (click)&#x3D;&quot;$event.stopPropagation()&quot;
+        (keydown)&#x3D;&quot;$event.stopPropagation()&quot;
+      /&gt;
+    &lt;/div&gt;
+
+    @for (partnumber of filteredPns(); track partnumber) {
+      &lt;mat-option [value]&#x3D;&quot;partnumber&quot;&gt;
+        {{ partnumber }}
+      &lt;/mat-option&gt;
+    }
+    @if (hasMoreItems()) {
+      &lt;mat-option class&#x3D;&quot;load-more-option&quot; disabled&gt;
+        &lt;em&gt;({{ remainingItemsCount() }} restantes)&lt;/em&gt;
+      &lt;/mat-option&gt;
+    }
+  &lt;/mat-select&gt;
+  @if (hasSelectedItems()) {
+    &lt;mat-icon matSuffix
+              (click)&#x3D;&quot;clearAll($event)&quot;
+              title&#x3D;&quot;Limpar seleção&quot;
+              class&#x3D;&quot;clear-icon&quot;&gt;close
+    &lt;/mat-icon&gt;
+  }
+  &lt;mat-icon matSuffix class&#x3D;&quot;drop-icon&quot;&gt;arrow_drop_down&lt;/mat-icon&gt;
+&lt;/mat-form-field&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><mat-form-field class="mt-2 w-full" appearance="outline">  <mat-icon    matPrefix    class="material-symbols-outlined"    [class.has-selected-items]="hasSelectedItems()"    [class.filter-active]="isFilterActive()"    (click)="toggleFilter($event)">    {{ isFilterActive() ? \'filter_alt_off\' : \'filter_alt\' }}  </mat-icon>  <mat-select    class="input-field no-dropdown-arrow"    [class.has-selected-items]="hasSelectedItems()"    [style.color]="\'#0077FF\'"    [value]="Array.from(selectedPartNumbersSet)"    (selectionChange)="onSelectionChange($event)"    multiple>    <div class="search-container">      <input        class="search-input"        #searchInput        placeholder="Pesquise ou selecione"        [value]="searchFilter()"        (input)="onSearchInput($event)"        (click)="$event.stopPropagation()"        (keydown)="$event.stopPropagation()"      />    </div>    @for (partnumber of filteredPns(); track partnumber) {      <mat-option [value]="partnumber">        {{ partnumber }}      </mat-option>    }    @if (hasMoreItems()) {      <mat-option class="load-more-option" disabled>        <em>({{ remainingItemsCount() }} restantes)</em>      </mat-option>    }  </mat-select>  @if (hasSelectedItems()) {    <mat-icon matSuffix              (click)="clearAll($event)"              title="Limpar seleção"              class="clear-icon">close    </mat-icon>  }  <mat-icon matSuffix class="drop-icon">arrow_drop_down</mat-icon></mat-form-field></div>'
+    var COMPONENTS = [{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'App', 'selector': 'app-root'},{'name': 'AppBreadcrumbComponent', 'selector': 'app-breadcrumb'},{'name': 'AppButtonComponent', 'selector': 'app-button'},{'name': 'AppCustomSidenavComponent', 'selector': 'app-custom-sidenav'},{'name': 'AppFilterComponent', 'selector': 'app-filter'},{'name': 'AppFilterModalComponent', 'selector': 'app-filter-modal'},{'name': 'AppModalPriorityComponent', 'selector': 'app-modal-priority'},{'name': 'AppModalReorderConfirmComponent', 'selector': 'app-modal-reorder-confirm'},{'name': 'AppModalReplaceConfirmComponent', 'selector': 'app-modal-replace-confirm'},{'name': 'AppSearchbarComponent', 'selector': 'app-searchbar'},{'name': 'AppStatusToastComponent', 'selector': 'app-status-toast'},{'name': 'AppSubtitleFilter', 'selector': 'app-subtitle-filter'},{'name': 'AppTableComponent', 'selector': 'app-table'},{'name': 'AppTitleComponent', 'selector': 'app-title'},{'name': 'AppToastComponent', 'selector': 'app-toast'},{'name': 'AppToastSucessoPrioridadeComponent', 'selector': 'app-toast-sucesso-prioridade'},{'name': 'AppViewDetails', 'selector': 'app-app-view-details'},{'name': 'ChangeOverStatusComponent', 'selector': 'app-change-over-status'},{'name': 'CommentsComponent', 'selector': 'app-comments'},{'name': 'ComunicacaoEscaladaComponent', 'selector': 'app-comunicacao-escalada'},{'name': 'ContainerComponent', 'selector': 'app-container'},{'name': 'ContentComponent', 'selector': 'app-content'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DepartamentoComponent', 'selector': 'app-departamento'},{'name': 'DeteccaoGargalosComponent', 'selector': 'app-deteccao-gargalos'},{'name': 'Dialog', 'selector': 'dialog-overview-example-dialog'},{'name': 'EficienciaSetupComponent', 'selector': 'app-eficiencia-setup'},{'name': 'FilterPartNumberComponent', 'selector': 'app-filter-part-number'},{'name': 'FilterPeriod', 'selector': 'app-filter-period'},{'name': 'FilterPriority', 'selector': 'app-filter-priority'},{'name': 'FormLogin', 'selector': 'app-form-login'},{'name': 'GestaoRecursosComponent', 'selector': 'app-gestao-recursos'},{'name': 'KittingComponent', 'selector': 'app-kitting'},{'name': 'LiberacaoLinhaComponent', 'selector': 'app-liberacao-linha'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'Main', 'selector': 'app-main'},{'name': 'MonitoramentoKpisComponent', 'selector': 'app-monitoramento-kpis'},{'name': 'PerfisComponent', 'selector': 'app-perfis'},{'name': 'PlanejamentoPriorizacaoComponent', 'selector': 'app-planejamento-priorizacao'},{'name': 'PriorizacaoTarefasComponent', 'selector': 'app-priorizacao-tarefas'},{'name': 'ProdutosComponent', 'selector': 'app-produtos'},{'name': 'ProfileCard', 'selector': 'app-profile-card'},{'name': 'RastreabilidadeComponent', 'selector': 'app-rastreabilidade'},{'name': 'SequenciamentoProducaoComponent', 'selector': 'app-sequenciamento-producao'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'},{'name': 'TrocaProdutoComponent', 'selector': 'app-troca-produto'},{'name': 'UsuariosComponent', 'selector': 'app-usuarios'},{'name': 'ValidacaoInicialComponent', 'selector': 'app-validacao-inicial'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'FilterPartNumberComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'FilterPartNumberComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

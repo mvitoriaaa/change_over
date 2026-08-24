@@ -1,0 +1,64 @@
+<div class="analytics-table">
+  <div class="header">
+    <h3>{{ tableTitle() }}</h3>
+    <p>{{ tableSubtitle() }}</p>
+  </div>
+
+  <table>
+    <thead>
+    <tr>
+      <th>
+        {{ 'dashboard.TABLE.COLUMN_PATTERN' | translate }}
+      </th>
+
+      @for (column of columns(); track column.field) {
+        <th>
+          {{ column.header }}
+        </th>
+      }
+    </tr>
+    </thead>
+
+    <tbody>
+      @for (row of rows(); track row.pattern) {
+        <tr>
+          <td
+            class="pattern"
+            [pTooltip]="row.tooltip"
+            tooltipPosition="top"
+            tooltipStyleClass="analytics-tooltip">
+            {{ row.pattern }}
+          </td>
+
+          @for (column of columns(); track column.field) {
+            <td
+              class="value-cell"
+              [ngClass]="getIntensityClass(row.values[column.field])">
+              {{ row.values[column.field] }}
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (footer()) {
+    <div class="footer">
+      <span>
+        {{ 'dashboard.TABLE.PATTERNS_BY_LINE_AND_PRODUCT.FOOTER' | translate }}
+      </span>
+
+      <div class="intensity">
+        <span class="intensity-color intensity-color--1"></span>
+        <span class="intensity-color intensity-color--2"></span>
+        <span class="intensity-color intensity-color--3"></span>
+        <span class="intensity-color intensity-color--4"></span>
+        <span class="intensity-color intensity-color--5"></span>
+      </div>
+
+      <span>
+        {{ 'dashboard.TABLE.INTENSITY.LOW_TO_HIGH' | translate }}
+      </span>
+    </div>
+  }
+</div>

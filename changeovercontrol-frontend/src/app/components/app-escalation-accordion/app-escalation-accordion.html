@@ -1,0 +1,55 @@
+<div class="escalation-accordion">
+
+  <button class="escalation-header" (click)="toggle()">
+    <div class="escalation-title">
+      {{ 'checklistExecution.escalation.title' | translate }}
+      <span class="flow-name">{{ flowTitle() }}</span>
+    </div>
+
+    <div class="escalation-right">
+      <span class="escalation-count">
+        {{ participants().length }}
+        {{
+          participants().length === 1
+            ? ('checklistExecution.escalation.responsible' | translate)
+            : ('checklistExecution.escalation.responsibles' | translate)
+        }}
+      </span>
+      <span class="material-icons expand-icon" [class.expanded]="expanded">expand_more</span>
+    </div>
+  </button>
+
+  <div class="escalation-content-wrapper" [class.expanded]="expanded">
+    <div class="escalation-content">
+
+      <p class="escalation-description">
+        {{ 'checklistExecution.escalation.description' | translate }}
+      </p>
+
+      <div class="participants-chain">
+        @for (p of participants(); track $index; let last = $last) {
+          <div class="participant-row">
+            <div class="step-indicator">
+              <div class="step-number">{{ $index + 1 }}</div>
+              @if (!last) {
+                <div class="step-line"></div>
+              }
+            </div>
+            <div class="participant-info">
+              <div class="participant-role">{{ ('userResponsibility.' + p.responsibility) | translate }}</div>
+              <div class="participant-name mt-2">{{ p.name }}</div>
+              @if (p.delayMinutes) {
+                <div class="participant-delay mt-2">
+                  {{ 'checklistExecution.escalation.notifiedAfter' | translate }}
+                  {{ p.delayMinutes }} {{ 'checklistExecution.escalation.minutes' | translate }}
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+
+</div>

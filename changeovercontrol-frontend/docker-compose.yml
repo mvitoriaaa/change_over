@@ -1,0 +1,29 @@
+name: ${COMPOSE_PROJECT_NAME}
+
+services:
+  frontend:
+    build:
+      context: .
+      target: production
+      args:
+        REGISTRY: ${CI_REGISTRY_IMAGE}
+        IMAGE_NAME: ${IMAGE_NAME}
+        NGINX_TEMPLATE: ${NGINX_TEMPLATE:-"nginx.test.conf.template"}
+    container_name: ${FRONTEND_CONTAINER_NAME}
+    image: ${CI_REGISTRY_IMAGE}/${FRONT_END_IMAGE_NAME}:${IMAGE_TAG}
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+      - "${FRONTEND_SSL_PORT:-443}:443"
+    volumes:
+      - ${SSL_CERTS_PATH}/bundle.crt:/etc/nginx/ssl/bundle.crt:ro
+      - ${SSL_CERTS_PATH}/certificado.key:/etc/nginx/ssl/certificado.key:ro
+    environment:
+      - API_PROXY_URL=${API_PROXY_URL:-"127.0.0.1"}
+      - SERVER_NAME=${SERVER_NAME}
+      - SERVER_IP=${SERVER_IP}
+      - SERVER_HOSTNAME=${SERVER_HOSTNAME}
+      - SSL_CERT_PATH=${SSL_CERT_PATH}
+      - SSL_KEY_PATH=${SSL_KEY_PATH}
+      - NGINX_TEMPLATE=${NGINX_TEMPLATE}

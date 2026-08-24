@@ -1,0 +1,68 @@
+<div class="analytics-session">
+  <div class="header">
+    <h3>{{ title() }}</h3>
+    <p>{{ subtitle() }}</p>
+  </div>
+
+  <div class="tabs">
+    <button
+      class="tab"
+      [class.tab--active]="activeTab() === 'recognized'"
+      (click)="activeTab.set('recognized')">
+      {{ 'dashboard.SESSION.TABS.RECOGNIZED_PATTERNS' | translate }}
+    </button>
+
+    <button
+      class="tab"
+      [class.tab--active]="activeTab() === 'new'"
+      (click)="activeTab.set('new')">
+      {{ 'dashboard.SESSION.TABS.NEW_OCCURRENCES' | translate }}
+    </button>
+  </div>
+
+  <div class="content">
+    @for (item of currentItems(); track item.label) {
+      <div class="row">
+        <span class="label">{{ item.label }}</span>
+
+        <div class="bar-track">
+          <div
+            class="bar-fill"
+            [class.bar-fill--success]="item.status === 'success'"
+            [class.bar-fill--warning]="item.status === 'warning'"
+            [class.bar-fill--danger]="item.status === 'danger'"
+            [style.width.%]="item.percentage">
+          </div>
+        </div>
+
+        <span class="percentage">
+          {{ item.percentage }}%
+        </span>
+
+        @if (activeTab() === 'recognized') {
+          <span
+            class="mape"
+            [class.mape--success]="item.status === 'success'"
+            [class.mape--warning]="item.status === 'warning'"
+            [class.mape--danger]="item.status === 'danger'">
+              MAPE {{ item.mape }}%
+          </span>
+        } @else {
+          <span
+            class="occurrence-count"
+            [class.occurrence-count--success]="item.status === 'success'"
+            [class.occurrence-count--warning]="item.status === 'warning'"
+            [class.occurrence-count--danger]="item.status === 'danger'">
+            {{ item.value }}
+          </span>
+        }
+      </div>
+    }
+  </div>
+
+  @if (footer()) {
+    <div class="footer">
+      {{ footer() }}
+    </div>
+  }
+</div>

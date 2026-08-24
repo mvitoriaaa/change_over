@@ -1,0 +1,94 @@
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"></app-breadcrumb>
+
+<app-title [title]="'titles.billOfMaterials' | translate"></app-title>
+
+<div class="flex align-items-center gap-3 mb-3 flex-wrap">
+
+  <app-searchbar
+    class="flex-1"
+    style="min-width: 250px; max-width: 20rem;"
+    [placeholder]="'search.partNumber' | translate"
+    (searchChange)="onSearchChange($event)">
+  </app-searchbar>
+
+  <div
+    class="container-period w-23rem"
+    [class.has-period-data]="activeFilters().startDate || activeFilters().endDate"
+  >
+    <mat-form-field
+      class="w-full flex-column"
+      appearance="outline"
+      subscriptSizing="dynamic"
+      (click)="toggleDropdown($event)"
+    >
+      <mat-datepicker-toggle
+        matIconPrefix
+      />
+      <input
+        matInput
+        readonly
+        value="{{ this.inputDateForm()}}"
+      >
+      <mat-label>{{ 'filters.sections.period' | translate }}</mat-label>
+
+      <div matSuffix class="flex align-items-center gap-1">
+        @if (activeFilters().startDate || activeFilters().endDate) {
+          <mat-icon
+            (click)="onClearDates()"
+            class="pr-5 clear-icon"
+            [style]="{color: '#666'}"
+          >
+            close
+          </mat-icon>
+        } @else {
+          <mat-icon class="pr-1 drop-icon">arrow_drop_down</mat-icon>
+        }
+      </div>
+
+    </mat-form-field>
+
+    @if (activeDate()) {
+      <div class="dropdown-panel pt-3 px-3 pb-2" (click)="$event.stopPropagation()">
+        <app-filter-period
+          [isButtonActive]="true"
+          [selectedPeriodData]="selectedPeriodData()"
+          (applyFilters)="handleApplyFilters($event)"
+          (clearDatesOutput)="onClearDates()"
+        />
+      </div>
+    }
+  </div>
+
+  <div class="ml-auto button-modal-wrapper">
+    <app-button
+      class="button-modal"
+      [text]="'buttons.informBom' | translate"
+      [icon]="'add'"
+      (clicked)="openCadastroBomDialog()"
+    >
+    </app-button>
+  </div>
+</div>
+
+<div class="tabs-and-table-wrapper h-full">
+  <app-table
+    [textNotFound]="textNotFound()"
+    [isEditable]="true"
+    [showMessage]="isLoading()"
+    [columns]="tableColumns()"
+    [data]="allBomData()"
+    [showPagination]="true"
+    [length]="totalItemsFromServer()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    [pageIndex]="pageIndex()"
+    [activeSort]="activeSortForTable()"
+    (actionClick)="onTableAction($event)"
+    (pageChange)="onPageChange($event)"
+    (sortChange)="onSortChanged($event)">
+
+    <ng-template customCell let-row columnKey="dataCarregamento">
+      <span>{{ getFormatedDate(row.dataCarregamento)}}</span>
+    </ng-template>
+  </app-table>
+</div>

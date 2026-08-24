@@ -1,0 +1,117 @@
+@use '@angular/material' as mat;
+
+.form-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-field {
+  flex: 8;
+  width: 260px;
+  height: 78px;
+}
+
+.hint-style{
+  color: #757575;
+  font-size: 12px;
+}
+
+.button-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 10;
+  margin-left: 10px;
+  ::ng-deep button {
+    height: 48px !important;
+    width: 48px !important;
+  }
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.button-modal {
+  width: 140px !important;
+  height: 48px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ::ng-deep .custom-button{
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.list-container {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 8px;
+  width: 100%;
+
+  &::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #002B5C;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #002B5C;
+  }
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+
+  .index {
+    width: 40px;
+    text-align: center;
+    color: #0064D6;
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  .text {
+    flex: 1;
+    padding: 0 8px;
+    color: #000000;
+    font-weight: 500;
+  }
+
+  .category {
+    padding: 0 8px;
+    color: #757575;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .actions button {
+    color: #000000;
+    border: none;
+  }
+
+  .actions button:hover {
+    color: #000000;
+  }
+}
+
+
+
+

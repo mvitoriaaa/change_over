@@ -1,0 +1,15 @@
+<mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+  <mat-icon matPrefix>filter_list</mat-icon>
+
+  <mat-select
+    [(value)]="selectedValue"
+    (selectionChange)="onSelectionChange($event.value)"
+    [placeholder]="label"
+  >
+    @for (option of options; track option.value) {
+      <mat-option [value]="option.value">
+        {{ option.label }}
+      </mat-option>
+    }
+  </mat-select>
+</mat-form-field>

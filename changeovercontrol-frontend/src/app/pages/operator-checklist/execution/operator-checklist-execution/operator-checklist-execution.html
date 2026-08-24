@@ -1,0 +1,138 @@
+<header id="execution-header" class="mb-2">
+  <app-operator-checklist-header
+    [(searchTerm)]="searchTerm"
+    (searchTermChange)="onFilter()"
+  />
+</header>
+
+<main id="execution-main">
+  <div
+    id="execution-card-container"
+    class="card-container scrollable-container">
+
+    @defer (when checklistExecution()) {
+
+      <section id="execution-details-section" class="pt-2">
+        <app-operator-checklist-details
+          [checklistExecution]="checklistExecution()!"
+          [totalReports]="totalProgress()!.totalReports"
+          [totalReportsSolved]="totalProgress()!.totalReportsSolved"
+          [totalReportsUnsolved]="totalProgress()!.totalReportsUnsolved"
+          [itemsToGo]="totalProgress()!.itemsToGo"
+          [progressValue]="totalProgress()!.progress"
+          [totalOccurrences]="totalProgress()!.totalOccurrences"
+        />
+      </section>
+
+
+
+<!--      @if (hasRole) {-->
+        <section class="checklist-accordion-section">
+          <app-checklist-accordion
+            [checklist]="checklistExecution()!">
+          </app-checklist-accordion>
+        </section>
+<!--      }-->
+
+      @if (checklistExecution()!.flowTitle && checklistExecution()!.autoScaleParticipants?.length) {
+        <section class="checklist-accordion-section">
+          <app-escalation-accordion
+            [flowTitle]="checklistExecution()!.flowTitle!"
+            [participants]="checklistExecution()!.autoScaleParticipants!"
+          />
+        </section>
+      }
+
+      <section id="execution-items-section">
+        <app-operator-checklist-items
+          [(itemsOkDict)]="itemsOkDict"
+          [(results)]="results"
+          [showItems]="showResults()"
+        />
+      </section>
+
+      <aside id="execution-authors">
+
+        <div class="mt-4 execution-autors shadow-1 line-height-3">
+
+          <div class="pb-2">
+            <h4
+              id="execution-authors-title"
+              class="m-0 p-0 text-bold opacity-70">
+              {{ 'checklistExecution.executedBy' | translate }}
+            </h4>
+          </div>
+
+          <ul id="execution-authors-list">
+
+            @for (
+              operator of operators();
+              track operator.operatorId;
+              let last = $last
+              ) {
+
+              <li
+                [attr.id]="'author-' + operator.operatorId"
+                [class.mb-3]="!last">
+
+                <span>
+                  {{ ('departments.' + operator.dep) | translate }} | {{ operator.operatorId }}
+                </span>
+
+                <br>
+
+                <span class="opacity-70">
+                  {{ operator.time | date: dateTimeFormat() }}
+                </span>
+
+              </li>
+
+            } @empty {
+
+              <li id="execution-authors-empty">
+                {{ authorsEmptyMessageKey() | translate }}
+              </li>
+
+            }
+
+          </ul>
+
+        </div>
+
+      </aside>
+
+    } @placeholder (minimum 1000ms) {
+
+      <div
+        id="execution-loading"
+        class="flex flex-1 flex-column h-full align-items-center justify-content-center">
+
+        <mat-spinner></mat-spinner>
+
+        <p
+          id="execution-loading-text"
+          class="p-2 text-loading">
+          {{ 'checklistExecution.loadingChecklist' | translate }}
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+  <footer
+    id="execution-footer"
+    class="mt-2 flex gap-2 justify-content-end align-items-center">
+
+    <app-button
+      id="btn-back-execution"
+      [text]="'checklistExecution.buttons.back' | translate"
+      [icon]="'arrow_back'"
+      variant="cancel"
+      routerLink="/change-over-control/checklist/operador"
+    />
+
+  </footer>
+
+</main>

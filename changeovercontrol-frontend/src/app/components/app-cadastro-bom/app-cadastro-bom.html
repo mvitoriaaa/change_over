@@ -1,0 +1,53 @@
+<div class="filter-modal">
+  <div class="modal-header">
+    <app-title [title]="'cadastroBom.title' | translate"></app-title>
+    <button class="close-button" (click)="onCancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <form [formGroup]="form" class="form-grid">
+      <mat-form-field appearance="fill">
+        <mat-label>{{ 'cadastroBom.partNumberLabel' | translate }}</mat-label>
+        <input matInput formControlName="partNumber" [placeholder]="'cadastroBom.partNumberPlaceholder' | translate" maxlength="50" />
+        <mat-hint>{{ 'cadastroBom.partNumberHint' | translate }}</mat-hint>
+        @if (form.get('partNumber')?.hasError('required') && form.get('partNumber')?.touched) {
+          <mat-error>{{ 'cadastroBom.partNumberRequired' | translate }}</mat-error>
+        }
+        @if (form.get('partNumber')?.hasError('minlength') && form.get('partNumber')?.touched) {
+          <mat-error>{{ 'cadastroBom.partNumberMinLength' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>{{ 'cadastroBom.groupLabel' | translate }}</mat-label>
+        <input matInput formControlName="groups" [placeholder]="'cadastroBom.groupPlaceholder' | translate" maxlength="50" />
+        <mat-hint>{{ 'cadastroBom.groupHint' | translate }}</mat-hint>
+        @if (form.get('groups')?.hasError('required') && form.get('groups')?.touched) {
+          <mat-error>{{ 'cadastroBom.groupRequired' | translate }}</mat-error>
+        }
+        @if (form.get('groups')?.hasError('minlength') && form.get('groups')?.touched) {
+          <mat-error>{{ 'cadastroBom.groupMinLength' | translate }}</mat-error>
+        }
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="action-buttons">
+    <div class="buttons-row">
+      <app-button
+        [text]="'buttons.save' | translate"
+        [variant]="'primary'"
+        [disabled]="loading() || form.invalid"
+        (clicked)="onSave()"
+      ></app-button>
+      <app-button
+        [text]="'buttons.cancel' | translate"
+        [variant]="'outline'"
+        [disabled]="loading()"
+        (clicked)="onCancel()"
+      ></app-button>
+    </div>
+  </mat-dialog-actions>
+</div>

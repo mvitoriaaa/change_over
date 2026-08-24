@@ -1,0 +1,65 @@
+<div class="charts-section">
+  <!-- Row 1: SMT Line | Bottlenecks | Compliance -->
+  <div class="charts-row charts-row--3">
+    <div class="chart-card">
+      <h3 class="chart-title">{{ 'dashboard.charts.avgBySmtLine' | translate }}</h3>
+      @if (hasSmtLineData()) {
+        <div echarts [options]="avgBySmtLineOptions()" [autoResize]="true" class="chart echarts-bar-h"></div>
+      } @else {
+        <p class="chart-empty">{{ 'dashboard.charts.noData' | translate }}</p>
+      }
+    </div>
+
+    <div class="chart-card">
+      <h3 class="chart-title">{{ 'dashboard.charts.bottlenecks' | translate }}</h3>
+      @if (hasBottleneckData()) {
+        <div echarts [options]="bottleneckOptions()" [autoResize]="true" class="chart echarts-bar-h"></div>
+      } @else {
+        <p class="chart-empty">{{ 'dashboard.charts.noData' | translate }}</p>
+      }
+    </div>
+
+    <div class="chart-card">
+      <h3 class="chart-title">{{ 'dashboard.charts.compliance' | translate }}</h3>
+      @if (hasComplianceData()) {
+        <div class="compliance-circles">
+          <div class="circle-item">
+            <div class="circle circle--green">{{ onTimePercent() }}%</div>
+            <p class="circle-label">{{ 'dashboard.charts.onTime' | translate }}</p>
+          </div>
+          <div class="circle-item">
+            <div class="circle circle--orange">{{ latePercent() }}%</div>
+            <p class="circle-label">{{ 'dashboard.charts.late' | translate }}</p>
+          </div>
+          <div class="circle-item">
+            <div class="circle circle--blue">{{ avgDeviationLabel() }}</div>
+            <p class="circle-label">{{ 'dashboard.charts.avgDeviation' | translate }}</p>
+          </div>
+        </div>
+      } @else {
+        <p class="chart-empty">{{ 'dashboard.charts.noData' | translate }}</p>
+      }
+    </div>
+  </div>
+
+  <!-- Row 2: Monthly Trend | Part Number -->
+  <div class="charts-row charts-row--2">
+    <div class="chart-card">
+      <h3 class="chart-title">{{ 'dashboard.charts.monthlyTrend' | translate }}</h3>
+      @if (hasMonthlyData()) {
+        <div echarts [options]="monthlyTrendOptions()" [autoResize]="true" class="chart echarts-bar-v"></div>
+      } @else {
+        <p class="chart-empty">{{ 'dashboard.charts.noData' | translate }}</p>
+      }
+    </div>
+
+    <div class="chart-card">
+      <h3 class="chart-title">{{ 'dashboard.charts.avgByPartNumber' | translate }}</h3>
+      @if (hasPartNumberData()) {
+        <div echarts [options]="avgByPartNumberOptions()" [autoResize]="true" class="chart echarts-bar-h"></div>
+      } @else {
+        <p class="chart-empty">{{ 'dashboard.charts.noData' | translate }}</p>
+      }
+    </div>
+  </div>
+</div>

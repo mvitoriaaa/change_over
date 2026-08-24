@@ -1,0 +1,79 @@
+<div class="summary-accordion">
+
+  <button
+    class="summary-header"
+    (click)="toggleAccordion()">
+
+    <div class="summary-title">
+      {{ 'checklistExecution.accordion.title' | translate }}
+    </div>
+
+    <div class="summary-right">
+
+      <span class="summary-advice">
+        {{ 'checklistExecution.accordion.advice' | translate }}
+      </span>
+
+      <span class="total">
+        {{ totalCompleted }}/{{ totalItems }}
+
+        {{
+          totalItems === 1
+            ? ('checklistExecution.accordion.concluida' | translate)
+            : ('checklistExecution.accordion.concluidas' | translate)
+        }}
+      </span>
+
+      <span
+        class="material-icons expand-icon"
+        [class.expanded]="expanded">
+        expand_more
+      </span>
+
+    </div>
+
+  </button>
+
+  <div
+    class="summary-content-wrapper"
+    [class.expanded]="expanded">
+
+    <div class="summary-content">
+
+      @for (
+        department of departmentProgress;
+        track department.department;
+        let last = $last
+        ) {
+
+        <div class="department-row">
+
+          <div class="department-name">
+            {{ getDeptFullName(department.department) }}
+          </div>
+
+          <div class="progress-container">
+            <div
+              class="progress-bar"
+              [style.width.%]="department.percentage">
+            </div>
+          </div>
+
+          <div class="progress-info">
+            {{ department.completed }}/{{ department.total }}
+          </div>
+
+          <div
+            class="status-dot"
+            [style.background-color]="getStatusColor(department)">
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,123 @@
+@use '../../../typography' as *;
+
+:host {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabs-and-table-wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+.tabs-header {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 8px 8px 0 0;
+  gap: -1;
+  z-index: 1;
+  background: #D9D9D9;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+
+  /* Esconder barra de rolagem mas permitir scroll */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tab-button{
+  @include body-b3-medium;
+  padding: 14px 16px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border: 1px solid #d9d9d9;
+  border-bottom: none;
+  background-color: #d9d9d9;
+  cursor: pointer;
+  color: #293b78;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  height: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 110px;
+}
+
+.tab-button.active {
+  @include body-b3-semibold;
+  background-color: #293b78;
+  color: #ffffff;
+  font-weight: 600;
+  border-color: #293b78;
+  z-index: 3;
+}
+
+.table-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+  z-index: 0;
+}
+
+//.legend-right {
+//  //margin-left: auto;
+//  //margin-right: 50px;
+//}
+
+.tabs-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 98%;
+  overflow: hidden;
+}
+
+.legend-right {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding-left: 24px;
+
+  ::ng-deep .legend {
+    margin-top: 0;
+  }
+}
+
+.legend-bottom {
+  width: 100%;
+  margin-top: 5px;
+  display: flex;
+  margin-bottom:5px;
+}
+
+.legend-bottom app-checklist-legend {
+  width: 100%;
+  display: block;
+}
+
+
+.legend-bottom ::ng-deep .legend-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+//
+//.tabs-header {
+//  display: flex;
+//  gap: 8px; /* espaço entre os botões */
+//}
+
+

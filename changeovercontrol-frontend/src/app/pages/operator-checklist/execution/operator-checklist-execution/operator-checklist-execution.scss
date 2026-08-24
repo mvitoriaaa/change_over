@@ -1,0 +1,55 @@
+@use '../../../../../typography' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+header {
+  flex-shrink: 0;
+}
+
+#execution-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#execution-card-container {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  margin-top: 0;
+}
+
+#execution-footer {
+  flex-shrink: 0;
+  min-height: 60px;
+  ::ng-deep .cancel-button {
+    padding: 12px 22px;
+    gap: 4px;
+  }
+}
+
+.execution-autors {
+  padding: 22px 26px;
+  background: var(--co-bg-soft-light);
+  border-radius: 12px;
+}
+
+.text-loading {
+  @include body-b1-semibold;
+  color: var(--co-primary-color);
+}
+
+ul, ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checklist-accordion-section {
+  margin-top: 1rem;
+}

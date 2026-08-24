@@ -1,0 +1,41 @@
+<h2 mat-dialog-title class="title">Deseja confirmar montagem?</h2>
+
+<div class="flex flex-column align-items-center gap-3">
+  <span class="subtitle-text">Informe o percentual concluído para o processo de change over.</span>
+
+  <mat-form-field class="col-6 pb-0">
+    <mat-label>Porcentagem de Double Checking (%)*</mat-label>
+    <input
+      matInput
+      placeholder="Ex: 95"
+      type="number"
+      min="0"
+      max="100"
+      [(ngModel)]="percentage"
+    >
+
+    @if (percentage === null) {
+      <mat-error>A porcentagem é obrigatória.</mat-error>
+    } @else if (percentage < 0 || percentage > 100) {
+      <mat-error>O valor deve ser entre 0 e 100.</mat-error>
+    }
+
+  </mat-form-field>
+
+  <div class="flex gap-3 justify-content-center col-6 py-0">
+    <app-button
+      class="button-modal p-w-full p-h-3rem"
+      [text]="'Cancelar'"
+      [variant]="'filter'"
+      (clicked)="onCancel()">
+    </app-button>
+
+    <app-button
+      class="button-modal p-w-full p-h-3rem"
+      [text]="'Confirmar'"
+      [variant]="'primary'"
+      [disabled]="!isValid()"
+      (clicked)="onConfirm()">
+    </app-button>
+  </div>
+</div>

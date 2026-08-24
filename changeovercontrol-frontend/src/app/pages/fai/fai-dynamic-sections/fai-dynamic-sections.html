@@ -1,0 +1,25 @@
+<div class="py-3">
+  @for (section of sections(); track section) {
+    <div id="section_{{$index+1}}" [class.mb-3]="!$last" class="flip">
+      <app-fai-section
+        [(section)]="sections()[$index]"
+        [index]="$index"
+        (onDelete)="removeSection($index)"
+      />
+    </div>
+  } @empty {
+    <div>
+      <span>Adicione uma seção clicando no botão "+ Seção".</span>
+    </div>
+  }
+</div>
+
+<div class="flex justify-content-end default-btns">
+  <app-button
+    text="Seção"
+    variant="filter"
+    icon="add"
+    (click)="addSection()"
+  />
+</div>
+

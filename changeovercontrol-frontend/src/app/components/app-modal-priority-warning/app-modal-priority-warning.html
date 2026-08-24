@@ -1,0 +1,50 @@
+@if (isVisible()) {
+  <div
+    class="popup-overlay"
+    (click)="onBackdropClick()"
+    [class.visible]="overlayVisible()"
+  >
+    <div
+      class="popup-container"
+      (click)="onContentClick($event)"
+      [class.visible]="containerVisible()"
+    >
+      <button
+        mat-icon-button
+        class="close-btn-absolute"
+        (click)="onClose(null)"
+        aria-label="Fechar"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+
+      <div class="popup-content">
+        <div class="status-icon-container">
+          <mat-icon class="status-icon">error_outline</mat-icon>
+        </div>
+
+        <h1 class="popup-title">
+          Há ordens de trabalho com prioridade superior aguardando início. Deseja realmente iniciar esta ordem com prioridade menor?
+        </h1>
+
+        <div class="popup-actions">
+          <button
+            mat-stroked-button
+            class="button-cancel"
+            (click)="onClose(null)"
+          >
+            Cancelar
+          </button>
+          <button
+            mat-flat-button
+            color="primary"
+            (click)="onClose('confirm')"
+            class="button-confirm"
+          >
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

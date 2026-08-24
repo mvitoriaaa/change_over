@@ -1,0 +1,1619 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>change-over-control documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">change-over-control documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AppFilterModalComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/app-filter-modal/app-filter-modal.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Component used as a modal, triggered through a dialog opening in the parent component. When opened, the component
+loads the current system filters and displays them on the screen.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-filter-modal</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="../components/Dialog.html" target="_self" >MatDialogModule</a></code>
+                                <code><a href="../components/FilterPriority.html" target="_self" >FilterPriority</a></code>
+                                <code><a href="../components/FilterPartNumberComponent.html" target="_self" >FilterPartNumberComponent</a></code>
+                                <code><a href="../components/AppTitleComponent.html" target="_self" >AppTitleComponent</a></code>
+                            <code>NgxMatTimepickerModule</code>
+                            <code>CommonModule</code>
+                                <code><a href="../components/AppSubtitleFilter.html" target="_self" >AppSubtitleFilter</a></code>
+                            <code>MatChipsModule</code>
+                            <code>MatSelectModule</code>
+                            <code>MatFormFieldModule</code>
+                            <code>MatButtonToggleModule</code>
+                            <code>MatIconModule</code>
+                            <code>MatButtonModule</code>
+                            <code>MatCheckboxModule</code>
+                            <code>MatDatepickerModule</code>
+                            <code>MatInputModule</code>
+                            <code>MatNativeDateModule</code>
+                            <code>ReactiveFormsModule</code>
+                            <code>FormsModule</code>
+                                <code><a href="../components/FilterPeriod.html" target="_self" >FilterPeriod</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./app-filter-modal.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./app-filter-modal.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier"></span>
+                                    <span class="modifier">Public</span>
+                                <a href="#data" >data</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#dialogRef" >dialogRef</a>
+                            </li>
+                            <li>
+                                <a href="#isClosing" >isClosing</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#messages" >messages</a>
+                            </li>
+                            <li>
+                                <a href="#partNumberOptions" >partNumberOptions</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#priorityOptions" >priorityOptions</a>
+                            </li>
+                            <li>
+                                <a href="#selectedPartNumbers" >selectedPartNumbers</a>
+                            </li>
+                            <li>
+                                <a href="#selectedPeriodData" >selectedPeriodData</a>
+                            </li>
+                            <li>
+                                <a href="#selectedSmtLines" >selectedSmtLines</a>
+                            </li>
+                            <li>
+                                <a href="#selectedStatuses" >selectedStatuses</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#statusList" >statusList</a>
+                            </li>
+                            <li>
+                                <a href="#workOrderService" >workOrderService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#hasSelectedPeriodData" >hasSelectedPeriodData</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadPartNumbers" >loadPartNumbers</a>
+                            </li>
+                            <li>
+                                <a href="#onPeriodDataChange" >onPeriodDataChange</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#showPriority" >showPriority</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(dialogRef: MatDialogRef<AppFilterModalComponent>, data: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:80</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Injeção das funções de dialog como(close, afterClosed, beforeClosed) e dados passados pelo pai(data)</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>dialogRef</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatDialogRef&lt;AppFilterModalComponent&gt;</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>data</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="showPriority"></a>
+                        <b>showPriority</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="98" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:98</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasSelectedPeriodData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>hasSelectedPeriodData</b></span>
+                        <a href="#hasSelectedPeriodData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>hasSelectedPeriodData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="331"
+                                    class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:331</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Check if period data has any selected values</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadPartNumbers"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadPartNumbers</b></span>
+                        <a href="#loadPartNumbers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadPartNumbers()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:117</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Loads all part numbers registered in the system to list as options in the filter auto-complete.
+get url(/work-orders/get-part-numbers`)</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onPeriodDataChange"></a>
+                    <span class="name">
+                        <span ><b>onPeriodDataChange</b></span>
+                        <a href="#onPeriodDataChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onPeriodDataChange(periodData: <a href="../interfaces/PeriodData.html" target="_self">PeriodData</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="179"
+                                    class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:179</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles period data changes from the filter-period component</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>periodData</td>
+                                            <td>
+                                                            <code><a href="../interfaces/PeriodData.html" target="_self" >PeriodData</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="data"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                            <span class="modifier">Public</span>
+                        <span ><b>data</b></span>
+                        <a href="#data"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @Inject(MAT_DIALOG_DATA)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="89" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:89</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dialogRef"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dialogRef</b></span>
+                        <a href="#dialogRef"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatDialogRef&lt;AppFilterModalComponent&gt;</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:88</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isClosing"></a>
+                    <span class="name">
+                        <span ><b>isClosing</b></span>
+                        <a href="#isClosing"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="99" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:99</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="messages"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>messages</b></span>
+                        <a href="#messages"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>UI_MESSAGES</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="partNumberOptions"></a>
+                    <span class="name">
+                        <span ><b>partNumberOptions</b></span>
+                        <a href="#partNumberOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="111" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:111</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="priorityOptions"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>priorityOptions</b></span>
+                        <a href="#priorityOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;Sem prioridade&quot;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="110" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:110</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedPartNumbers"></a>
+                    <span class="name">
+                        <span ><b>selectedPartNumbers</b></span>
+                        <a href="#selectedPartNumbers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="103" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:103</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedPeriodData"></a>
+                    <span class="name">
+                        <span ><b>selectedPeriodData</b></span>
+                        <a href="#selectedPeriodData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;PeriodData&gt;({})</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:80</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedSmtLines"></a>
+                    <span class="name">
+                        <span ><b>selectedSmtLines</b></span>
+                        <a href="#selectedSmtLines"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="104" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedStatuses"></a>
+                    <span class="name">
+                        <span ><b>selectedStatuses</b></span>
+                        <a href="#selectedStatuses"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="105" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:105</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statusList"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>statusList</b></span>
+                        <a href="#statusList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;Concluído&#x27;, &#x27;Em Andamento&#x27;, &#x27;Reprovado&#x27;, &#x27;Cancelado&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="109" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:109</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="workOrderService"></a>
+                    <span class="name">
+                        <span ><b>workOrderService</b></span>
+                        <a href="#workOrderService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(WorkOrderService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="96" class="link-to-prism">src/app/components/app-filter-modal/app-filter-modal.component.ts:96</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {CommonModule} from &#x27;@angular/common&#x27;;
+import {ChangeDetectionStrategy, Component, Inject, inject, input, OnInit, signal} from &#x27;@angular/core&#x27;;
+import {AppTitleComponent} from &#x27;../app-tittle/app-title.component&#x27;;
+import {AppSubtitleFilter} from &#x27;../app-subtitle-filter/app-subtitle-filter&#x27;;
+import {MatChipsModule} from &#x27;@angular/material/chips&#x27;;
+import {MatSelectModule} from &#x27;@angular/material/select&#x27;;
+import {MatFormFieldModule} from &#x27;@angular/material/form-field&#x27;;
+import {MatIconModule} from &#x27;@angular/material/icon&#x27;;
+import {MatButtonModule} from &#x27;@angular/material/button&#x27;;
+import {MatCheckboxModule} from &#x27;@angular/material/checkbox&#x27;;
+import {MatDatepickerModule} from &#x27;@angular/material/datepicker&#x27;;
+import {MatInputModule} from &#x27;@angular/material/input&#x27;;
+import {MatNativeDateModule} from &#x27;@angular/material/core&#x27;;
+import {FormControl, FormsModule, ReactiveFormsModule} from &#x27;@angular/forms&#x27;;
+import {MatButtonToggleModule} from &#x27;@angular/material/button-toggle&#x27;;
+import {FilterPriority} from &#x27;../../shared/filter/filter-priority/filter-priority&#x27;;
+import {FilterPartNumberComponent} from &#x27;../../shared/filter/filter-part-number/filter-part-number&#x27;;
+import {NgxMatTimepickerModule} from &#x27;ngx-mat-timepicker&#x27;;
+import {MatButtonToggleChange} from &#x27;@angular/material/button-toggle&#x27;;
+import {WorkOrderService} from &#x27;../../services/work-order-service&#x27;;
+import {UI_MESSAGES} from &#x27;../../constants/ui-messages.constants&#x27;;
+import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from &#x27;@angular/material/dialog&#x27;;
+import {min} from &#x27;rxjs&#x27;;
+import {FilterPeriod, PeriodData} from &#x27;../../shared/filter/filter-period/filter-period&#x27;;
+
+
+
+export interface SmtLine {
+  id: string;
+  name: string;
+  completed: boolean;
+}
+
+export interface FilterPayload {
+  priorities?: number[];
+  partNumbers?: string[];
+  smtLines?: string[];
+  statuses?: string[];
+  startDate?: string;
+  endDate?: string;
+  startTime?: string;
+  endTime?: string;
+}
+/**
+ * Component used as a modal, triggered through a dialog opening in the parent component. When opened, the component
+ * loads the current system filters and displays them on the screen.
+ */
+@Component({
+  selector: &#x27;app-filter-modal&#x27;,
+  standalone: true,
+  imports: [
+    MatDialogModule,
+    FilterPriority,
+    FilterPartNumberComponent,
+    AppTitleComponent,
+    NgxMatTimepickerModule,
+    CommonModule,
+    AppSubtitleFilter,
+    MatChipsModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    MatButtonToggleModule,
+    MatIconModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatInputModule,
+    MatNativeDateModule,
+    ReactiveFormsModule,
+    FormsModule,
+    FilterPeriod
+  ],
+  templateUrl: &#x27;./app-filter-modal.component.html&#x27;,
+  styleUrl: &#x27;./app-filter-modal.component.scss&#x27;,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+
+export class AppFilterModalComponent implements OnInit {
+
+  selectedPeriodData &#x3D; signal&lt;PeriodData&gt;({});
+
+  /**
+   * Injeção das funções de dialog como(close, afterClosed, beforeClosed) e dados passados pelo pai(data)
+   * @param dialogRef
+   * @param data.
+   */
+  constructor(
+    public dialogRef: MatDialogRef&lt;AppFilterModalComponent&gt;,
+    @Inject(MAT_DIALOG_DATA) public data: any
+  ) {
+
+  }
+
+  /**@ignore*/
+  currentFilters &#x3D; input&lt;FilterPayload | null&gt;(null);
+  workOrderService &#x3D; inject(WorkOrderService);
+  readonly messages &#x3D; UI_MESSAGES;
+  showPriority &#x3D; input&lt;boolean&gt;(true);
+  isClosing &#x3D; false;
+
+  /**@ignore*/
+  selectedPriorities &#x3D; signal&lt;number[]&gt;([]);
+  selectedPartNumbers &#x3D; signal&lt;string[]&gt;([]);
+  selectedSmtLines &#x3D; signal&lt;string[]&gt;([]);
+  selectedStatuses &#x3D; signal&lt;string[]&gt;([]);
+
+  /**@ignore*/
+  readonly smtLines &#x3D; signal&lt;SmtLine[]&gt;([]);
+  readonly statusList: string[] &#x3D; [&#x27;Concluído&#x27;, &#x27;Em Andamento&#x27;, &#x27;Reprovado&#x27;, &#x27;Cancelado&#x27;];
+  readonly priorityOptions: string[] &#x3D; [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;Sem prioridade&quot;];
+  partNumberOptions &#x3D; signal&lt;string[]&gt;([]);
+
+  /**
+   * Loads all part numbers registered in the system to list as options in the filter auto-complete.
+   * get url(/work-orders/get-part-numbers&#x60;)
+   */
+  public loadPartNumbers(): void {
+    this.workOrderService.getPartNumbers().subscribe({
+      next: (data: any[]) &#x3D;&gt; {
+        const partNumbers &#x3D; data.map(item &#x3D;&gt; {
+          return item.partNumber || item.code || item.name || item.number || item.toString();
+        });
+        this.partNumberOptions.set(partNumbers);
+      },
+      error: (error) &#x3D;&gt; {
+        this.partNumberOptions.set([]);
+        console.error(&#x27;Erro ao carregar part numbers:&#x27;, error);
+      }
+    });
+  }
+
+  /**
+   * @ignore
+   */
+  public loadSmtLines(): void {
+    this.workOrderService.getSmtLines().subscribe({
+      next: (data: any[]) &#x3D;&gt; {
+        const smtTasks &#x3D; data.map((item, index) &#x3D;&gt; {
+          const smtLineName &#x3D; item.smtLine || item.line || item.name || item.code || &#x60;SMT-${index + 1}&#x60;;
+          return {
+            id: (index + 1).toString(),
+            name: smtLineName,
+            completed: false
+          };
+        });
+        this.smtLines.set(smtTasks);
+        this.applySavedSmtSelections();
+      },
+      error: (error) &#x3D;&gt; {
+        console.error(&#x27;Erro ao carregar linhas SMT:&#x27;, error);
+        this.smtLines.set([
+          {id: &#x27;1&#x27;, name: &#x27;Error ao carregar&#x27;, completed: false},
+        ]);
+      }
+    });
+  }
+
+  /**
+   * @ignore
+   */
+  ngOnInit() {
+    this.loadPartNumbers();
+    this.loadSmtLines();
+    setTimeout(() &#x3D;&gt; {
+      this.restoreFilters();
+    }, 100);
+  }
+
+  /**
+   * @ignore
+   */
+  onPrioritiesSelected(priorities: number[]) {
+    this.selectedPriorities.set(priorities);
+  }
+
+  /**
+   * Handles period data changes from the filter-period component
+   */
+  onPeriodDataChange(periodData: PeriodData): void {
+    this.selectedPeriodData.set(periodData);
+  }
+  /**@ignore*/
+  onIndividualToggleStatus(status: string, event: MatButtonToggleChange) {
+    const isChecked &#x3D; event.source.checked;
+
+    if (isChecked) {
+      const current &#x3D; this.selectedStatuses();
+      this.selectedStatuses.set([...current, status]);
+    } else {
+      const current &#x3D; this.selectedStatuses();
+      this.selectedStatuses.set(current.filter(s &#x3D;&gt; s !&#x3D;&#x3D; status));
+    }
+  }
+
+  /**@ignore*/
+  private mapStatusToBackend(status: string): string {
+    switch (status) {
+      case &#x27;Concluído&#x27;:
+        return &#x27;COMPLETED&#x27;;
+      case &#x27;Em Andamento&#x27;:
+        return &#x27;IN_PROGRESS&#x27;;
+      case &#x27;Reprovado&#x27;:
+        return &#x27;REJECTED&#x27;;
+      case &#x27;Cancelado&#x27;:
+        return &#x27;CANCELLED&#x27;;
+      default:
+        return &#x27;&#x27;;
+    }
+  }
+
+  /** @ignore*/
+  private applySavedSmtSelections(): void {
+    const filters &#x3D; this.data?.currentFilters || this.currentFilters();
+    if (filters?.smtLines &amp;&amp; filters.smtLines.length &gt; 0) {
+      this.smtLines.update(smtLines &#x3D;&gt;
+        smtLines.map(smtLine &#x3D;&gt; ({
+          ...smtLine,
+          completed: filters.smtLines!.includes(smtLine.name)
+        }))
+      );
+      this.selectedSmtLines.set(filters.smtLines);
+    }
+  }
+
+  /**@ignore*/
+  onSmtLinesChange(smtLineId: string, completed: boolean): void {
+    this.smtLines.update(smtLines &#x3D;&gt;
+      smtLines.map(lineSmt &#x3D;&gt;
+        lineSmt.id &#x3D;&#x3D;&#x3D; smtLineId ? {...lineSmt, completed} : lineSmt
+      )
+    );
+    const selectedLines &#x3D; this.smtLines()
+      .filter(smtLine &#x3D;&gt; smtLine.completed)
+      .map(smtLine &#x3D;&gt; smtLine.name);
+
+    this.selectedSmtLines.set(selectedLines);
+  }
+
+  /**
+   * @ignore
+   */
+  private combineDateAndTime(date: Date | null | undefined, time: string | null | undefined, isEndTime: boolean &#x3D; false): Date | null {
+    const safeDate &#x3D; date ?? null;
+    const safeTime &#x3D; time ?? null;
+
+    if (!safeDate &amp;&amp; (!safeTime || safeTime.trim() &#x3D;&#x3D;&#x3D; &#x27;&#x27;)) {
+      return null;
+    }
+    if (!safeDate &amp;&amp; safeTime &amp;&amp; safeTime.trim() !&#x3D;&#x3D; &#x27;&#x27;) {
+      const currentDate &#x3D; new Date();
+      const [hours, minutes] &#x3D; safeTime.split(&#x27;:&#x27;).map(Number);
+
+      if (isNaN(hours) || isNaN(minutes)) {
+        console.warn(&#x27;Formato de hora inválido:&#x27;, safeTime);
+        return null;
+      }
+
+      currentDate.setHours(hours, minutes, 0, 0);
+      return currentDate;
+    }
+    if (safeDate &amp;&amp; (!safeTime || safeTime.trim() &#x3D;&#x3D;&#x3D; &#x27;&#x27;)) {
+      const combined &#x3D; new Date(safeDate);
+      if (isEndTime) {
+        combined.setHours(23, 59, 59);
+      } else {
+        combined.setHours(0, 0, 0);
+      }
+      return combined;
+
+    }
+
+    const [hours, minutes] &#x3D; time!.split(&#x27;:&#x27;).map(Number);
+
+    if (isNaN(hours) || isNaN(minutes)) {
+      console.warn(&#x27;Formato de hora inválido:&#x27;, time);
+
+      const combined &#x3D; new Date(date!);
+      combined.setHours(0, 0, 0, 0);
+      return combined;
+    }
+
+    const combined &#x3D; new Date(date!);
+    combined.setHours(hours, minutes, 0, 0);
+
+    return combined;
+  }
+
+  /**@ignore*/
+  private getStartDateTime(): Date | null {
+    const periodData &#x3D; this.selectedPeriodData();
+    return this.combineDateAndTime(periodData.startDate, periodData.startTime, false);
+  }
+  /**@ignore*/
+  private getEndDateTime(): Date | null {
+    const periodData &#x3D; this.selectedPeriodData();
+    return this.combineDateAndTime(periodData.endDate, periodData.endTime, true);
+  }
+  /**@ignore*/
+  private formatDateTimeForBackend(dateTime: Date | null): string | undefined {
+    if (!dateTime) return undefined;
+
+    const year &#x3D; dateTime.getFullYear();
+    const month &#x3D; String(dateTime.getMonth() + 1).padStart(2, &#x27;0&#x27;);
+    const day &#x3D; String(dateTime.getDate()).padStart(2, &#x27;0&#x27;);
+    const hours &#x3D; String(dateTime.getHours()).padStart(2, &#x27;0&#x27;);
+    const minutes &#x3D; String(dateTime.getMinutes()).padStart(2, &#x27;0&#x27;);
+    const seconds &#x3D; String(dateTime.getSeconds()).padStart(2, &#x27;0&#x27;);
+
+    return &#x60;${year}-${month}-${day}T${hours}:${minutes}:${seconds}&#x60;;
+
+  }
+  /**@ignore*/
+  private isDateRangeValid(): boolean {
+    const startDateTime &#x3D; this.getStartDateTime();
+    const endDateTime &#x3D; this.getEndDateTime();
+    if (!startDateTime || !endDateTime) return true;
+    return startDateTime &lt;&#x3D; endDateTime;
+  }
+  /**@ignore*/
+  isStatusSelected(status: string): boolean {
+    return this.selectedStatuses().includes(status);
+  }
+  /**@ignore*/
+  onPartNumbersChange(value: string[]) {
+    this.selectedPartNumbers.set(value);
+  }
+  /**
+   * Check if period data has any selected values
+   */
+
+  private hasSelectedPeriodData(): boolean {
+    const periodData &#x3D; this.selectedPeriodData();
+    return !!(periodData.startDate || periodData.endDate || periodData.startTime || periodData.endTime);
+  }
+  /**@ignore*/
+  hasAnyFilterSelected(): boolean {
+    const hasPeriodData &#x3D; this.hasSelectedPeriodData();
+    return (
+      this.selectedPriorities().length &gt; 0 ||
+      this.selectedStatuses().length &gt; 0 ||
+      this.selectedPartNumbers().length &gt; 0 ||
+      this.selectedSmtLines().length &gt; 0 ||
+      hasPeriodData
+    );
+  }
+  /**@ignore*/
+  onApplyFilters() {
+    if (!this.isDateRangeValid()) {
+      return;
+    }
+    const startDateTime &#x3D; this.getStartDateTime();
+    const endDateTime &#x3D; this.getEndDateTime();
+
+    const filters: FilterPayload &#x3D; {
+      priorities: this.selectedPriorities(),
+      partNumbers: this.selectedPartNumbers(),
+      smtLines: this.selectedSmtLines(),
+      statuses: this.selectedStatuses().map(s &#x3D;&gt; this.mapStatusToBackend(s)).filter(s &#x3D;&gt; s),
+      startDate: this.formatDateTimeForBackend(startDateTime),
+      endDate: this.formatDateTimeForBackend(endDateTime),
+    };
+    const payload &#x3D; {
+      wofilters: filters
+    };
+    this.close(payload);
+  }
+  /**@ignore*/
+  private mapStatusToFrontend(backendStatus: string): string {
+    switch (backendStatus) {
+      case &#x27;COMPLETED&#x27;:
+        return &#x27;Concluído&#x27;;
+      case &#x27;IN_PROGRESS&#x27;:
+        return &#x27;Em Andamento&#x27;;
+      case &#x27;REJECTED&#x27;:
+        return &#x27;Reprovado&#x27;;
+      case &#x27;CANCELLED&#x27;:
+        return &#x27;Cancelado&#x27;;
+      default:
+        return &#x27;&#x27;;
+    }
+  }
+  /**@ignore*/
+  private restoreFilters() {
+    const filters &#x3D; this.data?.currentFilters || this.currentFilters();
+
+    if (!filters) return;
+
+    if (filters.priorities &amp;&amp; filters.priorities.length &gt; 0) {
+      this.selectedPriorities.set(filters.priorities);
+    }
+
+    if (filters.partNumbers &amp;&amp; filters.partNumbers.length &gt; 0) {
+      this.selectedPartNumbers.set(filters.partNumbers);
+    }
+
+    if (filters.smtLines &amp;&amp; filters.smtLines.length &gt; 0) {
+      this.selectedSmtLines.set(filters.smtLines);
+    }
+
+    if (filters.statuses &amp;&amp; filters.statuses.length &gt; 0) {
+      const frontendStatuses &#x3D; filters.statuses.map((s: string) &#x3D;&gt; this.mapStatusToFrontend(s)).filter((s: any) &#x3D;&gt; s);
+      this.selectedStatuses.set(frontendStatuses);
+    }
+
+    // Restore period data
+    if (filters.startDate || filters.endDate) {
+      const periodData: PeriodData &#x3D; {};
+
+      if (filters.startDate) {
+        const startDate &#x3D; new Date(filters.startDate);
+        periodData.startDate &#x3D; startDate;
+
+        const startHour &#x3D; String(startDate.getHours()).padStart(2, &#x27;0&#x27;);
+        const startMinute &#x3D; String(startDate.getMinutes()).padStart(2, &#x27;0&#x27;);
+        if (startHour !&#x3D;&#x3D; &#x27;00&#x27; || startMinute !&#x3D;&#x3D; &#x27;00&#x27;) {
+          periodData.startTime &#x3D; &#x60;${startHour}:${startMinute}&#x60;;
+        }
+      }
+
+      if (filters.endDate) {
+        const endDate &#x3D; new Date(filters.endDate);
+        periodData.endDate &#x3D; endDate;
+
+        const endHour &#x3D; String(endDate.getHours()).padStart(2, &#x27;0&#x27;);
+        const endMinute &#x3D; String(endDate.getMinutes()).padStart(2, &#x27;0&#x27;);
+        if (!(endHour &#x3D;&#x3D;&#x3D; &#x27;23&#x27; &amp;&amp; endMinute &#x3D;&#x3D;&#x3D; &#x27;59&#x27;)) {
+          periodData.endTime &#x3D; &#x60;${endHour}:${endMinute}&#x60;;
+        }
+      }
+
+      this.selectedPeriodData.set(periodData);
+    }
+  }
+  /**@ignore*/
+  close(result?: any) {
+    if (this.isClosing) {
+      return;
+    }
+    this.isClosing &#x3D; true;
+
+    const modal &#x3D; document.querySelector(&#x27;.filter-modal&#x27;);
+    if (modal) {
+      modal.classList.add(&#x27;closing&#x27;);
+    }
+    setTimeout(() &#x3D;&gt; {
+      this.dialogRef.close(result);
+    }, 400);
+
+  }
+  /**@ignore*/
+  onClearFilters() {
+    this.selectedPriorities.set([]);
+    this.selectedStatuses.set([]);
+    this.selectedPartNumbers.set([]);
+    this.selectedSmtLines.set([]);
+    this.selectedPeriodData.set({});
+
+    this.smtLines.update(smtLines &#x3D;&gt;
+      smtLines.map(smtLine &#x3D;&gt; ({...smtLine, completed: false}))
+    );
+    this.close(null);
+  }
+  /**@ignore*/
+  protected readonly min &#x3D; min;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div
+  class&#x3D;&quot;filter-modal&quot;
+  (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+
+  &lt;div class&#x3D;&quot;modal-header&quot;&gt;
+    &lt;app-title [title]&#x3D;&quot;&#x27;Filtros&#x27;&quot;&gt;&lt;/app-title&gt;
+    &lt;mat-icon
+      class&#x3D;&quot;close-button&quot;
+      (click)&#x3D;&quot;close()&quot;
+      aria-label&#x3D;&quot;Fechar filtros&quot;&gt;
+      close
+    &lt;/mat-icon&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;modal-content&quot;&gt;
+    &lt;!-- Section: Priority --&gt;
+    @if (showPriority()) {
+      &lt;app-subtitle-filter subtitle&#x3D;&quot;Prioridade&quot;/&gt;
+      &lt;app-filter-priority
+        [priorityOptions]&#x3D;&quot;priorityOptions&quot;
+        [selectedPriorities]&#x3D;&quot;selectedPriorities()&quot;
+        (selectedPrioritiesOutput)&#x3D;&quot;onPrioritiesSelected($event)&quot;
+      /&gt;
+    }
+
+    &lt;!-- Section: Status --&gt;
+    &lt;app-subtitle-filter subtitle&#x3D;&quot;Status&quot;/&gt;
+    &lt;div class&#x3D;&quot;status-buttons w-full&quot;&gt;
+      @for (status of statusList; track status) {
+        &lt;mat-button-toggle
+          [value]&#x3D;&quot;status&quot;
+          [checked]&#x3D;&quot;isStatusSelected(status)&quot;
+          (change)&#x3D;&quot;onIndividualToggleStatus(status, $event)&quot;
+        &gt;
+          {{ status }}
+        &lt;/mat-button-toggle&gt;
+      }
+    &lt;/div&gt;
+
+    &lt;!-- Section: Part Number --&gt;
+    &lt;app-subtitle-filter subtitle&#x3D;&quot;Part Number&quot;/&gt;
+    &lt;app-filter-part-number
+      [allPartNumber]&#x3D;&quot;partNumberOptions()&quot;
+      [selectedPartNumbers]&#x3D;&quot;selectedPartNumbers()&quot;
+      (selectedPartNumbersOutput)&#x3D;&quot;onPartNumbersChange($event)&quot;
+    /&gt;
+
+    &lt;!-- Section: Linha SMT --&gt;
+    &lt;app-subtitle-filter subtitle&#x3D;&quot;Linha SMT&quot;/&gt;
+    &lt;span class&#x3D;&quot;smt-line-section&quot;&gt;
+      &lt;ul style&#x3D;&quot;list-style: none; padding: 0; margin: 0;&quot;&gt;
+       @for (smtLine of smtLines().slice(0, 10); track smtLine.id) {
+         &lt;li&gt;
+        &lt;mat-checkbox
+          class&#x3D;&quot;custom-checkbox-text&quot;
+          [checked]&#x3D;&quot;smtLine.completed&quot;
+          (change)&#x3D;&quot;onSmtLinesChange(smtLine.id, $event.checked)&quot;&gt;
+          {{ smtLine.name }}
+        &lt;/mat-checkbox&gt;
+      &lt;/li&gt;
+       }
+     &lt;/ul&gt;
+    &lt;/span&gt;
+
+    &lt;!-- Section: Periodo --&gt;
+    &lt;app-subtitle-filter subtitle&#x3D;&quot;Período&quot;/&gt;
+
+
+    &lt;div class&#x3D;&quot;time-section&quot;&gt;
+      &lt;app-filter-period
+      [selectedPeriodData]&#x3D;&quot;selectedPeriodData()&quot;
+      (periodDataOutput)&#x3D;&quot;onPeriodDataChange($event)&quot;
+      &gt;&lt;/app-filter-period&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;action-buttons w-full&quot;&gt;
+      &lt;button
+        class&#x3D;&quot;apply-button&quot;
+        [disabled]&#x3D;&quot;!hasAnyFilterSelected()&quot;
+        [class.has-filters]&#x3D;&quot;hasAnyFilterSelected()&quot;
+        (click)&#x3D;&quot;onApplyFilters()&quot;&gt;
+        {{ messages.FILTER.APPLY }}
+      &lt;/button&gt;
+
+      &lt;button
+        class&#x3D;&quot;clear-button&quot;
+        [class.has-filters]&#x3D;&quot;hasAnyFilterSelected()&quot;
+        [disabled]&#x3D;&quot;!hasAnyFilterSelected()&quot;
+        (click)&#x3D;&quot;onClearFilters()&quot;&gt;
+        {{ messages.FILTER.CLEAN }}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div  class="filter-modal"  (click)="$event.stopPropagation()">  <div class="modal-header">    <app-title [title]="\'Filtros\'"></app-title>    <mat-icon      class="close-button"      (click)="close()"      aria-label="Fechar filtros">      close    </mat-icon>  </div>  <div class="modal-content">    <!-- Section: Priority -->    @if (showPriority()) {      <app-subtitle-filter subtitle="Prioridade"/>      <app-filter-priority        [priorityOptions]="priorityOptions"        [selectedPriorities]="selectedPriorities()"        (selectedPrioritiesOutput)="onPrioritiesSelected($event)"      />    }    <!-- Section: Status -->    <app-subtitle-filter subtitle="Status"/>    <div class="status-buttons w-full">      @for (status of statusList; track status) {        <mat-button-toggle          [value]="status"          [checked]="isStatusSelected(status)"          (change)="onIndividualToggleStatus(status, $event)"        >          {{ status }}        </mat-button-toggle>      }    </div>    <!-- Section: Part Number -->    <app-subtitle-filter subtitle="Part Number"/>    <app-filter-part-number      [allPartNumber]="partNumberOptions()"      [selectedPartNumbers]="selectedPartNumbers()"      (selectedPartNumbersOutput)="onPartNumbersChange($event)"    />    <!-- Section: Linha SMT -->    <app-subtitle-filter subtitle="Linha SMT"/>    <span class="smt-line-section">      <ul style="list-style: none; padding: 0; margin: 0;">       @for (smtLine of smtLines().slice(0, 10); track smtLine.id) {         <li>        <mat-checkbox          class="custom-checkbox-text"          [checked]="smtLine.completed"          (change)="onSmtLinesChange(smtLine.id, $event.checked)">          {{ smtLine.name }}        </mat-checkbox>      </li>       }     </ul>    </span>    <!-- Section: Periodo -->    <app-subtitle-filter subtitle="Período"/>    <div class="time-section">      <app-filter-period      [selectedPeriodData]="selectedPeriodData()"      (periodDataOutput)="onPeriodDataChange($event)"      ></app-filter-period>    </div>    <div class="action-buttons w-full">      <button        class="apply-button"        [disabled]="!hasAnyFilterSelected()"        [class.has-filters]="hasAnyFilterSelected()"        (click)="onApplyFilters()">        {{ messages.FILTER.APPLY }}      </button>      <button        class="clear-button"        [class.has-filters]="hasAnyFilterSelected()"        [disabled]="!hasAnyFilterSelected()"        (click)="onClearFilters()">        {{ messages.FILTER.CLEAN }}      </button>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'App', 'selector': 'app-root'},{'name': 'AppBreadcrumbComponent', 'selector': 'app-breadcrumb'},{'name': 'AppButtonComponent', 'selector': 'app-button'},{'name': 'AppCustomSidenavComponent', 'selector': 'app-custom-sidenav'},{'name': 'AppFilterComponent', 'selector': 'app-filter'},{'name': 'AppFilterModalComponent', 'selector': 'app-filter-modal'},{'name': 'AppModalPriorityComponent', 'selector': 'app-modal-priority'},{'name': 'AppModalReorderConfirmComponent', 'selector': 'app-modal-reorder-confirm'},{'name': 'AppModalReplaceConfirmComponent', 'selector': 'app-modal-replace-confirm'},{'name': 'AppSearchbarComponent', 'selector': 'app-searchbar'},{'name': 'AppStatusToastComponent', 'selector': 'app-status-toast'},{'name': 'AppSubtitleFilter', 'selector': 'app-subtitle-filter'},{'name': 'AppTableComponent', 'selector': 'app-table'},{'name': 'AppTitleComponent', 'selector': 'app-title'},{'name': 'AppToastComponent', 'selector': 'app-toast'},{'name': 'AppToastSucessoPrioridadeComponent', 'selector': 'app-toast-sucesso-prioridade'},{'name': 'AppViewDetails', 'selector': 'app-app-view-details'},{'name': 'ChangeOverStatusComponent', 'selector': 'app-change-over-status'},{'name': 'CommentsComponent', 'selector': 'app-comments'},{'name': 'ComunicacaoEscaladaComponent', 'selector': 'app-comunicacao-escalada'},{'name': 'ContainerComponent', 'selector': 'app-container'},{'name': 'ContentComponent', 'selector': 'app-content'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DepartamentoComponent', 'selector': 'app-departamento'},{'name': 'DeteccaoGargalosComponent', 'selector': 'app-deteccao-gargalos'},{'name': 'Dialog', 'selector': 'dialog-overview-example-dialog'},{'name': 'EficienciaSetupComponent', 'selector': 'app-eficiencia-setup'},{'name': 'FilterPartNumberComponent', 'selector': 'app-filter-part-number'},{'name': 'FilterPeriod', 'selector': 'app-filter-period'},{'name': 'FilterPriority', 'selector': 'app-filter-priority'},{'name': 'FormLogin', 'selector': 'app-form-login'},{'name': 'GestaoRecursosComponent', 'selector': 'app-gestao-recursos'},{'name': 'KittingComponent', 'selector': 'app-kitting'},{'name': 'LiberacaoLinhaComponent', 'selector': 'app-liberacao-linha'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'Main', 'selector': 'app-main'},{'name': 'MonitoramentoKpisComponent', 'selector': 'app-monitoramento-kpis'},{'name': 'PerfisComponent', 'selector': 'app-perfis'},{'name': 'PlanejamentoPriorizacaoComponent', 'selector': 'app-planejamento-priorizacao'},{'name': 'PriorizacaoTarefasComponent', 'selector': 'app-priorizacao-tarefas'},{'name': 'ProdutosComponent', 'selector': 'app-produtos'},{'name': 'ProfileCard', 'selector': 'app-profile-card'},{'name': 'RastreabilidadeComponent', 'selector': 'app-rastreabilidade'},{'name': 'SequenciamentoProducaoComponent', 'selector': 'app-sequenciamento-producao'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'},{'name': 'TrocaProdutoComponent', 'selector': 'app-troca-produto'},{'name': 'UsuariosComponent', 'selector': 'app-usuarios'},{'name': 'ValidacaoInicialComponent', 'selector': 'app-validacao-inicial'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AppFilterModalComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AppFilterModalComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

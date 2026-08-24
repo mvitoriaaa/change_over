@@ -1,0 +1,11 @@
+<div class="cards-row">
+  @for (card of cards(); track card.titleKey) {
+    <app-dashboard-card
+      [title]="card.titleKey | translate"
+      [value]="card.value"
+      [iconName]="card.iconName"
+      [accentColor]="card.accentColor"
+      [loading]="isLoading()"
+    />
+  }
+</div>

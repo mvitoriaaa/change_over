@@ -1,0 +1,25 @@
+stages:
+  - base
+  - build
+  - release
+  - deploy
+  - deploy_test
+  - deploy_staging
+  - deploy_production
+
+# O 'include' junta os arquivos como se fosse um só na hora de rodar
+include:
+  # Imagens base (backend e banco) — roda só quando os arquivos relevantes mudam
+  - local: /gitlab-ci/base.gitlab-ci.yml
+
+  # Importa o arquivo de test
+  - local: /gitlab-ci/test.gitlab-ci.yml
+
+  # Importa o arquivo de produção
+  - local: /gitlab-ci/prod.gitlab-ci.yml
+
+  # Importa o arquivo de development
+  - local: /gitlab-ci/dev.gitlab-ci.yml
+
+  # Importa o arquivo de staging
+  - local: /gitlab-ci/staging.gitlab-ci.yml

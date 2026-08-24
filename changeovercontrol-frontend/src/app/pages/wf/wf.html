@@ -1,0 +1,50 @@
+<app-page-header
+  [breadcrumbs]="breadcrumbs()"
+  [title]="'Work Order x Feeder List'"
+  [searchPlaceholder]="'search.placeholder' | translate"
+  (searchChange)="onSearchChange($event)">
+  <app-button
+    [text]="'buttons.filters' | translate"
+    [icon]="'filter_alt'"
+    [variant]="'filter'"
+    [isEngaged]="hasActiveFilters()"
+    (clicked)="openFilterModal()">
+  </app-button>
+</app-page-header>
+
+<div class="tabs-and-table-wrapper h-full">
+  <app-table
+    [textNotFound]="notFoundtxt()"
+    [isEditable]="true"
+    [isReadOnly]="true"
+    [showPagination]="true"
+    [showMessage]="isLoading()"
+    [columns]="currentTableColumns()"
+    [data]="tableData()"
+    [length]="totalItemsFromServer()"
+    [pageSize]="pageSize()"
+    [pageIndex]="pageIndex()"
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    (pageChange)="onPageChange($event)"
+  >
+    <ng-template actionButtons columnKey="actions" let-row>
+      <button
+        mat-icon-button
+        matTooltip="Informar WF"
+        matTooltipPosition="above"
+        [disabled]="!canInformWf(row)"
+        (click)="openRegisterWf(row)">
+        <mat-icon fontSet="material-icons-outlined">post_add</mat-icon>
+      </button>
+      <button
+        mat-icon-button
+        matTooltip="Visualizar detalhes"
+        matTooltipPosition="above"
+        (click)="navigateToView(row)"
+      >
+        <mat-icon fontSet="material-icons-outlined">visibility</mat-icon>
+      </button>
+    </ng-template>
+  </app-table>
+</div>
+

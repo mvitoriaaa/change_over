@@ -1,0 +1,10 @@
+<button
+  mat-button
+  class="language-container"
+  (click)="onLanguageClick()"
+>
+  <div class="flex align-items-center gap-2">
+    <img [src]="getLanguageIcon()" width="20" height="20" alt="Language flag">
+    <span class="language-text">{{ getLanguageButtonText() }}</span>
+  </div>
+</button>

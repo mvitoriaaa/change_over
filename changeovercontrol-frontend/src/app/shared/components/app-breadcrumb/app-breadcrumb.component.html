@@ -1,0 +1,32 @@
+<nav
+  aria-label="breadcrumb"
+  class="breadcrumb-nav">
+
+  <ol class="breadcrumb-list">
+
+    @for (
+      item of breadcrumbs();
+      track $index;
+      let last = $last
+      ) {
+
+      <li class="breadcrumb-item">
+
+        <span
+          [class.breadcrumb-current]="last">
+          {{ item.translateKey || item.label | translate }}
+        </span>
+
+        @if (!last) {
+          <span class="breadcrumb-separator">
+            >
+          </span>
+        }
+
+      </li>
+
+    }
+
+  </ol>
+
+</nav>

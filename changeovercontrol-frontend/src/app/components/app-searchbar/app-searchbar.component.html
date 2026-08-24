@@ -1,0 +1,24 @@
+<mat-form-field appearance="fill" subscriptSizing="dynamic">
+  <mat-icon
+    [class.opacity-40]="disabled()"
+    matPrefix
+    class="search"
+  >search</mat-icon>
+  <mat-label>{{ placeholder() }}</mat-label>
+
+  <input
+    matInput
+    type="text"
+    [disabled]="disabled()"
+    aria-label="search"
+    [(ngModel)]="searchTerm"
+    (ngModelChange)="onInputChange($event)"
+  >
+
+  @if (searchTerm()) {
+    <button matSuffix aria-label="Clear" (click)="clearSearch()">
+      <mat-icon class="close">close</mat-icon>
+    </button>
+  }
+
+</mat-form-field>

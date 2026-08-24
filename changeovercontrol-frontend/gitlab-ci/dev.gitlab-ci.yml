@@ -1,0 +1,55 @@
+# Roda o eslint completo (mostra tudo no log, inclusive dívida técnica já existente),
+# mas só falha o job/bloqueia a pipeline se aparecer violação de "no-console" — o resto
+# fica visível, não trava, até virar uma decisão à parte corrigir o restante aos poucos.
+#
+# Roda como pipeline de Merge Request (não de branch): o objetivo é barrar console.log
+# ANTES do merge acontecer, não avisar depois que o código já está em develop. Vale pra
+# MR de qualquer branch, não só pra develop. O gate real de "não deixa mergear sem passar"
+# é configurado no GitLab (Settings → Merge requests → Merge checks → "Pipelines must
+# succeed"), não um needs: aqui — lint e build nunca coexistem na mesma pipeline.
+lint:
+  stage: lint
+  image: node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: always
+    - when: never
+  script:
+    - npm ci
+    - |
+      npx ng lint > lint_output.log 2>&1 || true
+      cat lint_output.log
+      if grep -q "no-console" lint_output.log; then
+        echo "❌ Uso de console.log encontrado (regra no-console) — corrija antes de continuar."
+        exit 1
+      fi
+      echo "✅ Nenhuma violação de no-console. Outras regras de lint são só informativas por enquanto."
+
+build:development:
+  extends: .build_template
+  environment:
+    name: development
+  rules:
+    - if: $CI_COMMIT_BRANCH =="develop"
+      when: on_success
+    - when: never
+  needs:
+    - job: base
+      optional: true
+
+# Só sobe se o build passar. O lint já foi garantido antes disso, no MR que trouxe
+# esse código até aqui — não é um gate desta pipeline.
+deploy:development:
+  extends: .deploy_template
+  stage: deploy_development
+  tags:
+    - development-changeover
+  resource_group: development
+  environment:
+    name: development
+  rules:
+    - if: $CI_COMMIT_BRANCH =="develop"
+      when: on_success
+    - when: never
+  needs:
+    - job: build:development

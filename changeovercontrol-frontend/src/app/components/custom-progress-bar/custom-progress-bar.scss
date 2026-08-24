@@ -1,0 +1,10 @@
+.bg-bar, .value-bar {
+  height: 5px;
+  top: 0;
+  left: 0;
+}
+
+.bg-bar {
+  width: 100%;
+  background: var(--co-bg-bar-color);
+}
